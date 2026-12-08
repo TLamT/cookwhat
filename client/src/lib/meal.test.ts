@@ -142,6 +142,46 @@ describe("meal options", () => {
     expect(new Set(mealSides(result.meal).map((recipe) => recipe.id)).size).toBe(5);
   });
 
+  it("uses the automatic count by default and respects a selected count", () => {
+    const common = {
+      servings: 4,
+      budget: 5000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: false,
+    };
+    const automatic = generateMeal(common);
+    const selected = generateMeal({ ...common, preferredSideCount: 1 });
+    expect(mealSides(automatic.meal)).toHaveLength(3);
+    expect(mealSides(selected.meal)).toHaveLength(1);
+  });
+
+  it("reduces a selected side count when the budget cannot cover it", () => {
+    const servings = 4;
+    const oneSideMinimum = cheapestMealCost(
+      servings,
+      noLocks,
+      startingMeal,
+      false,
+      false,
+      undefined,
+      1
+    );
+    const result = generateMeal({
+      servings,
+      budget: oneSideMinimum,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: false,
+      preferredSideCount: 3,
+    });
+    expect(result.withinBudget).toBe(true);
+    expect(result.total).toBe(oneSideMinimum);
+    expect(mealSides(result.meal)).toHaveLength(1);
+  });
+
   it("reduces the side count when the budget only covers a basic meal", () => {
     const servings = 8;
     const minimum = cheapestMealCost(

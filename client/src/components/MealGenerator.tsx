@@ -3,6 +3,7 @@ import { fill } from "@/lib/format";
 import {
   availableSpicePreferences,
   formatCost,
+  maxSideDishesForServings,
   type CuisinePreference,
   type MealPreferences,
   type ProteinPreference,
@@ -21,11 +22,13 @@ interface MealGeneratorProps {
   includeSoup: boolean;
   includeDessert: boolean;
   preferences: MealPreferences;
+  preferredSideCount: number | null;
   onServingsChange: (servings: number) => void;
   onBudgetChange: (budget: number) => void;
   onIncludeSoupChange: (included: boolean) => void;
   onIncludeDessertChange: (included: boolean) => void;
   onPreferencesChange: (preferences: MealPreferences) => void;
+  onPreferredSideCountChange: (count: number | null) => void;
   onGenerate: () => void;
 }
 
@@ -36,11 +39,13 @@ export default function MealGenerator({
   includeSoup,
   includeDessert,
   preferences,
+  preferredSideCount,
   onServingsChange,
   onBudgetChange,
   onIncludeSoupChange,
   onIncludeDessertChange,
   onPreferencesChange,
+  onPreferredSideCountChange,
   onGenerate,
 }: MealGeneratorProps) {
   const { lang, t } = useLanguage();
@@ -70,6 +75,14 @@ export default function MealGenerator({
   useEffect(() => {
     setBudgetText(String(budget));
   }, [budget]);
+
+  useEffect(() => {
+    if (preferredSideCount === null) return;
+    const sideCountLimit = maxSideDishesForServings(servings);
+    if (preferredSideCount > sideCountLimit) {
+      onPreferredSideCountChange(sideCountLimit);
+    }
+  }, [servings, preferredSideCount, onPreferredSideCountChange]);
 
   const commitBudget = (next: string) => {
     const parsed = Number(next);
@@ -106,7 +119,7 @@ export default function MealGenerator({
         No. 01
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-3">
         <div>
           <label className="field-label">{t.generator.servingsLabel}</label>
           <div className="mt-2 flex h-12 items-center justify-between rounded-xl border border-border bg-paper px-1.5">
@@ -166,6 +179,37 @@ export default function MealGenerator({
           </div>
           <p className="mt-1.5 text-[10px] text-muted-foreground/70">
             {t.generator.budgetHint}
+          </p>
+        </div>
+
+        <div>
+          <label htmlFor="meal-side-count" className="field-label">
+            {t.generator.sideCountLabel}
+          </label>
+          <select
+            id="meal-side-count"
+            value={preferredSideCount ?? "auto"}
+            onChange={(event) =>
+              onPreferredSideCountChange(
+                event.target.value === "auto" ? null : Number(event.target.value)
+              )
+            }
+            className="mt-2 h-12 w-full rounded-xl border border-border bg-paper px-3 text-xs text-ink outline-none focus:border-forest/50 focus:ring-2 focus:ring-forest/10"
+          >
+            <option value="auto">{t.generator.sideCountAuto}</option>
+            {Array.from(
+              { length: maxSideDishesForServings(servings) },
+              (_, index) => index + 1
+            ).map((count) => (
+              <option key={count} value={count}>
+                {count === 1
+                  ? t.generator.sideCountOneOption
+                  : fill(t.generator.sideCountOption, { n: count })}
+              </option>
+            ))}
+          </select>
+          <p className="mt-1.5 text-[10px] text-muted-foreground/70">
+            {t.generator.sideCountHint}
           </p>
         </div>
       </div>

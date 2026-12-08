@@ -199,7 +199,8 @@ export function cheapestMealCost(
   current?: Meal,
   includeSoup = true,
   includeDessert = false,
-  preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES
+  preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES,
+  preferredSideCount: number | null = null
 ): number {
   const pools = coursePools(preferences);
   const cheapest = (list: Recipe[], key: Exclude<CourseKey, "side">) => {
@@ -211,7 +212,12 @@ export function cheapestMealCost(
     return Math.min(...list.map((recipe) => scaledCost(recipe, servings)));
   };
   const fixedSides = lockedSideRecipes(current, locked, pools.sides);
-  const requiredSideCount = Math.max(1, fixedSides.length);
+  const sideCountLimit = maxSideDishesForServings(servings, pools.sides.length);
+  const selectedSideCount =
+    preferredSideCount === null
+      ? 1
+      : Math.min(sideCountLimit, Math.max(1, Math.floor(preferredSideCount)));
+  const requiredSideCount = Math.max(1, fixedSides.length, selectedSideCount);
   const minimumSides = cheapestSides(
     pools.sides,
     servings,
@@ -234,6 +240,7 @@ interface GenerateOptions {
   includeSoup?: boolean;
   includeDessert?: boolean;
   preferences?: MealPreferences;
+  preferredSideCount?: number | null;
 }
 
 export interface GeneratedMeal {
@@ -388,9 +395,16 @@ export function generateMeal(options: GenerateOptions): GeneratedMeal {
 
   const fixedSides = lockedSideRecipes(options.current, options.locked, pools.sides);
   const servingLimit = maxSideDishesForServings(servings, pools.sides.length);
+  const selectedSideCount =
+    options.preferredSideCount == null
+      ? servingLimit
+      : Math.min(
+          servingLimit,
+          Math.max(1, Math.floor(options.preferredSideCount))
+        );
   const maxSideCount = options.locked.side && fixedSides.length > 0
     ? fixedSides.length
-    : Math.max(servingLimit, fixedSides.length);
+    : Math.max(selectedSideCount, fixedSides.length);
   const minSideCount = Math.max(1, fixedSides.length);
   const sideTables = buildSideChoiceTables(
     pools.sides,

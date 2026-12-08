@@ -57,8 +57,10 @@ export default function Home() {
   const { lang, t } = useLanguage();
   const [servings, setServings] = useState(2);
   const [budget, setBudget] = useState(120);
+  const [preferredSideCount, setPreferredSideCount] = useState<number | null>(null);
   const previousBudget = useRef(budget);
   const previousServings = useRef(servings);
+  const previousSideCount = useRef(preferredSideCount);
   const [includeSoup, setIncludeSoup] = useState(true);
   const [includeDessert, setIncludeDessert] = useState(false);
   const [preferences, setPreferences] = useState<MealPreferences>(
@@ -84,7 +86,8 @@ export default function Home() {
     meal,
     includeSoup,
     includeDessert,
-    preferences
+    preferences,
+    preferredSideCount
   );
 
   // Recompose unlocked dishes when the budget changes, even when the old meal
@@ -95,6 +98,8 @@ export default function Home() {
     previousBudget.current = budget;
     const servingsChanged = previousServings.current !== servings;
     previousServings.current = servings;
+    const sideCountChanged = previousSideCount.current !== preferredSideCount;
+    previousSideCount.current = preferredSideCount;
     setMeal((currentMeal) => {
       const courseSelectionMatches =
         Boolean(currentMeal.soup) === includeSoup &&
@@ -108,6 +113,7 @@ export default function Home() {
       if (
         !budgetChanged &&
         !servingsChanged &&
+        !sideCountChanged &&
         courseSelectionMatches &&
         preferencesMatch &&
         mealCost(currentMeal, servings) <= budget
@@ -127,9 +133,10 @@ export default function Home() {
         includeSoup,
         includeDessert,
         preferences,
+        preferredSideCount,
       }).meal;
     });
-  }, [servings, budget, includeSoup, includeDessert, locked, preferences]);
+  }, [servings, budget, includeSoup, includeDessert, locked, preferences, preferredSideCount]);
 
   const handleGenerate = () => {
     const everyDishLocked =
@@ -149,6 +156,7 @@ export default function Home() {
       includeSoup,
       includeDessert,
       preferences,
+      preferredSideCount,
     });
     setMeal(result.meal);
     toast.success(t.meal.rerolled);
@@ -236,11 +244,13 @@ export default function Home() {
                 includeSoup={includeSoup}
                 includeDessert={includeDessert}
                 preferences={preferences}
+                preferredSideCount={preferredSideCount}
                 onServingsChange={setServings}
                 onBudgetChange={setBudget}
                 onIncludeSoupChange={handleSoupChange}
                 onIncludeDessertChange={handleDessertChange}
                 onPreferencesChange={handlePreferencesChange}
+                onPreferredSideCountChange={setPreferredSideCount}
                 onGenerate={handleGenerate}
               />
             </div>
