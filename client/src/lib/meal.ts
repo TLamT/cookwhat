@@ -162,6 +162,12 @@ function coursePools(preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES) {
   };
 }
 
+export function availableSideDishCount(
+  preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES
+): number {
+  return coursePools(preferences).sides.length;
+}
+
 function lockedSideRecipes(
   current: Meal | undefined,
   locked: LockedMap | undefined,
@@ -212,7 +218,7 @@ export function cheapestMealCost(
     return Math.min(...list.map((recipe) => scaledCost(recipe, servings)));
   };
   const fixedSides = lockedSideRecipes(current, locked, pools.sides);
-  const sideCountLimit = maxSideDishesForServings(servings, pools.sides.length);
+  const sideCountLimit = pools.sides.length;
   const selectedSideCount =
     preferredSideCount === null
       ? 1
@@ -399,7 +405,7 @@ export function generateMeal(options: GenerateOptions): GeneratedMeal {
     options.preferredSideCount == null
       ? servingLimit
       : Math.min(
-          servingLimit,
+          pools.sides.length,
           Math.max(1, Math.floor(options.preferredSideCount))
         );
   const maxSideCount = options.locked.side && fixedSides.length > 0

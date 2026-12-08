@@ -142,7 +142,7 @@ describe("meal options", () => {
     expect(new Set(mealSides(result.meal).map((recipe) => recipe.id)).size).toBe(5);
   });
 
-  it("uses the automatic count by default and respects a selected count", () => {
+  it("uses the automatic count by default and lets users exceed its cap", () => {
     const common = {
       servings: 4,
       budget: 5000,
@@ -153,8 +153,15 @@ describe("meal options", () => {
     };
     const automatic = generateMeal(common);
     const selected = generateMeal({ ...common, preferredSideCount: 1 });
+    const aboveAutomaticCap = generateMeal({
+      ...common,
+      servings: 2,
+      preferredSideCount: 4,
+    });
     expect(mealSides(automatic.meal)).toHaveLength(3);
     expect(mealSides(selected.meal)).toHaveLength(1);
+    expect(maxSideDishesForServings(2)).toBe(2);
+    expect(mealSides(aboveAutomaticCap.meal)).toHaveLength(4);
   });
 
   it("reduces a selected side count when the budget cannot cover it", () => {

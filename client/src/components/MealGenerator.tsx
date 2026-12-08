@@ -1,6 +1,7 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fill } from "@/lib/format";
 import {
+  availableSideDishCount,
   availableSpicePreferences,
   formatCost,
   maxSideDishesForServings,
@@ -71,7 +72,7 @@ export default function MealGenerator({
   ];
   const availableSpices = availableSpicePreferences(preferences);
   const selectedSpice = preferences.spice ?? "all";
-  const sideCountLimit = maxSideDishesForServings(servings);
+  const sideCountLimit = availableSideDishCount(preferences);
 
   useEffect(() => {
     setBudgetText(String(budget));
@@ -79,10 +80,10 @@ export default function MealGenerator({
 
   useEffect(() => {
     if (preferredSideCount === null) return;
-    if (preferredSideCount > maxSideDishesForServings(servings)) {
-      onPreferredSideCountChange(maxSideDishesForServings(servings));
+    if (preferredSideCount > sideCountLimit) {
+      onPreferredSideCountChange(sideCountLimit);
     }
-  }, [servings, preferredSideCount, onPreferredSideCountChange]);
+  }, [sideCountLimit, preferredSideCount, onPreferredSideCountChange]);
 
   const commitBudget = (next: string) => {
     const parsed = Number(next);
