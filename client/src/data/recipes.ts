@@ -29,6 +29,7 @@ export type Protein =
   | "lamb"
   | "other";
 export type Difficulty = 1 | 2 | 3;
+import { ADDITIONAL_RECIPES } from "./recipes.additional";
 
 export interface LocalizedText {
   zh: string;
@@ -5286,6 +5287,7 @@ export const RECIPES: Recipe[] = [
     },
   }),
 ];
+RECIPES.push(...ADDITIONAL_RECIPES);
 
 // Recipes predating the style tags are home-style Chinese dishes. Infer a
 // useful main-protein filter from their bilingual names and ingredients.

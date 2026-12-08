@@ -230,7 +230,10 @@ export function generateMeal(options: GenerateOptions): GeneratedMeal {
     ? optionsFor("dessert", pools.desserts, options)
     : [undefined];
 
-  const combos: Array<GeneratedMeal & { changed: number }> = [];
+  type Candidate = GeneratedMeal & { changed: number };
+  let bestWithin: Candidate | undefined;
+  let bestWithinCount = 0;
+  let cheapest: Candidate | undefined;
   for (const main of mainOptions) {
     for (const side of sideOptions) {
       for (const soup of soupOptions) {
@@ -247,30 +250,40 @@ export function generateMeal(options: GenerateOptions): GeneratedMeal {
             return count +
               (meal[key]?.id !== options.current[key]?.id ? 1 : 0);
           }, 0);
-          combos.push({
+          const candidate = {
             meal,
             total,
             withinBudget: total <= budget,
             changed,
-          });
+          };
+          if (!cheapest || total < cheapest.total) cheapest = candidate;
+          if (total > budget) continue;
+
+          if (
+            !bestWithin ||
+            total > bestWithin.total ||
+            (total === bestWithin.total && changed > bestWithin.changed)
+          ) {
+            bestWithin = candidate;
+            bestWithinCount = 1;
+          } else if (
+            total === bestWithin.total &&
+            changed === bestWithin.changed
+          ) {
+            bestWithinCount += 1;
+            if (Math.random() < 1 / bestWithinCount) bestWithin = candidate;
+          }
         }
       }
     }
   }
 
-  const within = combos.filter((combo) => combo.withinBudget);
-  if (within.length > 0) {
-    // Spend as much of the available budget as possible without exceeding it.
-    const closestTotal = Math.max(...within.map((combo) => combo.total));
-    const closest = within.filter((combo) => combo.total === closestTotal);
-    const mostChanged = Math.max(...closest.map((combo) => combo.changed));
-    const candidates = closest.filter((combo) => combo.changed === mostChanged);
-    return candidates[Math.floor(Math.random() * candidates.length)];
+  // Spend as much of the available budget as possible without exceeding it.
+  // Reservoir sampling keeps ties random without retaining the full product.
+  if (bestWithin) return bestWithin;
+  if (!cheapest) {
+    throw new Error("No meal combinations available for the selected preferences.");
   }
-
-  const cheapest = combos.reduce((best, combo) =>
-    combo.total < best.total ? combo : best
-  );
   return { ...cheapest, withinBudget: false };
 }
 

@@ -2,6 +2,7 @@ import { useAppState } from "@/contexts/AppState";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CATEGORY_MAP, type Ingredient, type Recipe } from "@/data/recipes";
 import { fill } from "@/lib/format";
+import { estimateNutrition } from "@/lib/nutrition";
 import {
   formatCost,
   formatQty,
@@ -64,6 +65,21 @@ function RecipeDialogBody({ recipe, initialServings }: { recipe: Recipe; initial
   const [servings, setServings] = useState(initialServings);
   const category = CATEGORY_MAP[recipe.category];
   const favorite = isFavorite(recipe.id);
+  const nutrition = estimateNutrition(recipe);
+  const nutrientItems = [
+    { label: t.recipe.nutrition.energy, value: `${nutrition.perServing.energyKcal} kcal` },
+    { label: t.recipe.nutrition.protein, value: `${nutrition.perServing.proteinG.toFixed(1)} g` },
+    { label: t.recipe.nutrition.carbohydrate, value: `${nutrition.perServing.carbohydrateG.toFixed(1)} g` },
+    { label: t.recipe.nutrition.fat, value: `${nutrition.perServing.fatG.toFixed(1)} g` },
+    { label: t.recipe.nutrition.fiber, value: `${nutrition.perServing.fiberG.toFixed(1)} g` },
+    { label: t.recipe.nutrition.sodium, value: `${nutrition.perServing.sodiumMg} mg` },
+  ];
+  const presentNames = (names: string[]) =>
+    names
+      .map((name) => name.split(" / ")[lang === "zh" ? 0 : 1])
+      .slice(0, 4)
+      .join(lang === "zh" ? "、" : ", ") +
+    (names.length > 4 ? (lang === "zh" ? ` 等 ${names.length} 項` : ` +${names.length - 4} more`) : "");
   const difficulty =
     recipe.difficulty === 1
       ? t.recipe.difficultyLevels.easy
@@ -162,6 +178,31 @@ function RecipeDialogBody({ recipe, initialServings }: { recipe: Recipe; initial
           </div>
         </div>
       </div>
+
+      <section className="mx-6 mt-5 rounded-2xl border border-border bg-paper/75 p-4 sm:mx-9 sm:p-5" aria-label={t.recipe.nutrition.title}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-display text-lg text-ink">{t.recipe.nutrition.title}</h3>
+          <span className="text-[11px] text-muted-foreground">{fill(t.recipe.base, { n: recipe.baseServings })}</span>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {nutrientItems.map((item) => (
+            <div key={item.label} className="rounded-xl bg-cream px-3 py-2.5">
+              <p className="text-[10px] leading-tight text-muted-foreground">{item.label}</p>
+              <p className="mt-1 text-sm font-semibold tabular-nums text-ink">{item.value}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 space-y-1 text-[11px] leading-relaxed text-muted-foreground">
+          <p>{fill(t.recipe.nutrition.coverage, { matched: nutrition.coverage.matchedItems, total: nutrition.coverage.totalItems })}</p>
+          {nutrition.coverage.approximatedIngredients.length > 0 && (
+            <p>{fill(t.recipe.nutrition.approximations, { items: presentNames(nutrition.coverage.approximatedIngredients) })}</p>
+          )}
+          {nutrition.coverage.unknownIngredients.length > 0 && (
+            <p className="text-terracotta">{fill(t.recipe.nutrition.unknown, { items: presentNames(nutrition.coverage.unknownIngredients) })}</p>
+          )}
+          <p className="pt-1">{t.recipe.nutrition.disclaimer}</p>
+        </div>
+      </section>
 
       <div className="grid gap-9 px-6 py-7 sm:px-9 lg:grid-cols-[0.9fr_1.1fr]">
         <div>

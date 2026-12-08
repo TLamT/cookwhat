@@ -1,0 +1,1926 @@
+[
+  {
+    "key": "pork-ribs",
+    "fdcId": 167853,
+    "description": "Pork, fresh, spareribs, separable lean and fat, raw",
+    "per100g": {
+      "energyKcal": 277.0,
+      "proteinG": 15.47,
+      "carbohydrateG": 0.0,
+      "fatG": 23.4,
+      "fiberG": 0.0,
+      "sodiumMg": 81.0
+    }
+  },
+  {
+    "key": "pork-chop",
+    "fdcId": 168238,
+    "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, raw",
+    "per100g": {
+      "energyKcal": 170.0,
+      "proteinG": 20.71,
+      "carbohydrateG": 0.0,
+      "fatG": 9.03,
+      "fiberG": 0.0,
+      "sodiumMg": 55.0
+    }
+  },
+  {
+    "key": "pork-ground",
+    "fdcId": 167902,
+    "description": "Pork, fresh, ground, raw",
+    "per100g": {
+      "energyKcal": 263.0,
+      "proteinG": 16.88,
+      "carbohydrateG": 0.0,
+      "fatG": 21.19,
+      "fiberG": 0.0,
+      "sodiumMg": 56.0
+    }
+  },
+  {
+    "key": "pork-shoulder",
+    "fdcId": 167843,
+    "description": "Pork, fresh, shoulder, whole, separable lean and fat, raw",
+    "per100g": {
+      "energyKcal": 236.0,
+      "proteinG": 17.18,
+      "carbohydrateG": 0.0,
+      "fatG": 17.99,
+      "fiberG": 0.0,
+      "sodiumMg": 65.0
+    }
+  },
+  {
+    "key": "chicken-wing",
+    "fdcId": 172390,
+    "description": "Chicken, broilers or fryers, wing, meat and skin, raw",
+    "per100g": {
+      "energyKcal": 191.0,
+      "proteinG": 17.52,
+      "carbohydrateG": 0.0,
+      "fatG": 12.85,
+      "fiberG": 0.0,
+      "sodiumMg": 84.0
+    }
+  },
+  {
+    "key": "chicken-thigh",
+    "fdcId": 172385,
+    "description": "Chicken, broilers or fryers, thigh, meat and skin, raw",
+    "per100g": {
+      "energyKcal": 221.0,
+      "proteinG": 16.52,
+      "carbohydrateG": 0.25,
+      "fatG": 16.61,
+      "fiberG": 0.0,
+      "sodiumMg": 81.0
+    }
+  },
+  {
+    "key": "chicken-breast",
+    "fdcId": 171077,
+    "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+    "per100g": {
+      "energyKcal": 120.0,
+      "proteinG": 22.5,
+      "carbohydrateG": 0.0,
+      "fatG": 2.62,
+      "fiberG": 0.0,
+      "sodiumMg": 45.0
+    }
+  },
+  {
+    "key": "beef-ground",
+    "fdcId": 171796,
+    "description": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+    "per100g": {
+      "energyKcal": 215.0,
+      "proteinG": 18.59,
+      "carbohydrateG": 0.0,
+      "fatG": 15.0,
+      "fiberG": 0.0,
+      "sodiumMg": 66.0
+    }
+  },
+  {
+    "key": "beef-tenderloin",
+    "fdcId": 174762,
+    "description": "Beef, tenderloin, steak, separable lean only, trimmed to 1/8\" fat, choice, raw",
+    "per100g": {
+      "energyKcal": 158.0,
+      "proteinG": 22.17,
+      "carbohydrateG": 0.0,
+      "fatG": 7.07,
+      "fiberG": 0.0,
+      "sodiumMg": 57.0
+    }
+  },
+  {
+    "key": "beef-brisket",
+    "fdcId": 168714,
+    "description": "Beef, brisket, flat half, boneless, separable lean and fat, trimmed to 0\" fat, all grades, raw",
+    "per100g": {
+      "energyKcal": 165.0,
+      "proteinG": 20.32,
+      "carbohydrateG": 0.0,
+      "fatG": 9.29,
+      "fiberG": 0.0,
+      "sodiumMg": 80.0
+    }
+  },
+  {
+    "key": "beef-short-ribs",
+    "fdcId": 170828,
+    "description": "Beef, chuck, short ribs, boneless, separable lean and fat, trimmed to 0\" fat, select, raw",
+    "per100g": {
+      "energyKcal": 227.0,
+      "proteinG": 17.87,
+      "carbohydrateG": 0.0,
+      "fatG": 17.28,
+      "fiberG": 0.0,
+      "sodiumMg": 85.0
+    }
+  },
+  {
+    "key": "lamb-shoulder",
+    "fdcId": 175262,
+    "description": "Lamb, New Zealand, imported, square-cut shoulder, separable lean and fat, raw",
+    "per100g": {
+      "energyKcal": 272.0,
+      "proteinG": 16.16,
+      "carbohydrateG": 0.24,
+      "fatG": 22.89,
+      "fiberG": 0.0,
+      "sodiumMg": 64.0
+    }
+  },
+  {
+    "key": "duck-breast",
+    "fdcId": 174469,
+    "description": "Duck, wild, breast, meat only, raw",
+    "per100g": {
+      "energyKcal": 123.0,
+      "proteinG": 19.85,
+      "carbohydrateG": 0.0,
+      "fatG": 4.25,
+      "fiberG": 0.0,
+      "sodiumMg": 57.0
+    }
+  },
+  {
+    "key": "salmon",
+    "fdcId": 175167,
+    "description": "Fish, salmon, Atlantic, farmed, raw",
+    "per100g": {
+      "energyKcal": 208.0,
+      "proteinG": 20.42,
+      "carbohydrateG": 0.0,
+      "fatG": 13.42,
+      "fiberG": 0.0,
+      "sodiumMg": 59.0
+    }
+  },
+  {
+    "key": "cod",
+    "fdcId": 171955,
+    "description": "Fish, cod, Atlantic, raw",
+    "per100g": {
+      "energyKcal": 82.0,
+      "proteinG": 17.81,
+      "carbohydrateG": 0.0,
+      "fatG": 0.67,
+      "fiberG": 0.0,
+      "sodiumMg": 54.0
+    }
+  },
+  {
+    "key": "sea-bass",
+    "fdcId": 175142,
+    "description": "Fish, sea bass, mixed species, raw",
+    "per100g": {
+      "energyKcal": 97.0,
+      "proteinG": 18.43,
+      "carbohydrateG": 0.0,
+      "fatG": 2.0,
+      "fiberG": 0.0,
+      "sodiumMg": 68.0
+    }
+  },
+  {
+    "key": "white-fish",
+    "fdcId": 171955,
+    "description": "Fish, cod, Atlantic, raw",
+    "per100g": {
+      "energyKcal": 82.0,
+      "proteinG": 17.81,
+      "carbohydrateG": 0.0,
+      "fatG": 0.67,
+      "fiberG": 0.0,
+      "sodiumMg": 54.0
+    }
+  },
+  {
+    "key": "shrimp",
+    "fdcId": 175179,
+    "description": "Crustaceans, shrimp, raw",
+    "per100g": {
+      "energyKcal": 85.0,
+      "proteinG": 20.1,
+      "carbohydrateG": 0.0,
+      "fatG": 0.51,
+      "fiberG": 0,
+      "sodiumMg": 119.0
+    }
+  },
+  {
+    "key": "scallop",
+    "fdcId": 174220,
+    "description": "Mollusks, scallop, mixed species, raw",
+    "per100g": {
+      "energyKcal": 69.0,
+      "proteinG": 12.06,
+      "carbohydrateG": 3.18,
+      "fatG": 0.49,
+      "fiberG": 0.0,
+      "sodiumMg": 392.0
+    }
+  },
+  {
+    "key": "squid",
+    "fdcId": 174223,
+    "description": "Mollusks, squid, mixed species, raw",
+    "per100g": {
+      "energyKcal": 92.0,
+      "proteinG": 15.58,
+      "carbohydrateG": 3.08,
+      "fatG": 1.38,
+      "fiberG": 0.0,
+      "sodiumMg": 44.0
+    }
+  },
+  {
+    "key": "clam",
+    "fdcId": 174214,
+    "description": "Mollusks, clam, mixed species, raw",
+    "per100g": {
+      "energyKcal": 86.0,
+      "proteinG": 14.67,
+      "carbohydrateG": 3.57,
+      "fatG": 0.96,
+      "fiberG": 0.0,
+      "sodiumMg": 601.0
+    }
+  },
+  {
+    "key": "mussel",
+    "fdcId": 174216,
+    "description": "Mollusks, mussel, blue, raw",
+    "per100g": {
+      "energyKcal": 86.0,
+      "proteinG": 11.9,
+      "carbohydrateG": 3.69,
+      "fatG": 2.24,
+      "fiberG": 0.0,
+      "sodiumMg": 286.0
+    }
+  },
+  {
+    "key": "lobster",
+    "fdcId": 174208,
+    "description": "Crustaceans, lobster, northern, raw",
+    "per100g": {
+      "energyKcal": 77.0,
+      "proteinG": 16.52,
+      "carbohydrateG": 0.0,
+      "fatG": 0.75,
+      "fiberG": 0.0,
+      "sodiumMg": 423.0
+    }
+  },
+  {
+    "key": "fish-stock",
+    "fdcId": 174536,
+    "description": "Soup, chicken broth, ready-to-serve",
+    "per100g": {
+      "energyKcal": 6.0,
+      "proteinG": 0.64,
+      "carbohydrateG": 0.44,
+      "fatG": 0.21,
+      "fiberG": 0.0,
+      "sodiumMg": 371.0
+    }
+  },
+  {
+    "key": "silken-tofu",
+    "fdcId": 174292,
+    "description": "MORI-NU, Tofu, silken, soft",
+    "per100g": {
+      "energyKcal": 55.0,
+      "proteinG": 4.8,
+      "carbohydrateG": 2.9,
+      "fatG": 2.7,
+      "fiberG": 0.1,
+      "sodiumMg": 5.0
+    }
+  },
+  {
+    "key": "tofu",
+    "fdcId": 172476,
+    "description": "Tofu, raw, regular, prepared with calcium sulfate",
+    "per100g": {
+      "energyKcal": 76.0,
+      "proteinG": 8.08,
+      "carbohydrateG": 1.87,
+      "fatG": 4.78,
+      "fiberG": 0.3,
+      "sodiumMg": 7.0
+    }
+  },
+  {
+    "key": "egg",
+    "fdcId": 171287,
+    "description": "Egg, whole, raw, fresh",
+    "per100g": {
+      "energyKcal": 143.0,
+      "proteinG": 12.56,
+      "carbohydrateG": 0.72,
+      "fatG": 9.51,
+      "fiberG": 0.0,
+      "sodiumMg": 142.0
+    }
+  },
+  {
+    "key": "white-rice",
+    "fdcId": 169756,
+    "description": "Rice, white, long-grain, regular, raw, unenriched",
+    "per100g": {
+      "energyKcal": 365.0,
+      "proteinG": 7.13,
+      "carbohydrateG": 79.95,
+      "fatG": 0.66,
+      "fiberG": 1.3,
+      "sodiumMg": 5.0
+    }
+  },
+  {
+    "key": "pasta",
+    "fdcId": 169736,
+    "description": "Pasta, dry, enriched",
+    "per100g": {
+      "energyKcal": 371.0,
+      "proteinG": 13.04,
+      "carbohydrateG": 74.67,
+      "fatG": 1.51,
+      "fiberG": 3.2,
+      "sodiumMg": 6.0
+    }
+  },
+  {
+    "key": "rice-noodles",
+    "fdcId": 169742,
+    "description": "Rice noodles, dry",
+    "per100g": {
+      "energyKcal": 364.0,
+      "proteinG": 5.95,
+      "carbohydrateG": 80.18,
+      "fatG": 0.56,
+      "fiberG": 1.6,
+      "sodiumMg": 182.0
+    }
+  },
+  {
+    "key": "glass-noodles",
+    "fdcId": 174258,
+    "description": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
+    "per100g": {
+      "energyKcal": 351.0,
+      "proteinG": 0.16,
+      "carbohydrateG": 86.09,
+      "fatG": 0.06,
+      "fiberG": 0.5,
+      "sodiumMg": 10.0
+    }
+  },
+  {
+    "key": "barley",
+    "fdcId": 170284,
+    "description": "Barley, pearled, raw",
+    "per100g": {
+      "energyKcal": 352.0,
+      "proteinG": 9.91,
+      "carbohydrateG": 77.72,
+      "fatG": 1.16,
+      "fiberG": 15.6,
+      "sodiumMg": 9.0
+    }
+  },
+  {
+    "key": "potato",
+    "fdcId": 170032,
+    "description": "Potatoes, raw, skin",
+    "per100g": {
+      "energyKcal": 58.0,
+      "proteinG": 2.57,
+      "carbohydrateG": 12.44,
+      "fatG": 0.1,
+      "fiberG": 2.5,
+      "sodiumMg": 10.0
+    }
+  },
+  {
+    "key": "sweet-potato",
+    "fdcId": 168482,
+    "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+    "per100g": {
+      "energyKcal": 86.0,
+      "proteinG": 1.57,
+      "carbohydrateG": 20.12,
+      "fatG": 0.05,
+      "fiberG": 3.0,
+      "sodiumMg": 55.0
+    }
+  },
+  {
+    "key": "corn-tortilla",
+    "fdcId": 173241,
+    "description": "Tortillas, ready-to-bake or -fry, corn, without added salt",
+    "per100g": {
+      "energyKcal": 222.0,
+      "proteinG": 5.7,
+      "carbohydrateG": 46.6,
+      "fatG": 2.5,
+      "fiberG": 5.2,
+      "sodiumMg": 11.0
+    }
+  },
+  {
+    "key": "oats",
+    "fdcId": 173904,
+    "description": "Cereals, oats, regular and quick, not fortified, dry",
+    "per100g": {
+      "energyKcal": 379.0,
+      "proteinG": 13.15,
+      "carbohydrateG": 67.7,
+      "fatG": 6.52,
+      "fiberG": 10.1,
+      "sodiumMg": 6.0
+    }
+  },
+  {
+    "key": "flour",
+    "fdcId": 172019,
+    "description": "Wheat flour, white (industrial), 10% protein, bleached, unenriched",
+    "per100g": {
+      "energyKcal": 366.0,
+      "proteinG": 9.71,
+      "carbohydrateG": 76.22,
+      "fatG": 1.48,
+      "fiberG": 2.4,
+      "sodiumMg": 2.0
+    }
+  },
+  {
+    "key": "cornstarch",
+    "fdcId": 169698,
+    "description": "Cornstarch",
+    "per100g": {
+      "energyKcal": 381.0,
+      "proteinG": 0.26,
+      "carbohydrateG": 91.27,
+      "fatG": 0.05,
+      "fiberG": 0.9,
+      "sodiumMg": 9.0
+    }
+  },
+  {
+    "key": "pearl-sago",
+    "fdcId": 169717,
+    "description": "Tapioca, pearl, dry",
+    "per100g": {
+      "energyKcal": 358.0,
+      "proteinG": 0.19,
+      "carbohydrateG": 88.69,
+      "fatG": 0.02,
+      "fiberG": 0.9,
+      "sodiumMg": 1.0
+    }
+  },
+  {
+    "key": "onion",
+    "fdcId": 170000,
+    "description": "Onions, raw",
+    "per100g": {
+      "energyKcal": 40.0,
+      "proteinG": 1.1,
+      "carbohydrateG": 9.34,
+      "fatG": 0.1,
+      "fiberG": 1.7,
+      "sodiumMg": 4.0
+    }
+  },
+  {
+    "key": "shallot",
+    "fdcId": 170499,
+    "description": "Shallots, raw",
+    "per100g": {
+      "energyKcal": 72.0,
+      "proteinG": 2.5,
+      "carbohydrateG": 16.8,
+      "fatG": 0.1,
+      "fiberG": 3.2,
+      "sodiumMg": 12.0
+    }
+  },
+  {
+    "key": "carrot",
+    "fdcId": 170393,
+    "description": "Carrots, raw",
+    "per100g": {
+      "energyKcal": 41.0,
+      "proteinG": 0.93,
+      "carbohydrateG": 9.58,
+      "fatG": 0.24,
+      "fiberG": 2.8,
+      "sodiumMg": 69.0
+    }
+  },
+  {
+    "key": "tomato",
+    "fdcId": 170457,
+    "description": "Tomatoes, red, ripe, raw, year round average",
+    "per100g": {
+      "energyKcal": 18.0,
+      "proteinG": 0.88,
+      "carbohydrateG": 3.89,
+      "fatG": 0.2,
+      "fiberG": 1.2,
+      "sodiumMg": 5.0
+    }
+  },
+  {
+    "key": "green-pepper",
+    "fdcId": 170427,
+    "description": "Peppers, sweet, green, raw",
+    "per100g": {
+      "energyKcal": 20.0,
+      "proteinG": 0.86,
+      "carbohydrateG": 4.64,
+      "fatG": 0.17,
+      "fiberG": 1.7,
+      "sodiumMg": 3.0
+    }
+  },
+  {
+    "key": "red-pepper",
+    "fdcId": 170108,
+    "description": "Peppers, sweet, red, raw",
+    "per100g": {
+      "energyKcal": 26.0,
+      "proteinG": 0.99,
+      "carbohydrateG": 6.03,
+      "fatG": 0.3,
+      "fiberG": 2.1,
+      "sodiumMg": 4.0
+    }
+  },
+  {
+    "key": "shiitake",
+    "fdcId": 169242,
+    "description": "Mushrooms, shiitake, raw",
+    "per100g": {
+      "energyKcal": 34.0,
+      "proteinG": 2.24,
+      "carbohydrateG": 6.79,
+      "fatG": 0.49,
+      "fiberG": 2.5,
+      "sodiumMg": 9.0
+    }
+  },
+  {
+    "key": "napa-cabbage",
+    "fdcId": 169979,
+    "description": "Cabbage, chinese (pe-tsai), raw",
+    "per100g": {
+      "energyKcal": 16.0,
+      "proteinG": 1.2,
+      "carbohydrateG": 3.23,
+      "fatG": 0.2,
+      "fiberG": 1.2,
+      "sodiumMg": 9.0
+    }
+  },
+  {
+    "key": "bok-choy",
+    "fdcId": 170390,
+    "description": "Cabbage, chinese (pak-choi), raw",
+    "per100g": {
+      "energyKcal": 13.0,
+      "proteinG": 1.5,
+      "carbohydrateG": 2.18,
+      "fatG": 0.2,
+      "fiberG": 1.0,
+      "sodiumMg": 65.0
+    }
+  },
+  {
+    "key": "spinach",
+    "fdcId": 168462,
+    "description": "Spinach, raw",
+    "per100g": {
+      "energyKcal": 23.0,
+      "proteinG": 2.86,
+      "carbohydrateG": 3.63,
+      "fatG": 0.39,
+      "fiberG": 2.2,
+      "sodiumMg": 79.0
+    }
+  },
+  {
+    "key": "lettuce",
+    "fdcId": 169247,
+    "description": "Lettuce, cos or romaine, raw",
+    "per100g": {
+      "energyKcal": 17.0,
+      "proteinG": 1.23,
+      "carbohydrateG": 3.29,
+      "fatG": 0.3,
+      "fiberG": 2.1,
+      "sodiumMg": 8.0
+    }
+  },
+  {
+    "key": "watercress",
+    "fdcId": 170068,
+    "description": "Watercress, raw",
+    "per100g": {
+      "energyKcal": 11.0,
+      "proteinG": 2.3,
+      "carbohydrateG": 1.29,
+      "fatG": 0.1,
+      "fiberG": 0.5,
+      "sodiumMg": 41.0
+    }
+  },
+  {
+    "key": "cucumber",
+    "fdcId": 169225,
+    "description": "Cucumber, peeled, raw",
+    "per100g": {
+      "energyKcal": 10.0,
+      "proteinG": 0.59,
+      "carbohydrateG": 2.16,
+      "fatG": 0.16,
+      "fiberG": 0.7,
+      "sodiumMg": 2.0
+    }
+  },
+  {
+    "key": "eggplant",
+    "fdcId": 169228,
+    "description": "Eggplant, raw",
+    "per100g": {
+      "energyKcal": 25.0,
+      "proteinG": 0.98,
+      "carbohydrateG": 5.88,
+      "fatG": 0.18,
+      "fiberG": 3.0,
+      "sodiumMg": 2.0
+    }
+  },
+  {
+    "key": "green-beans",
+    "fdcId": 169961,
+    "description": "Beans, snap, green, raw",
+    "per100g": {
+      "energyKcal": 31.0,
+      "proteinG": 1.83,
+      "carbohydrateG": 6.97,
+      "fatG": 0.22,
+      "fiberG": 2.7,
+      "sodiumMg": 6.0
+    }
+  },
+  {
+    "key": "broccoli",
+    "fdcId": 170379,
+    "description": "Broccoli, raw",
+    "per100g": {
+      "energyKcal": 34.0,
+      "proteinG": 2.82,
+      "carbohydrateG": 6.64,
+      "fatG": 0.37,
+      "fiberG": 2.6,
+      "sodiumMg": 33.0
+    }
+  },
+  {
+    "key": "sweetcorn",
+    "fdcId": 169998,
+    "description": "Corn, sweet, yellow, raw",
+    "per100g": {
+      "energyKcal": 86.0,
+      "proteinG": 3.27,
+      "carbohydrateG": 18.7,
+      "fatG": 1.35,
+      "fiberG": 2.0,
+      "sodiumMg": 15.0
+    }
+  },
+  {
+    "key": "lotus-root",
+    "fdcId": 169250,
+    "description": "Lotus root, raw",
+    "per100g": {
+      "energyKcal": 74.0,
+      "proteinG": 2.6,
+      "carbohydrateG": 17.23,
+      "fatG": 0.1,
+      "fiberG": 4.9,
+      "sodiumMg": 40.0
+    }
+  },
+  {
+    "key": "ginger",
+    "fdcId": 169231,
+    "description": "Ginger root, raw",
+    "per100g": {
+      "energyKcal": 80.0,
+      "proteinG": 1.82,
+      "carbohydrateG": 17.77,
+      "fatG": 0.75,
+      "fiberG": 2.0,
+      "sodiumMg": 13.0
+    }
+  },
+  {
+    "key": "garlic",
+    "fdcId": 169230,
+    "description": "Garlic, raw",
+    "per100g": {
+      "energyKcal": 149.0,
+      "proteinG": 6.36,
+      "carbohydrateG": 33.06,
+      "fatG": 0.5,
+      "fiberG": 2.1,
+      "sodiumMg": 17.0
+    }
+  },
+  {
+    "key": "chives",
+    "fdcId": 169994,
+    "description": "Chives, raw",
+    "per100g": {
+      "energyKcal": 30.0,
+      "proteinG": 3.27,
+      "carbohydrateG": 4.35,
+      "fatG": 0.73,
+      "fiberG": 2.5,
+      "sodiumMg": 3.0
+    }
+  },
+  {
+    "key": "scallion",
+    "fdcId": 170005,
+    "description": "Onions, spring or scallions (includes tops and bulb), raw",
+    "per100g": {
+      "energyKcal": 32.0,
+      "proteinG": 1.83,
+      "carbohydrateG": 7.34,
+      "fatG": 0.19,
+      "fiberG": 2.6,
+      "sodiumMg": 16.0
+    }
+  },
+  {
+    "key": "bean-sprouts",
+    "fdcId": 169957,
+    "description": "Mung beans, mature seeds, sprouted, raw",
+    "per100g": {
+      "energyKcal": 30.0,
+      "proteinG": 3.04,
+      "carbohydrateG": 5.94,
+      "fatG": 0.18,
+      "fiberG": 1.8,
+      "sodiumMg": 6.0
+    }
+  },
+  {
+    "key": "radish",
+    "fdcId": 168451,
+    "description": "Radishes, oriental, raw",
+    "per100g": {
+      "energyKcal": 18.0,
+      "proteinG": 0.6,
+      "carbohydrateG": 4.1,
+      "fatG": 0.1,
+      "fiberG": 1.6,
+      "sodiumMg": 21.0
+    }
+  },
+  {
+    "key": "lemon",
+    "fdcId": 167801,
+    "description": "Lemon juice from concentrate, bottled, CONCORD",
+    "per100g": {
+      "energyKcal": 24.0,
+      "proteinG": 0.4,
+      "carbohydrateG": 5.37,
+      "fatG": 0.07,
+      "fiberG": 0,
+      "sodiumMg": 29.0
+    }
+  },
+  {
+    "key": "orange",
+    "fdcId": 169097,
+    "description": "Oranges, raw, all commercial varieties",
+    "per100g": {
+      "energyKcal": 47.0,
+      "proteinG": 0.94,
+      "carbohydrateG": 11.75,
+      "fatG": 0.12,
+      "fiberG": 2.4,
+      "sodiumMg": 0.0
+    }
+  },
+  {
+    "key": "apple",
+    "fdcId": 171688,
+    "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+    "per100g": {
+      "energyKcal": 52.0,
+      "proteinG": 0.26,
+      "carbohydrateG": 13.81,
+      "fatG": 0.17,
+      "fiberG": 2.4,
+      "sodiumMg": 1.0
+    }
+  },
+  {
+    "key": "pineapple",
+    "fdcId": 169124,
+    "description": "Pineapple, raw, all varieties",
+    "per100g": {
+      "energyKcal": 50.0,
+      "proteinG": 0.54,
+      "carbohydrateG": 13.12,
+      "fatG": 0.12,
+      "fiberG": 1.4,
+      "sodiumMg": 1.0
+    }
+  },
+  {
+    "key": "mango",
+    "fdcId": 169910,
+    "description": "Mangos, raw",
+    "per100g": {
+      "energyKcal": 60.0,
+      "proteinG": 0.82,
+      "carbohydrateG": 14.98,
+      "fatG": 0.38,
+      "fiberG": 1.6,
+      "sodiumMg": 1.0
+    }
+  },
+  {
+    "key": "pomelo",
+    "fdcId": 169097,
+    "description": "Oranges, raw, all commercial varieties",
+    "per100g": {
+      "energyKcal": 47.0,
+      "proteinG": 0.94,
+      "carbohydrateG": 11.75,
+      "fatG": 0.12,
+      "fiberG": 2.4,
+      "sodiumMg": 0.0
+    }
+  },
+  {
+    "key": "dates",
+    "fdcId": 168191,
+    "description": "Dates, medjool",
+    "per100g": {
+      "energyKcal": 277.0,
+      "proteinG": 1.81,
+      "carbohydrateG": 74.97,
+      "fatG": 0.15,
+      "fiberG": 6.7,
+      "sodiumMg": 1.0
+    }
+  },
+  {
+    "key": "coriander",
+    "fdcId": 170416,
+    "description": "Parsley, fresh",
+    "per100g": {
+      "energyKcal": 36.0,
+      "proteinG": 2.97,
+      "carbohydrateG": 6.33,
+      "fatG": 0.79,
+      "fiberG": 3.3,
+      "sodiumMg": 56.0
+    }
+  },
+  {
+    "key": "basil",
+    "fdcId": 172232,
+    "description": "Basil, fresh",
+    "per100g": {
+      "energyKcal": 23.0,
+      "proteinG": 3.15,
+      "carbohydrateG": 2.65,
+      "fatG": 0.64,
+      "fiberG": 1.6,
+      "sodiumMg": 4.0
+    }
+  },
+  {
+    "key": "dried-seaweed",
+    "fdcId": 168458,
+    "description": "Seaweed, laver, raw",
+    "per100g": {
+      "energyKcal": 35.0,
+      "proteinG": 5.81,
+      "carbohydrateG": 5.11,
+      "fatG": 0.28,
+      "fiberG": 0.3,
+      "sodiumMg": 48.0
+    }
+  },
+  {
+    "key": "peanuts",
+    "fdcId": 172430,
+    "description": "Peanuts, all types, raw",
+    "per100g": {
+      "energyKcal": 567.0,
+      "proteinG": 25.8,
+      "carbohydrateG": 16.13,
+      "fatG": 49.24,
+      "fiberG": 8.5,
+      "sodiumMg": 18.0
+    }
+  },
+  {
+    "key": "red-beans",
+    "fdcId": 173728,
+    "description": "Beans, adzuki, mature seeds, cooked, boiled, without salt",
+    "per100g": {
+      "energyKcal": 128.0,
+      "proteinG": 7.52,
+      "carbohydrateG": 24.77,
+      "fatG": 0.1,
+      "fiberG": 7.3,
+      "sodiumMg": 8.0
+    }
+  },
+  {
+    "key": "soy-sauce",
+    "fdcId": 174277,
+    "description": "Soy sauce made from soy and wheat (shoyu)",
+    "per100g": {
+      "energyKcal": 53.0,
+      "proteinG": 8.14,
+      "carbohydrateG": 4.93,
+      "fatG": 0.57,
+      "fiberG": 0.8,
+      "sodiumMg": 5493.0
+    }
+  },
+  {
+    "key": "oyster-sauce",
+    "fdcId": 174529,
+    "description": "Sauce, oyster, ready-to-serve",
+    "per100g": {
+      "energyKcal": 51.0,
+      "proteinG": 1.35,
+      "carbohydrateG": 10.92,
+      "fatG": 0.25,
+      "fiberG": 0.3,
+      "sodiumMg": 2733.0
+    }
+  },
+  {
+    "key": "fish-sauce",
+    "fdcId": 174531,
+    "description": "Sauce, fish, ready-to-serve",
+    "per100g": {
+      "energyKcal": 35.0,
+      "proteinG": 5.06,
+      "carbohydrateG": 3.64,
+      "fatG": 0.01,
+      "fiberG": 0.0,
+      "sodiumMg": 7851.0
+    }
+  },
+  {
+    "key": "barbecue-sauce",
+    "fdcId": 174523,
+    "description": "Sauce, barbecue",
+    "per100g": {
+      "energyKcal": 172.0,
+      "proteinG": 0.82,
+      "carbohydrateG": 40.77,
+      "fatG": 0.63,
+      "fiberG": 0.9,
+      "sodiumMg": 1027.0
+    }
+  },
+  {
+    "key": "tomato-sauce",
+    "fdcId": 170054,
+    "description": "Tomato products, canned, sauce",
+    "per100g": {
+      "energyKcal": 24.0,
+      "proteinG": 1.2,
+      "carbohydrateG": 5.31,
+      "fatG": 0.3,
+      "fiberG": 1.5,
+      "sodiumMg": 474.0
+    }
+  },
+  {
+    "key": "ketchup",
+    "fdcId": 170054,
+    "description": "Tomato products, canned, sauce",
+    "per100g": {
+      "energyKcal": 24.0,
+      "proteinG": 1.2,
+      "carbohydrateG": 5.31,
+      "fatG": 0.3,
+      "fiberG": 1.5,
+      "sodiumMg": 474.0
+    }
+  },
+  {
+    "key": "vinegar",
+    "fdcId": 172237,
+    "description": "Vinegar, distilled",
+    "per100g": {
+      "energyKcal": 18.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 0.04,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 2.0
+    }
+  },
+  {
+    "key": "balsamic-vinegar",
+    "fdcId": 172241,
+    "description": "Vinegar, balsamic",
+    "per100g": {
+      "energyKcal": 88.0,
+      "proteinG": 0.49,
+      "carbohydrateG": 17.03,
+      "fatG": 0.0,
+      "fiberG": 0,
+      "sodiumMg": 23.0
+    }
+  },
+  {
+    "key": "honey",
+    "fdcId": 169640,
+    "description": "Honey",
+    "per100g": {
+      "energyKcal": 304.0,
+      "proteinG": 0.3,
+      "carbohydrateG": 82.4,
+      "fatG": 0.0,
+      "fiberG": 0.2,
+      "sodiumMg": 4.0
+    }
+  },
+  {
+    "key": "sugar",
+    "fdcId": 169655,
+    "description": "Sugars, granulated",
+    "per100g": {
+      "energyKcal": 387.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 99.98,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 1.0
+    }
+  },
+  {
+    "key": "rock-sugar",
+    "fdcId": 169655,
+    "description": "Sugars, granulated",
+    "per100g": {
+      "energyKcal": 387.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 99.98,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 1.0
+    }
+  },
+  {
+    "key": "salt",
+    "fdcId": 173468,
+    "description": "Salt, table",
+    "per100g": {
+      "energyKcal": 0.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 0.0,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 38758.0
+    }
+  },
+  {
+    "key": "sesame-oil",
+    "fdcId": 171016,
+    "description": "Oil, sesame, salad or cooking",
+    "per100g": {
+      "energyKcal": 884.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 0.0,
+      "fatG": 100.0,
+      "fiberG": 0.0,
+      "sodiumMg": 0.0
+    }
+  },
+  {
+    "key": "olive-oil",
+    "fdcId": 171413,
+    "description": "Oil, olive, salad or cooking",
+    "per100g": {
+      "energyKcal": 884.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 0.0,
+      "fatG": 100.0,
+      "fiberG": 0.0,
+      "sodiumMg": 2.0
+    }
+  },
+  {
+    "key": "vegetable-oil",
+    "fdcId": 172370,
+    "description": "Oil, vegetable, soybean, refined",
+    "per100g": {
+      "energyKcal": 884.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 0.0,
+      "fatG": 100.0,
+      "fiberG": 0.0,
+      "sodiumMg": 0.0
+    }
+  },
+  {
+    "key": "butter",
+    "fdcId": 173430,
+    "description": "Butter, without salt",
+    "per100g": {
+      "energyKcal": 717.0,
+      "proteinG": 0.85,
+      "carbohydrateG": 0.06,
+      "fatG": 81.11,
+      "fiberG": 0.0,
+      "sodiumMg": 11.0
+    }
+  },
+  {
+    "key": "milk",
+    "fdcId": 171265,
+    "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "per100g": {
+      "energyKcal": 61.0,
+      "proteinG": 3.15,
+      "carbohydrateG": 4.8,
+      "fatG": 3.25,
+      "fiberG": 0.0,
+      "sodiumMg": 43.0
+    }
+  },
+  {
+    "key": "cream",
+    "fdcId": 170859,
+    "description": "Cream, fluid, heavy whipping",
+    "per100g": {
+      "energyKcal": 340.0,
+      "proteinG": 2.84,
+      "carbohydrateG": 2.84,
+      "fatG": 36.08,
+      "fiberG": 0.0,
+      "sodiumMg": 27.0
+    }
+  },
+  {
+    "key": "greek-yogurt",
+    "fdcId": 171304,
+    "description": "Yogurt, Greek, plain, whole milk",
+    "per100g": {
+      "energyKcal": 97.0,
+      "proteinG": 9.0,
+      "carbohydrateG": 3.98,
+      "fatG": 5.0,
+      "fiberG": 0.0,
+      "sodiumMg": 35.0
+    }
+  },
+  {
+    "key": "yogurt",
+    "fdcId": 171284,
+    "description": "Yogurt, plain, whole milk",
+    "per100g": {
+      "energyKcal": 61.0,
+      "proteinG": 3.47,
+      "carbohydrateG": 4.66,
+      "fatG": 3.25,
+      "fiberG": 0.0,
+      "sodiumMg": 46.0
+    }
+  },
+  {
+    "key": "coconut-milk",
+    "fdcId": 170173,
+    "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+    "per100g": {
+      "energyKcal": 197.0,
+      "proteinG": 2.02,
+      "carbohydrateG": 2.81,
+      "fatG": 21.33,
+      "fiberG": 0,
+      "sodiumMg": 13.0
+    }
+  },
+  {
+    "key": "parmesan",
+    "fdcId": 171247,
+    "description": "Cheese, parmesan, grated",
+    "per100g": {
+      "energyKcal": 420.0,
+      "proteinG": 28.42,
+      "carbohydrateG": 13.91,
+      "fatG": 27.84,
+      "fiberG": 0.0,
+      "sodiumMg": 1804.0
+    }
+  },
+  {
+    "key": "cheddar",
+    "fdcId": 170896,
+    "description": "Cheese spread, American or Cheddar cheese base, reduced fat",
+    "per100g": {
+      "energyKcal": 176.0,
+      "proteinG": 13.41,
+      "carbohydrateG": 10.71,
+      "fatG": 8.88,
+      "fiberG": 0.0,
+      "sodiumMg": 1102.0
+    }
+  },
+  {
+    "key": "feta",
+    "fdcId": 173420,
+    "description": "Cheese, feta",
+    "per100g": {
+      "energyKcal": 265.0,
+      "proteinG": 14.21,
+      "carbohydrateG": 3.88,
+      "fatG": 21.49,
+      "fiberG": 0.0,
+      "sodiumMg": 1139.0
+    }
+  },
+  {
+    "key": "soy-milk",
+    "fdcId": 173768,
+    "description": "Soymilk, original and vanilla, light, unsweetened, with added calcium, vitamins A and D",
+    "per100g": {
+      "energyKcal": 34.0,
+      "proteinG": 2.62,
+      "carbohydrateG": 3.85,
+      "fatG": 0.85,
+      "fiberG": 0.6,
+      "sodiumMg": 63.0
+    }
+  },
+  {
+    "key": "mustard",
+    "fdcId": 172234,
+    "description": "Mustard, prepared, yellow",
+    "per100g": {
+      "energyKcal": 60.0,
+      "proteinG": 3.74,
+      "carbohydrateG": 5.83,
+      "fatG": 3.34,
+      "fiberG": 4.0,
+      "sodiumMg": 1104.0
+    }
+  },
+  {
+    "key": "black-pepper",
+    "fdcId": 170931,
+    "description": "Spices, pepper, black",
+    "per100g": {
+      "energyKcal": 251.0,
+      "proteinG": 10.39,
+      "carbohydrateG": 63.95,
+      "fatG": 3.26,
+      "fiberG": 25.3,
+      "sodiumMg": 20.0
+    }
+  },
+  {
+    "key": "curry-powder",
+    "fdcId": 170924,
+    "description": "Spices, curry powder",
+    "per100g": {
+      "energyKcal": 325.0,
+      "proteinG": 14.29,
+      "carbohydrateG": 55.83,
+      "fatG": 14.01,
+      "fiberG": 53.2,
+      "sodiumMg": 52.0
+    }
+  },
+  {
+    "key": "ginger-powder",
+    "fdcId": 170926,
+    "description": "Spices, ginger, ground",
+    "per100g": {
+      "energyKcal": 335.0,
+      "proteinG": 8.98,
+      "carbohydrateG": 71.62,
+      "fatG": 4.24,
+      "fiberG": 14.1,
+      "sodiumMg": 27.0
+    }
+  },
+  {
+    "key": "cumin",
+    "fdcId": 170923,
+    "description": "Spices, cumin seed",
+    "per100g": {
+      "energyKcal": 375.0,
+      "proteinG": 17.81,
+      "carbohydrateG": 44.24,
+      "fatG": 22.27,
+      "fiberG": 10.5,
+      "sodiumMg": 168.0
+    }
+  },
+  {
+    "key": "cinnamon",
+    "fdcId": 171320,
+    "description": "Spices, cinnamon, ground",
+    "per100g": {
+      "energyKcal": 247.0,
+      "proteinG": 3.99,
+      "carbohydrateG": 80.59,
+      "fatG": 1.24,
+      "fiberG": 53.1,
+      "sodiumMg": 10.0
+    }
+  },
+  {
+    "key": "stock",
+    "fdcId": 174536,
+    "description": "Soup, chicken broth, ready-to-serve",
+    "per100g": {
+      "energyKcal": 6.0,
+      "proteinG": 0.64,
+      "carbohydrateG": 0.44,
+      "fatG": 0.21,
+      "fiberG": 0.0,
+      "sodiumMg": 371.0
+    }
+  },
+  {
+    "key": "cola",
+    "fdcId": 174852,
+    "description": "Beverages, carbonated, cola, regular",
+    "per100g": {
+      "energyKcal": 42.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 10.36,
+      "fatG": 0.25,
+      "fiberG": 0.0,
+      "sodiumMg": 3.0
+    }
+  },
+  {
+    "key": "water",
+    "fdcId": 173647,
+    "description": "Beverages, water, tap, drinking",
+    "per100g": {
+      "energyKcal": 0.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 0.0,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 4.0
+    }
+  },
+  {
+    "key": "chili-red",
+    "fdcId": 170106,
+    "description": "Peppers, hot chili, red, raw",
+    "per100g": {
+      "energyKcal": 40.0,
+      "proteinG": 1.87,
+      "carbohydrateG": 8.81,
+      "fatG": 0.44,
+      "fiberG": 1.5,
+      "sodiumMg": 9.0
+    }
+  },
+  {
+    "key": "chili-green",
+    "fdcId": 170497,
+    "description": "Peppers, hot chili, green, raw",
+    "per100g": {
+      "energyKcal": 40.0,
+      "proteinG": 2.0,
+      "carbohydrateG": 9.46,
+      "fatG": 0.2,
+      "fiberG": 1.5,
+      "sodiumMg": 7.0
+    }
+  },
+  {
+    "key": "cabbage",
+    "fdcId": 169975,
+    "description": "Cabbage, raw",
+    "per100g": {
+      "energyKcal": 25.0,
+      "proteinG": 1.28,
+      "carbohydrateG": 5.8,
+      "fatG": 0.1,
+      "fiberG": 2.5,
+      "sodiumMg": 18.0
+    }
+  },
+  {
+    "key": "black-beans",
+    "fdcId": 173735,
+    "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+    "per100g": {
+      "energyKcal": 132.0,
+      "proteinG": 8.86,
+      "carbohydrateG": 23.71,
+      "fatG": 0.54,
+      "fiberG": 8.7,
+      "sodiumMg": 1.0
+    }
+  },
+  {
+    "key": "taro",
+    "fdcId": 169308,
+    "description": "Taro, raw",
+    "per100g": {
+      "energyKcal": 112.0,
+      "proteinG": 1.5,
+      "carbohydrateG": 26.46,
+      "fatG": 0.2,
+      "fiberG": 4.1,
+      "sodiumMg": 11.0
+    }
+  },
+  {
+    "key": "brown-mushrooms",
+    "fdcId": 168434,
+    "description": "Mushrooms, brown, italian, or crimini, raw",
+    "per100g": {
+      "energyKcal": 22.0,
+      "proteinG": 2.5,
+      "carbohydrateG": 4.3,
+      "fatG": 0.1,
+      "fiberG": 0.6,
+      "sodiumMg": 6.0
+    }
+  },
+  {
+    "key": "white-mushrooms",
+    "fdcId": 169251,
+    "description": "Mushrooms, white, raw",
+    "per100g": {
+      "energyKcal": 22.0,
+      "proteinG": 3.09,
+      "carbohydrateG": 3.26,
+      "fatG": 0.34,
+      "fiberG": 1.0,
+      "sodiumMg": 5.0
+    }
+  },
+  {
+    "key": "white-wine",
+    "fdcId": 174837,
+    "description": "Alcoholic beverage, wine, table, white",
+    "per100g": {
+      "energyKcal": 82.0,
+      "proteinG": 0.07,
+      "carbohydrateG": 2.6,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 5.0
+    }
+  },
+  {
+    "key": "cooking-wine",
+    "fdcId": 169070,
+    "description": "Alcoholic beverage, wine, cooking",
+    "per100g": {
+      "energyKcal": 50.0,
+      "proteinG": 0.5,
+      "carbohydrateG": 6.3,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 626.0
+    }
+  },
+  {
+    "key": "lime",
+    "fdcId": 168155,
+    "description": "Limes, raw",
+    "per100g": {
+      "energyKcal": 30.0,
+      "proteinG": 0.7,
+      "carbohydrateG": 10.54,
+      "fatG": 0.2,
+      "fiberG": 2.8,
+      "sodiumMg": 2.0
+    }
+  },
+  {
+    "key": "asian-pear",
+    "fdcId": 168177,
+    "description": "Pears, asian, raw",
+    "per100g": {
+      "energyKcal": 42.0,
+      "proteinG": 0.5,
+      "carbohydrateG": 10.65,
+      "fatG": 0.23,
+      "fiberG": 3.6,
+      "sodiumMg": 0.0
+    }
+  },
+  {
+    "key": "dried-thyme",
+    "fdcId": 170938,
+    "description": "Spices, thyme, dried",
+    "per100g": {
+      "energyKcal": 276.0,
+      "proteinG": 9.11,
+      "carbohydrateG": 63.94,
+      "fatG": 7.43,
+      "fiberG": 37.0,
+      "sodiumMg": 55.0
+    }
+  },
+  {
+    "key": "fresh-thyme",
+    "fdcId": 173470,
+    "description": "Thyme, fresh",
+    "per100g": {
+      "energyKcal": 101.0,
+      "proteinG": 5.56,
+      "carbohydrateG": 24.45,
+      "fatG": 1.68,
+      "fiberG": 14.0,
+      "sodiumMg": 9.0
+    }
+  },
+  {
+    "key": "dried-rosemary",
+    "fdcId": 171333,
+    "description": "Spices, rosemary, dried",
+    "per100g": {
+      "energyKcal": 331.0,
+      "proteinG": 4.88,
+      "carbohydrateG": 64.06,
+      "fatG": 15.22,
+      "fiberG": 42.6,
+      "sodiumMg": 50.0
+    }
+  },
+  {
+    "key": "fresh-rosemary",
+    "fdcId": 173473,
+    "description": "Rosemary, fresh",
+    "per100g": {
+      "energyKcal": 131.0,
+      "proteinG": 3.31,
+      "carbohydrateG": 20.7,
+      "fatG": 5.86,
+      "fiberG": 14.1,
+      "sodiumMg": 26.0
+    }
+  },
+  {
+    "key": "saffron",
+    "fdcId": 170934,
+    "description": "Spices, saffron",
+    "per100g": {
+      "energyKcal": 310.0,
+      "proteinG": 11.43,
+      "carbohydrateG": 65.37,
+      "fatG": 5.85,
+      "fiberG": 3.9,
+      "sodiumMg": 148.0
+    }
+  },
+  {
+    "key": "mint",
+    "fdcId": 173475,
+    "description": "Spearmint, fresh",
+    "per100g": {
+      "energyKcal": 44.0,
+      "proteinG": 3.29,
+      "carbohydrateG": 8.41,
+      "fatG": 0.73,
+      "fiberG": 6.8,
+      "sodiumMg": 30.0
+    }
+  },
+  {
+    "key": "olives",
+    "fdcId": 169094,
+    "description": "Olives, ripe, canned (small-extra large)",
+    "per100g": {
+      "energyKcal": 116.0,
+      "proteinG": 0.84,
+      "carbohydrateG": 6.04,
+      "fatG": 10.9,
+      "fiberG": 1.6,
+      "sodiumMg": 735.0
+    }
+  },
+  {
+    "key": "sesame-seeds",
+    "fdcId": 170150,
+    "description": "Seeds, sesame seeds, whole, dried",
+    "per100g": {
+      "energyKcal": 573.0,
+      "proteinG": 17.73,
+      "carbohydrateG": 23.45,
+      "fatG": 49.67,
+      "fiberG": 11.8,
+      "sodiumMg": 11.0
+    }
+  },
+  {
+    "key": "french-bread",
+    "fdcId": 172675,
+    "description": "Bread, french or vienna (includes sourdough)",
+    "per100g": {
+      "energyKcal": 272.0,
+      "proteinG": 10.75,
+      "carbohydrateG": 51.88,
+      "fatG": 2.42,
+      "fiberG": 2.2,
+      "sodiumMg": 602.0
+    }
+  },
+  {
+    "key": "chili-powder",
+    "fdcId": 170932,
+    "description": "Spices, pepper, red or cayenne",
+    "per100g": {
+      "energyKcal": 318.0,
+      "proteinG": 12.01,
+      "carbohydrateG": 56.63,
+      "fatG": 17.27,
+      "fiberG": 27.2,
+      "sodiumMg": 30.0
+    }
+  },
+  {
+    "key": "enoki",
+    "fdcId": 169382,
+    "description": "Mushrooms, enoki, raw",
+    "per100g": {
+      "energyKcal": 37.0,
+      "proteinG": 2.66,
+      "carbohydrateG": 7.81,
+      "fatG": 0.29,
+      "fiberG": 2.7,
+      "sodiumMg": 3.0
+    }
+  },
+  {
+    "key": "black-sesame",
+    "fdcId": 170150,
+    "description": "Seeds, sesame seeds, whole, dried",
+    "per100g": {
+      "energyKcal": 573.0,
+      "proteinG": 17.73,
+      "carbohydrateG": 23.45,
+      "fatG": 49.67,
+      "fiberG": 11.8,
+      "sodiumMg": 11.0
+    }
+  },
+  {
+    "key": "green-peas",
+    "fdcId": 170016,
+    "description": "Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)",
+    "per100g": {
+      "energyKcal": 77.0,
+      "proteinG": 5.22,
+      "carbohydrateG": 13.62,
+      "fatG": 0.4,
+      "fiberG": 4.5,
+      "sodiumMg": 108.0
+    }
+  },
+  {
+    "key": "bitter-melon",
+    "fdcId": 168393,
+    "description": "Balsam-pear (bitter gourd), pods, raw",
+    "per100g": {
+      "energyKcal": 17.0,
+      "proteinG": 1.0,
+      "carbohydrateG": 3.7,
+      "fatG": 0.17,
+      "fiberG": 2.8,
+      "sodiumMg": 5.0
+    }
+  },
+  {
+    "key": "zucchini",
+    "fdcId": 169291,
+    "description": "Squash, summer, zucchini, includes skin, raw",
+    "per100g": {
+      "energyKcal": 17.0,
+      "proteinG": 1.21,
+      "carbohydrateG": 3.11,
+      "fatG": 0.32,
+      "fiberG": 1.0,
+      "sodiumMg": 8.0
+    }
+  },
+  {
+    "key": "chickpeas",
+    "fdcId": 173800,
+    "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
+    "per100g": {
+      "energyKcal": 139.0,
+      "proteinG": 7.05,
+      "carbohydrateG": 22.53,
+      "fatG": 2.77,
+      "fiberG": 6.4,
+      "sodiumMg": 246.0
+    }
+  },
+  {
+    "key": "mozzarella",
+    "fdcId": 170845,
+    "description": "Cheese, mozzarella, whole milk",
+    "per100g": {
+      "energyKcal": 299.0,
+      "proteinG": 22.17,
+      "carbohydrateG": 2.4,
+      "fatG": 22.14,
+      "fiberG": 0.0,
+      "sodiumMg": 486.0
+    }
+  },
+  {
+    "key": "red-wine",
+    "fdcId": 173190,
+    "description": "Alcoholic beverage, wine, table, red",
+    "per100g": {
+      "energyKcal": 85.0,
+      "proteinG": 0.07,
+      "carbohydrateG": 2.61,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 4.0
+    }
+  },
+  {
+    "key": "cherries",
+    "fdcId": 171719,
+    "description": "Cherries, sweet, raw",
+    "per100g": {
+      "energyKcal": 63.0,
+      "proteinG": 1.06,
+      "carbohydrateG": 16.01,
+      "fatG": 0.2,
+      "fiberG": 2.1,
+      "sodiumMg": 0.0
+    }
+  },
+  {
+    "key": "pumpkin",
+    "fdcId": 168448,
+    "description": "Pumpkin, raw",
+    "per100g": {
+      "energyKcal": 26.0,
+      "proteinG": 1.0,
+      "carbohydrateG": 6.5,
+      "fatG": 0.1,
+      "fiberG": 0.5,
+      "sodiumMg": 1.0
+    }
+  },
+  {
+    "key": "miso",
+    "fdcId": 172442,
+    "description": "Miso",
+    "per100g": {
+      "energyKcal": 198.0,
+      "proteinG": 12.79,
+      "carbohydrateG": 25.37,
+      "fatG": 6.01,
+      "fiberG": 5.4,
+      "sodiumMg": 3728.0
+    }
+  },
+  {
+    "key": "red-lentils",
+    "fdcId": 174284,
+    "description": "Lentils, pink or red, raw",
+    "per100g": {
+      "energyKcal": 358.0,
+      "proteinG": 23.91,
+      "carbohydrateG": 63.1,
+      "fatG": 2.17,
+      "fiberG": 10.8,
+      "sodiumMg": 7.0
+    }
+  },
+  {
+    "key": "gelatin",
+    "fdcId": 169599,
+    "description": "Gelatins, dry powder, unsweetened",
+    "per100g": {
+      "energyKcal": 335.0,
+      "proteinG": 85.6,
+      "carbohydrateG": 0.0,
+      "fatG": 0.1,
+      "fiberG": 0.0,
+      "sodiumMg": 196.0
+    }
+  },
+  {
+    "key": "raisins",
+    "fdcId": 168165,
+    "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+    "per100g": {
+      "energyKcal": 299.0,
+      "proteinG": 3.3,
+      "carbohydrateG": 79.32,
+      "fatG": 0.25,
+      "fiberG": 4.5,
+      "sodiumMg": 26.0
+    }
+  },
+  {
+    "key": "active-dry-yeast",
+    "fdcId": 175043,
+    "description": "Leavening agents, yeast, baker's, active dry",
+    "per100g": {
+      "energyKcal": 325.0,
+      "proteinG": 40.44,
+      "carbohydrateG": 41.22,
+      "fatG": 7.61,
+      "fiberG": 26.9,
+      "sodiumMg": 51.0
+    }
+  },
+  {
+    "key": "kimchi",
+    "fdcId": 170392,
+    "description": "Cabbage, kimchi",
+    "per100g": {
+      "energyKcal": 15.0,
+      "proteinG": 1.1,
+      "carbohydrateG": 2.4,
+      "fatG": 0.5,
+      "fiberG": 1.6,
+      "sodiumMg": 498.0
+    }
+  },
+  {
+    "key": "worcestershire",
+    "fdcId": 171610,
+    "description": "Sauce, worcestershire",
+    "per100g": {
+      "energyKcal": 77.0,
+      "proteinG": 0.0,
+      "carbohydrateG": 19.17,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 1300.0
+    }
+  },
+  {
+    "key": "sake",
+    "fdcId": 167723,
+    "description": "Alcoholic beverage, rice (sake)",
+    "per100g": {
+      "energyKcal": 134.0,
+      "proteinG": 0.5,
+      "carbohydrateG": 5.0,
+      "fatG": 0.0,
+      "fiberG": 0.0,
+      "sodiumMg": 2.0
+    }
+  }
+]
