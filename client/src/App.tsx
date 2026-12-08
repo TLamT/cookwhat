@@ -1,46 +1,75 @@
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import RecipeDialog from "@/components/RecipeDialog";
+import ShoppingDrawer from "@/components/ShoppingDrawer";
+import { AppStateProvider } from "@/contexts/AppState";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import Favorites from "@/pages/Favorites";
+import Home from "@/pages/Home";
+import Recipes from "@/pages/Recipes";
+import { Toaster } from "sonner";
+import { useEffect, type CSSProperties } from "react";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
 
-// NOTE: About pages
-// - When the app has many pages, lazy-load them instead of importing each one above:
-//   `const Foo = lazy(() => import("./pages/Foo"))`, and wrap `<Switch>` in `<Suspense>`
-// - A page imported above is fetched on every load, and Preview requests each source file
-//   separately, so the number of requests grows with the number of pages
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  return null;
+}
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={Home} />
+      <Route path="/recipes" component={Recipes} />
+      <Route path="/favorites" component={Favorites} />
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
+      <LanguageProvider>
+        <ThemeProvider defaultTheme="light">
+          <AppStateProvider>
+            <div className="flex min-h-screen flex-col">
+              <ScrollToTop />
+              <Header />
+              <main className="flex-1">
+                <Router />
+              </main>
+              <Footer />
+            </div>
+            <RecipeDialog />
+            <ShoppingDrawer />
+            <Toaster
+              position="top-center"
+              theme="light"
+              toastOptions={{
+                classNames: {
+                  toast: "cookwhat-toast",
+                  title: "font-medium",
+                },
+              }}
+              style={
+                {
+                  "--normal-bg": "#FFFDF8",
+                  "--normal-text": "#1E2A23",
+                  "--normal-border": "#DED5C4",
+                } as CSSProperties
+              }
+            />
+          </AppStateProvider>
+        </ThemeProvider>
+      </LanguageProvider>
     </ErrorBoundary>
   );
 }

@@ -1,0 +1,8 @@
+{
+  "routes": [
+    { "path": "/", "title": "Tonight's meal · 今晚餐單" },
+    { "path": "/recipes", "title": "Recipes · 食譜庫" },
+    { "path": "/favorites", "title": "Saved · 收藏" },
+    { "path": "/404", "title": "404 · 搵唔到頁面" }
+  ]
+}

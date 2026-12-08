@@ -1,0 +1,174 @@
+import { useLanguage } from "@/contexts/LanguageContext";
+import { fill } from "@/lib/format";
+import { formatCost } from "@/lib/meal";
+import { cn } from "@/lib/utils";
+import { ArrowRight, Info, Minus, Plus, Shuffle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+
+interface MealGeneratorProps {
+  servings: number;
+  budget: number;
+  minCost: number;
+  onServingsChange: (servings: number) => void;
+  onBudgetChange: (budget: number) => void;
+  onGenerate: () => void;
+}
+
+export default function MealGenerator({
+  servings,
+  budget,
+  minCost,
+  onServingsChange,
+  onBudgetChange,
+  onGenerate,
+}: MealGeneratorProps) {
+  const { lang, t } = useLanguage();
+  const [budgetText, setBudgetText] = useState(String(budget));
+  const presetBase = Math.max(10, Math.ceil(minCost / 10) * 10);
+  const presets = [
+    presetBase,
+    presetBase + 50,
+    presetBase + 100,
+    presetBase + 160,
+  ];
+
+  useEffect(() => {
+    setBudgetText(String(budget));
+  }, [budget]);
+
+  const commitBudget = (next: string) => {
+    setBudgetText(next);
+    const parsed = Number(next);
+    if (Number.isFinite(parsed) && parsed >= 10) {
+      onBudgetChange(Math.min(5000, Math.round(parsed)));
+    }
+  };
+
+  const handleGenerate = () => {
+    const parsed = Number(budgetText);
+    if (!Number.isFinite(parsed) || parsed < 10) {
+      toast.error(t.generator.invalidBudget);
+      setBudgetText(String(budget));
+      return;
+    }
+    onGenerate();
+  };
+
+  return (
+    <div className="relative overflow-hidden rounded-[1.6rem] border border-border bg-cream p-5 shadow-[0_24px_60px_-42px_rgba(30,42,35,0.55)] sm:p-6">
+      <div className="pointer-events-none absolute -top-10 -right-10 size-28 rounded-full border border-forest/10" />
+      <div className="pointer-events-none absolute top-4 right-5 font-display text-[10px] tracking-[0.22em] text-muted-foreground/40 uppercase">
+        No. 01
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label className="field-label">{t.generator.servingsLabel}</label>
+          <div className="mt-2 flex h-12 items-center justify-between rounded-xl border border-border bg-paper px-1.5">
+            <button
+              type="button"
+              onClick={() => onServingsChange(Math.max(1, servings - 1))}
+              disabled={servings <= 1}
+              className="flex size-9 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-oat disabled:opacity-30"
+              aria-label={t.generator.decreaseServings}
+            >
+              <Minus className="size-4" />
+            </button>
+            <span className="flex items-baseline gap-1">
+              <span className="font-display text-2xl leading-none">{servings}</span>
+              <span className="text-[11px] text-muted-foreground">
+                {t.generator.peopleUnit}
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={() => onServingsChange(Math.min(8, servings + 1))}
+              disabled={servings >= 8}
+              className="flex size-9 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-oat disabled:opacity-30"
+              aria-label={t.generator.increaseServings}
+            >
+              <Plus className="size-4" />
+            </button>
+          </div>
+          <p className="mt-1.5 text-[10px] text-muted-foreground/70">
+            {t.generator.servingsHint}
+          </p>
+        </div>
+
+        <div>
+          <label htmlFor="meal-budget" className="field-label">
+            {t.generator.budgetLabel}
+          </label>
+          <div className="mt-2 flex h-12 items-center gap-2 rounded-xl border border-border bg-paper px-3 transition-colors focus-within:border-forest/50">
+            <span className="text-sm text-muted-foreground">
+              {t.common.hkDollar}
+            </span>
+            <input
+              id="meal-budget"
+              type="number"
+              inputMode="numeric"
+              min={10}
+              max={5000}
+              step={10}
+              value={budgetText}
+              onChange={(event) => commitBudget(event.target.value)}
+              onBlur={() => {
+                if (!budgetText || Number(budgetText) < 10) {
+                  setBudgetText(String(budget));
+                }
+              }}
+              className="h-full w-full bg-transparent text-xl font-semibold tabular-nums text-ink outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            />
+          </div>
+          <p className="mt-1.5 text-[10px] text-muted-foreground/70">
+            {t.generator.budgetHint}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
+        {presets.map((preset) => (
+          <button
+            key={preset}
+            type="button"
+            onClick={() => {
+              setBudgetText(String(preset));
+              onBudgetChange(preset);
+            }}
+            className={cn(
+              "rounded-full border px-3 py-1 text-[11px] font-medium tabular-nums transition-colors",
+              budget === preset
+                ? "border-forest bg-forest text-paper"
+                : "border-border bg-transparent text-muted-foreground hover:border-forest/30 hover:text-ink"
+            )}
+          >
+            ${preset}
+          </button>
+        ))}
+        <span className="ml-auto flex items-center gap-1 text-[10px] text-muted-foreground/70">
+          <Info className="size-3" />
+          {fill(t.generator.minHint, { cost: formatCost(minCost) })}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        onClick={handleGenerate}
+        className="group mt-5 flex h-[52px] w-full items-center justify-between rounded-full bg-forest pr-2 pl-6 text-sm font-medium text-paper transition-all hover:bg-forest/95 hover:shadow-[0_14px_30px_-18px_rgba(46,75,60,0.9)] active:scale-[0.99]"
+      >
+        <span className="flex items-center gap-2">
+          <Shuffle className="size-4 text-sage" />
+          {lang === "zh" ? t.generator.generate : t.generator.generate}
+        </span>
+        <span className="flex size-9 items-center justify-center rounded-full bg-paper/10 transition-transform group-hover:translate-x-0.5">
+          <ArrowRight className="size-4" />
+        </span>
+      </button>
+
+      <p className="mt-3 text-center text-[10px] leading-relaxed text-muted-foreground/60">
+        {t.hero.note}
+      </p>
+    </div>
+  );
+}
