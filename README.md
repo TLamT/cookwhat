@@ -1,5 +1,7 @@
 # 餐餐煮乜好
 
+**線上網站：** [立即開啟 CookWhat](https://cookwhat-tsangtaklams-projects.vercel.app/)
+
 React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
 
 - `pnpm dev`: development server; honors `PORT` (default 3000).
