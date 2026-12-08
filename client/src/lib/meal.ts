@@ -100,16 +100,16 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 export type CuisinePreference = "all" | Cuisine;
-export type ProteinPreference = "all" | Exclude<Protein, "other">;
+export type ProteinPreference = Exclude<Protein, "other">;
 
 export interface MealPreferences {
   cuisine: CuisinePreference;
-  protein: ProteinPreference;
+  proteins: ProteinPreference[];
 }
 
 export const DEFAULT_MEAL_PREFERENCES: MealPreferences = {
   cuisine: "all",
-  protein: "all",
+  proteins: [],
 };
 
 export function mealMatchesPreferences(
@@ -124,13 +124,17 @@ export function mealMatchesPreferences(
     ...(includeSoup && meal.soup ? [meal.soup] : []),
     ...(includeDessert && meal.dessert ? [meal.dessert] : []),
   ];
-  return activeRecipes.every(
-    (recipe) =>
-      (preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine) &&
-      (recipe.role !== "main" ||
-        preferences.protein === "all" ||
-        recipe.protein === preferences.protein)
-  );
+  return activeRecipes.every((recipe) => {
+    const matchesCuisine =
+      preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine;
+    const matchesProtein =
+      recipe.role !== "main" ||
+      preferences.proteins.length === 0 ||
+      (recipe.protein !== undefined &&
+        recipe.protein !== "other" &&
+        preferences.proteins.includes(recipe.protein));
+    return matchesCuisine && matchesProtein;
+  });
 }
 
 function coursePools(preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES) {
@@ -140,7 +144,10 @@ function coursePools(preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES) {
       : pool.filter((recipe) => recipe.cuisine === preferences.cuisine);
   const mains = byCuisine(MAIN_RECIPES).filter(
     (recipe) =>
-      preferences.protein === "all" || recipe.protein === preferences.protein
+      preferences.proteins.length === 0 ||
+      (recipe.protein !== undefined &&
+        recipe.protein !== "other" &&
+        preferences.proteins.includes(recipe.protein))
   );
   const vegetableSides = SIDE_RECIPES.filter(
     (recipe) => recipe.category === "vegetable"

@@ -50,6 +50,13 @@ export default function MealGenerator({
     presetBase + 100,
     presetBase + 160,
   ];
+  const proteinOptions: { value: ProteinPreference; label: string }[] = [
+    { value: "pork", label: t.generator.proteinOptions.pork },
+    { value: "beef", label: t.generator.proteinOptions.beef },
+    { value: "chicken", label: t.generator.proteinOptions.chicken },
+    { value: "seafood", label: t.generator.proteinOptions.seafood },
+    { value: "lamb", label: t.generator.proteinOptions.lamb },
+  ];
 
   useEffect(() => {
     setBudgetText(String(budget));
@@ -64,6 +71,13 @@ export default function MealGenerator({
     const normalized = Math.min(5000, Math.round(parsed));
     setBudgetText(String(normalized));
     onBudgetChange(normalized);
+  };
+
+  const toggleProtein = (protein: ProteinPreference) => {
+    const proteins = preferences.proteins.includes(protein)
+      ? preferences.proteins.filter((selected) => selected !== protein)
+      : [...preferences.proteins, protein];
+    onPreferencesChange({ ...preferences, proteins });
   };
 
   const handleGenerate = () => {
@@ -203,30 +217,50 @@ export default function MealGenerator({
               ))}
             </select>
           </label>
-          <label className="block text-[10px] text-muted-foreground">
-            {t.generator.proteinLabel}
-            <select
-              value={preferences.protein}
-              onChange={(event) =>
-                onPreferencesChange({
-                  ...preferences,
-                  protein: event.target.value as ProteinPreference,
-                })
-              }
-              className="mt-1.5 h-10 w-full rounded-xl border border-border bg-paper px-3 text-xs text-ink outline-none focus:border-forest/50 focus:ring-2 focus:ring-forest/10"
-            >
-              {[
-                ["all", t.generator.proteinOptions.all],
-                ["pork", t.generator.proteinOptions.pork],
-                ["beef", t.generator.proteinOptions.beef],
-                ["chicken", t.generator.proteinOptions.chicken],
-                ["seafood", t.generator.proteinOptions.seafood],
-                ["lamb", t.generator.proteinOptions.lamb],
-              ].map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
-            </select>
-          </label>
+          <fieldset className="min-w-0">
+            <legend className="block text-[10px] text-muted-foreground">
+              {t.generator.proteinLabel}
+            </legend>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                aria-pressed={preferences.proteins.length === 0}
+                onClick={() =>
+                  onPreferencesChange({ ...preferences, proteins: [] })
+                }
+                className={cn(
+                  "rounded-full border px-3 py-2 text-[11px] font-medium transition-colors",
+                  preferences.proteins.length === 0
+                    ? "border-forest bg-forest text-paper"
+                    : "border-border bg-paper text-muted-foreground hover:border-forest/30 hover:text-ink"
+                )}
+              >
+                {t.generator.proteinOptions.all}
+              </button>
+              {proteinOptions.map((option) => {
+                const selected = preferences.proteins.includes(option.value);
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => toggleProtein(option.value)}
+                    className={cn(
+                      "rounded-full border px-3 py-2 text-[11px] font-medium transition-colors",
+                      selected
+                        ? "border-forest bg-forest text-paper"
+                        : "border-border bg-paper text-muted-foreground hover:border-forest/30 hover:text-ink"
+                    )}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-1.5 text-[10px] text-muted-foreground/70">
+              {t.generator.proteinHint}
+            </p>
+          </fieldset>
         </div>
       </div>
 

@@ -5305,6 +5305,20 @@ for (const recipe of RECIPES) {
   else recipe.protein = "other";
 }
 
+const SPICY_INGREDIENT_PATTERN =
+  /辣|chilli?|jalape[ñn]o|cayenne|sriracha|gochujang|sambal|harissa|hot\s+(?:pepper|paprika|sauce)|sichuan\s+pepper/i;
+const OPTIONAL_INGREDIENT_PATTERN = /可選|optional/i;
+
+export function isSpicyRecipe(recipe: Recipe): boolean {
+  return [...recipe.ingredients, ...recipe.seasonings].some(({ name }) => {
+    const ingredientName = `${name.zh} ${name.en}`;
+    return (
+      SPICY_INGREDIENT_PATTERN.test(ingredientName) &&
+      !OPTIONAL_INGREDIENT_PATTERN.test(ingredientName)
+    );
+  });
+}
+
 export const RECIPE_MAP: Record<string, Recipe> = RECIPES.reduce(
   (acc, recipe) => {
     acc[recipe.id] = recipe;

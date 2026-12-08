@@ -32,23 +32,24 @@ const startingMeal: Meal = {
 };
 
 const preferences: MealPreferences[] = [
-  { cuisine: "chinese", protein: "all" },
-  { cuisine: "western", protein: "all" },
-  { cuisine: "all", protein: "pork" },
-  { cuisine: "all", protein: "beef" },
-  { cuisine: "all", protein: "chicken" },
-  { cuisine: "all", protein: "seafood" },
-  { cuisine: "western", protein: "beef" },
-  { cuisine: "chinese", protein: "chicken" },
-  { cuisine: "chinese", protein: "pork" },
-  { cuisine: "chinese", protein: "beef" },
-  { cuisine: "chinese", protein: "seafood" },
-  { cuisine: "western", protein: "pork" },
-  { cuisine: "western", protein: "chicken" },
-  { cuisine: "western", protein: "seafood" },
-  { cuisine: "international", protein: "all" },
-  { cuisine: "international", protein: "lamb" },
-  { cuisine: "all", protein: "lamb" },
+  { cuisine: "chinese", proteins: [] },
+  { cuisine: "western", proteins: [] },
+  { cuisine: "all", proteins: ["pork"] },
+  { cuisine: "all", proteins: ["beef"] },
+  { cuisine: "all", proteins: ["chicken"] },
+  { cuisine: "all", proteins: ["seafood"] },
+  { cuisine: "western", proteins: ["beef"] },
+  { cuisine: "chinese", proteins: ["chicken"] },
+  { cuisine: "chinese", proteins: ["pork"] },
+  { cuisine: "chinese", proteins: ["beef"] },
+  { cuisine: "chinese", proteins: ["seafood"] },
+  { cuisine: "western", proteins: ["pork"] },
+  { cuisine: "western", proteins: ["chicken"] },
+  { cuisine: "western", proteins: ["seafood"] },
+  { cuisine: "international", proteins: [] },
+  { cuisine: "international", proteins: ["lamb"] },
+  { cuisine: "all", proteins: ["lamb"] },
+  { cuisine: "all", proteins: ["beef", "chicken"] },
 ];
 
 describe("meal options", () => {
@@ -93,7 +94,7 @@ describe("meal options", () => {
     expect(
       mealMatchesPreferences(
         startingMeal,
-        { cuisine: "western", protein: "all" },
+        { cuisine: "western", proteins: [] },
         true,
         false
       )
@@ -101,7 +102,7 @@ describe("meal options", () => {
     expect(
       mealMatchesPreferences(
         startingMeal,
-        { cuisine: "all", protein: "all" },
+        { cuisine: "all", proteins: [] },
         true,
         false
       )
@@ -149,7 +150,7 @@ describe("meal options", () => {
   });
 
   it("keeps dessert selection and minimum cost within the chosen cuisine", () => {
-    const western = { cuisine: "western", protein: "all" } as const;
+    const western = { cuisine: "western", proteins: [] } as const;
     const minimum = cheapestMealCost(
       2,
       noLocks,
@@ -180,7 +181,7 @@ describe("meal options", () => {
       current: startingMeal,
       includeSoup: true,
       includeDessert: true,
-      preferences: { cuisine: "international", protein: "all" },
+      preferences: { cuisine: "international", proteins: [] },
     });
     expect(result.meal.main.cuisine).toBe("international");
     expect(result.meal.side.cuisine).toBe("international");
@@ -200,13 +201,13 @@ describe("meal options", () => {
       current,
       includeSoup: false,
       includeDessert: false,
-      preferences: { cuisine: "western", protein: "beef" },
+      preferences: { cuisine: "western", proteins: ["beef"] },
     });
     expect(result.meal.main.cuisine).toBe("western");
     expect(result.meal.main.protein).toBe("beef");
   });
 
-  it.each(preferences)("keeps generated dishes within $cuisine/$protein preference", (choice) => {
+  it.each(preferences)("keeps generated dishes within $cuisine/$proteins preference", (choice) => {
     const result = generateMeal({
       servings: 2,
       budget: 1000,
@@ -223,8 +224,8 @@ describe("meal options", () => {
         result.meal.main.cuisine
       );
     }
-    if (choice.protein !== "all") {
-      expect(result.meal.main.protein).toBe(choice.protein);
+    if (choice.proteins.length > 0) {
+      expect(choice.proteins).toContain(result.meal.main.protein);
     }
     if (choice.cuisine !== "all") {
       expect(result.meal.side.cuisine).toBe(choice.cuisine);
@@ -232,7 +233,7 @@ describe("meal options", () => {
     }
   });
 
-  it.each(preferences)("calculates a feasible minimum for $cuisine/$protein", (choice) => {
+  it.each(preferences)("calculates a feasible minimum for $cuisine/$proteins", (choice) => {
     const minimum = cheapestMealCost(
       2,
       noLocks,
