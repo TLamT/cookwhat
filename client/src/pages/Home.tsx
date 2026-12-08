@@ -9,6 +9,7 @@ import {
   SOUP_RECIPES,
 } from "@/data/recipes";
 import {
+  availableSpicePreferences,
   cheapestMealCost,
   DEFAULT_MEAL_PREFERENCES,
   generateMeal,
@@ -170,7 +171,14 @@ export default function Home() {
   };
 
   const handlePreferencesChange = (next: MealPreferences) => {
-    setPreferences(next);
+    const selectedSpice = next.spice ?? "all";
+    const normalized =
+      selectedSpice !== "all" &&
+      !availableSpicePreferences(next).includes(selectedSpice)
+        ? { ...next, spice: "all" as const }
+        : next;
+    if (normalized !== next) toast.info(t.generator.spiceUnavailable);
+    setPreferences(normalized);
     setLocked(NO_LOCKS);
   };
 

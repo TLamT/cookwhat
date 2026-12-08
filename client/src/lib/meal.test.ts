@@ -6,8 +6,10 @@ import {
   RECIPES,
   SIDE_RECIPES,
   SOUP_RECIPES,
+  isSpicyRecipe,
 } from "@/data/recipes";
 import {
+  availableSpicePreferences,
   cheapestMealCost,
   generateMeal,
   mealCost,
@@ -107,6 +109,80 @@ describe("meal options", () => {
         false
       )
     ).toBe(true);
+  });
+
+  it("filters only the main dish by spice and includes that filter in budget estimates", () => {
+    const spicyMain = MAIN_RECIPES.find(isSpicyRecipe)!;
+    const mildMain = MAIN_RECIPES.find((recipe) => !isSpicyRecipe(recipe))!;
+    const mildSide = SIDE_RECIPES.find((recipe) => !isSpicyRecipe(recipe))!;
+    const spicyPreferences = {
+      cuisine: "all",
+      proteins: [],
+      spice: "spicy",
+    } as const;
+
+    expect(
+      mealMatchesPreferences(
+        { main: spicyMain, side: mildSide },
+        spicyPreferences,
+        false,
+        false
+      )
+    ).toBe(true);
+    expect(
+      mealMatchesPreferences(
+        { main: mildMain, side: mildSide },
+        spicyPreferences,
+        false,
+        false
+      )
+    ).toBe(false);
+
+    const minimum = cheapestMealCost(
+      2,
+      noLocks,
+      startingMeal,
+      false,
+      false,
+      spicyPreferences
+    );
+    const result = generateMeal({
+      servings: 2,
+      budget: minimum,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: false,
+      preferences: spicyPreferences,
+    });
+    expect(isSpicyRecipe(result.meal.main)).toBe(true);
+    expect(result.withinBudget).toBe(true);
+    expect(result.total).toBe(minimum);
+  });
+
+  it.each(["spicy", "mild"] as const)(
+    "generates a %s main dish when that spice level is selected",
+    (spice) => {
+      const result = generateMeal({
+        servings: 2,
+        budget: 5000,
+        locked: noLocks,
+        current: startingMeal,
+        includeSoup: true,
+        includeDessert: true,
+        preferences: { cuisine: "all", proteins: [], spice },
+      });
+      expect(isSpicyRecipe(result.meal.main)).toBe(spice === "spicy");
+    }
+  );
+
+  it("disables spice choices unavailable for the selected cuisine and main ingredients", () => {
+    expect(
+      availableSpicePreferences({ cuisine: "western", proteins: [] })
+    ).toEqual(["all", "mild"]);
+    expect(
+      availableSpicePreferences({ cuisine: "chinese", proteins: ["beef"] })
+    ).toEqual(["all", "mild"]);
   });
 
   it("omits both optional courses when disabled", () => {

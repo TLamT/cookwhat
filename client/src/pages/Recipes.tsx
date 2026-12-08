@@ -4,7 +4,6 @@ import {
   CATEGORIES,
   COUNTRIES,
   COUNTRY_MAP,
-  isSpicyRecipe,
   RECIPES,
   type Category,
   type Country,
@@ -19,8 +18,6 @@ type Filter =
   | "western"
   | "international"
   | "premium"
-  | "spicy"
-  | "mild"
   | Category;
 
 export default function Recipes() {
@@ -43,16 +40,12 @@ export default function Recipes() {
       if (filter === "western" && recipe.cuisine !== "western") return false;
       if (filter === "international" && recipe.cuisine !== "international") return false;
       if (filter === "premium" && !recipe.premium) return false;
-      if (filter === "spicy" && !isSpicyRecipe(recipe)) return false;
-      if (filter === "mild" && isSpicyRecipe(recipe)) return false;
       if (country !== "all" && recipe.country !== country) return false;
       if (
         filter !== "all" &&
         filter !== "western" &&
         filter !== "international" &&
         filter !== "premium" &&
-        filter !== "spicy" &&
-        filter !== "mild" &&
         recipe.category !== filter
       ) return false;
       if (!normalized) return true;
@@ -94,18 +87,6 @@ export default function Recipes() {
       label: t.database.highBudget,
       color: "#B8892E",
       count: RECIPES.filter((recipe) => recipe.premium).length,
-    },
-    {
-      key: "spicy",
-      label: t.database.spicy,
-      color: "#B85C45",
-      count: RECIPES.filter(isSpicyRecipe).length,
-    },
-    {
-      key: "mild",
-      label: t.database.mild,
-      color: "#5C7A4E",
-      count: RECIPES.filter((recipe) => !isSpicyRecipe(recipe)).length,
     },
     ...CATEGORIES.map((category) => ({
       key: category.key as Filter,

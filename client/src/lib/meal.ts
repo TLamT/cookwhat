@@ -3,6 +3,7 @@ import {
   SIDE_RECIPES,
   SOUP_RECIPES,
   DESSERT_RECIPES,
+  isSpicyRecipe,
   type Cuisine,
   type CourseKey,
   type Protein,
@@ -42,16 +43,47 @@ function shuffle<T>(items: T[]): T[] {
 
 export type CuisinePreference = "all" | Cuisine;
 export type ProteinPreference = Exclude<Protein, "other">;
+export type SpicePreference = "all" | "spicy" | "mild";
 
 export interface MealPreferences {
   cuisine: CuisinePreference;
   proteins: ProteinPreference[];
+  spice?: SpicePreference;
 }
 
 export const DEFAULT_MEAL_PREFERENCES: MealPreferences = {
   cuisine: "all",
   proteins: [],
+  spice: "all",
 };
+
+function eligibleMains(preferences: MealPreferences): Recipe[] {
+  return MAIN_RECIPES.filter((recipe) => {
+    const matchesCuisine =
+      preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine;
+    const matchesProtein =
+      preferences.proteins.length === 0 ||
+      (recipe.protein !== undefined &&
+        recipe.protein !== "other" &&
+        preferences.proteins.includes(recipe.protein));
+    return matchesCuisine && matchesProtein;
+  });
+}
+
+function recipeMatchesSpice(recipe: Recipe, spice: SpicePreference): boolean {
+  return spice === "all" || isSpicyRecipe(recipe) === (spice === "spicy");
+}
+
+export function availableSpicePreferences(
+  preferences: MealPreferences
+): SpicePreference[] {
+  const mains = eligibleMains(preferences);
+  const options: SpicePreference[] = ["all", "spicy", "mild"];
+  return options.filter(
+    (spice) =>
+      spice === "all" || mains.some((recipe) => recipeMatchesSpice(recipe, spice))
+  );
+}
 
 export function mealMatchesPreferences(
   meal: Meal,
@@ -65,7 +97,11 @@ export function mealMatchesPreferences(
     ...(includeSoup && meal.soup ? [meal.soup] : []),
     ...(includeDessert && meal.dessert ? [meal.dessert] : []),
   ];
-  return activeRecipes.every((recipe) => {
+  const mainMatchesSpice = recipeMatchesSpice(
+    meal.main,
+    preferences.spice ?? "all"
+  );
+  return mainMatchesSpice && activeRecipes.every((recipe) => {
     const matchesCuisine =
       preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine;
     const matchesProtein =
@@ -83,12 +119,9 @@ function coursePools(preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES) {
     preferences.cuisine === "all"
       ? pool
       : pool.filter((recipe) => recipe.cuisine === preferences.cuisine);
-  const mains = byCuisine(MAIN_RECIPES).filter(
-    (recipe) =>
-      preferences.proteins.length === 0 ||
-      (recipe.protein !== undefined &&
-        recipe.protein !== "other" &&
-        preferences.proteins.includes(recipe.protein))
+  const spice = preferences.spice ?? "all";
+  const mains = eligibleMains(preferences).filter((recipe) =>
+    recipeMatchesSpice(recipe, spice)
   );
   const vegetableSides = SIDE_RECIPES.filter(
     (recipe) => recipe.category === "vegetable"

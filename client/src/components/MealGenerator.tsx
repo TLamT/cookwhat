@@ -1,10 +1,12 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fill } from "@/lib/format";
 import {
+  availableSpicePreferences,
   formatCost,
   type CuisinePreference,
   type MealPreferences,
   type ProteinPreference,
+  type SpicePreference,
 } from "@/lib/meal";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
@@ -57,6 +59,13 @@ export default function MealGenerator({
     { value: "seafood", label: t.generator.proteinOptions.seafood },
     { value: "lamb", label: t.generator.proteinOptions.lamb },
   ];
+  const spiceOptions: { value: SpicePreference; label: string }[] = [
+    { value: "all", label: t.generator.spiceOptions.all },
+    { value: "spicy", label: t.generator.spiceOptions.spicy },
+    { value: "mild", label: t.generator.spiceOptions.mild },
+  ];
+  const availableSpices = availableSpicePreferences(preferences);
+  const selectedSpice = preferences.spice ?? "all";
 
   useEffect(() => {
     setBudgetText(String(budget));
@@ -259,6 +268,42 @@ export default function MealGenerator({
             </div>
             <p className="mt-1.5 text-[10px] text-muted-foreground/70">
               {t.generator.proteinHint}
+            </p>
+          </fieldset>
+          <fieldset className="min-w-0 sm:col-span-2">
+            <legend className="block text-[10px] text-muted-foreground">
+              {t.generator.spiceLabel}
+            </legend>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {spiceOptions.map((option) => {
+                const selected = selectedSpice === option.value;
+                const available = availableSpices.includes(option.value);
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    aria-pressed={selected}
+                    disabled={!available}
+                    onClick={() =>
+                      onPreferencesChange({
+                        ...preferences,
+                        spice: option.value,
+                      })
+                    }
+                    className={cn(
+                      "rounded-full border px-3 py-2 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+                      selected
+                        ? "border-forest bg-forest text-paper"
+                        : "border-border bg-paper text-muted-foreground hover:border-forest/30 hover:text-ink"
+                    )}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-1.5 text-[10px] text-muted-foreground/70">
+              {t.generator.spiceHint}
             </p>
           </fieldset>
         </div>
