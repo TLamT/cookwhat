@@ -189,6 +189,32 @@ describe("meal options", () => {
     expect(mealSides(result.meal)).toHaveLength(1);
   });
 
+  it("reduces a large manual count to the number the budget can afford", () => {
+    const servings = 2;
+    const threeSideBudget = cheapestMealCost(
+      servings,
+      noLocks,
+      startingMeal,
+      false,
+      false,
+      undefined,
+      3
+    );
+    const result = generateMeal({
+      servings,
+      budget: threeSideBudget,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: false,
+      preferredSideCount: SIDE_RECIPES.length,
+    });
+    expect(result.withinBudget).toBe(true);
+    expect(result.total).toBe(threeSideBudget);
+    expect(mealSides(result.meal)).toHaveLength(3);
+    expect(mealSides(result.meal).length).toBeLessThan(SIDE_RECIPES.length);
+  });
+
   it("reduces the side count when the budget only covers a basic meal", () => {
     const servings = 8;
     const minimum = cheapestMealCost(
