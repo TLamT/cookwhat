@@ -7,6 +7,7 @@ import {
   SIDE_RECIPES,
   SOUP_RECIPES,
   isSpicyRecipe,
+  type Recipe,
 } from "@/data/recipes";
 import {
   availableSpicePreferences,
@@ -15,6 +16,8 @@ import {
   mealCost,
   mealMatchesPreferences,
   mealToShoppingItems,
+  maxSideDishesForServings,
+  mealSides,
   scaledCost,
   type LockedMap,
   type Meal,
@@ -32,6 +35,18 @@ const startingMeal: Meal = {
   side: SIDE_RECIPES[0],
   soup: SOUP_RECIPES[0],
 };
+
+function combinations<T>(
+  items: T[],
+  count: number,
+  start = 0,
+  prefix: T[] = []
+): T[][] {
+  if (count === 0) return [prefix];
+  return items.slice(start).flatMap((item, index) =>
+    combinations(items, count - 1, start + index + 1, [...prefix, item])
+  );
+}
 
 const preferences: MealPreferences[] = [
   { cuisine: "chinese", proteins: [] },
@@ -69,17 +84,30 @@ describe("meal options", () => {
     ).toBe(false);
   });
 
-  it("chooses the highest-cost combination that stays within the budget", () => {
+  it("chooses the most affordable side count, then uses as much budget as possible", () => {
     const servings = 2;
     const budget = 500;
-    const sides = SIDE_RECIPES.filter(
-      (recipe) => recipe.category === "vegetable" || recipe.category === "egg"
-    );
-    const highestAffordable = Math.max(
-      ...MAIN_RECIPES.flatMap((main) =>
-        sides.map((side) => scaledCost(main, servings) + scaledCost(side, servings))
-      ).filter((total) => total <= budget)
-    );
+    const sidePool = SIDE_RECIPES;
+    let expectedSideCount = 0;
+    let highestAffordable = -1;
+    for (
+      let count = maxSideDishesForServings(servings, sidePool.length);
+      count >= 1;
+      count -= 1
+    ) {
+      const totals = MAIN_RECIPES.flatMap((main) =>
+        combinations(sidePool, count).map(
+          (sides) =>
+            scaledCost(main, servings) +
+            sides.reduce((total, side) => total + scaledCost(side, servings), 0)
+        )
+      ).filter((total) => total <= budget);
+      if (totals.length > 0) {
+        expectedSideCount = count;
+        highestAffordable = Math.max(...totals);
+        break;
+      }
+    }
     const result = generateMeal({
       servings,
       budget,
@@ -90,6 +118,69 @@ describe("meal options", () => {
     });
     expect(result.withinBudget).toBe(true);
     expect(result.total).toBe(highestAffordable);
+    expect(mealSides(result.meal)).toHaveLength(expectedSideCount);
+  });
+
+  it("raises the side-dish cap with household size and budget", () => {
+    expect(maxSideDishesForServings(1)).toBe(2);
+    expect(maxSideDishesForServings(2)).toBe(2);
+    expect(maxSideDishesForServings(3)).toBe(3);
+    expect(maxSideDishesForServings(4)).toBe(3);
+    expect(maxSideDishesForServings(5)).toBe(4);
+    expect(maxSideDishesForServings(8)).toBe(5);
+
+    const result = generateMeal({
+      servings: 8,
+      budget: 5000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: true,
+      includeDessert: true,
+    });
+    expect(result.withinBudget).toBe(true);
+    expect(mealSides(result.meal)).toHaveLength(5);
+    expect(new Set(mealSides(result.meal).map((recipe) => recipe.id)).size).toBe(5);
+  });
+
+  it("reduces the side count when the budget only covers a basic meal", () => {
+    const servings = 8;
+    const minimum = cheapestMealCost(
+      servings,
+      noLocks,
+      startingMeal,
+      false,
+      false
+    );
+    const result = generateMeal({
+      servings,
+      budget: minimum,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: false,
+    });
+    expect(result.withinBudget).toBe(true);
+    expect(mealSides(result.meal)).toHaveLength(1);
+    expect(result.total).toBe(minimum);
+  });
+
+  it("keeps individually locked side dishes when generating the rest", () => {
+    const lockedSide = SIDE_RECIPES.find(
+      (recipe) => recipe.id !== startingMeal.side.id
+    )!;
+    const current = { ...startingMeal, extraSides: [lockedSide] };
+    const result = generateMeal({
+      servings: 4,
+      budget: 5000,
+      locked: { ...noLocks, sideIds: [lockedSide.id] },
+      current,
+      includeSoup: false,
+      includeDessert: false,
+    });
+    expect(mealSides(result.meal).some((recipe) => recipe.id === lockedSide.id)).toBe(true);
+    expect(new Set(mealSides(result.meal).map((recipe) => recipe.id)).size).toBe(
+      mealSides(result.meal).length
+    );
   });
 
   it("detects when the current meal no longer matches updated preferences", () => {
@@ -305,6 +396,9 @@ describe("meal options", () => {
     }
     if (choice.cuisine !== "all") {
       expect(result.meal.side.cuisine).toBe(choice.cuisine);
+      expect(
+        mealSides(result.meal).every((recipe) => recipe.cuisine === choice.cuisine)
+      ).toBe(true);
       expect(result.meal.soup?.cuisine).toBe(choice.cuisine);
     }
   });
@@ -340,9 +434,33 @@ describe("meal options", () => {
       ...mealWithoutOptionalCourses,
       dessert: DESSERT_RECIPES[0],
     };
+    const extraSide = SIDE_RECIPES.find(
+      (recipe) => recipe.id !== startingMeal.side.id
+    )!;
+    const mealWithExtraSide: Meal = {
+      ...mealWithoutOptionalCourses,
+      extraSides: [extraSide],
+    };
     const baseItems = mealToShoppingItems(mealWithoutOptionalCourses, 2);
     const dessertItems = mealToShoppingItems(mealWithDessert, 2);
+    const extraSideItems = mealToShoppingItems(mealWithExtraSide, 2);
+    const trackedIngredient = extraSide.ingredients[0];
+    const baseQty =
+      baseItems.find(
+        (item) =>
+          item.name.zh === trackedIngredient.name.zh &&
+          item.unit.zh === trackedIngredient.unit.zh &&
+          item.kind === "ingredient"
+      )?.qty ?? 0;
+    const extraSideQty =
+      extraSideItems.find(
+        (item) =>
+          item.name.zh === trackedIngredient.name.zh &&
+          item.unit.zh === trackedIngredient.unit.zh &&
+          item.kind === "ingredient"
+      )?.qty ?? 0;
     expect(dessertItems.length).toBeGreaterThanOrEqual(baseItems.length);
+    expect(extraSideQty).toBeGreaterThan(baseQty);
     expect(() => mealToShoppingItems(mealWithoutOptionalCourses, 2)).not.toThrow();
   });
 });

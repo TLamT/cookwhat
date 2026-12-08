@@ -7,14 +7,17 @@ import {
   RECIPE_MAP,
   SIDE_RECIPES,
   SOUP_RECIPES,
+  type CourseKey,
 } from "@/data/recipes";
 import {
   availableSpicePreferences,
   cheapestMealCost,
   DEFAULT_MEAL_PREFERENCES,
   generateMeal,
+  isSideLocked,
   mealCost,
   mealMatchesPreferences,
+  mealSides,
   type LockedMap,
   type Meal,
   type MealPreferences,
@@ -47,6 +50,7 @@ const NO_LOCKS: LockedMap = {
   side: false,
   soup: false,
   dessert: false,
+  sideIds: [],
 };
 
 export default function Home() {
@@ -54,6 +58,7 @@ export default function Home() {
   const [servings, setServings] = useState(2);
   const [budget, setBudget] = useState(120);
   const previousBudget = useRef(budget);
+  const previousServings = useRef(servings);
   const [includeSoup, setIncludeSoup] = useState(true);
   const [includeDessert, setIncludeDessert] = useState(false);
   const [preferences, setPreferences] = useState<MealPreferences>(
@@ -88,6 +93,8 @@ export default function Home() {
   useEffect(() => {
     const budgetChanged = previousBudget.current !== budget;
     previousBudget.current = budget;
+    const servingsChanged = previousServings.current !== servings;
+    previousServings.current = servings;
     setMeal((currentMeal) => {
       const courseSelectionMatches =
         Boolean(currentMeal.soup) === includeSoup &&
@@ -100,6 +107,7 @@ export default function Home() {
       );
       if (
         !budgetChanged &&
+        !servingsChanged &&
         courseSelectionMatches &&
         preferencesMatch &&
         mealCost(currentMeal, servings) <= budget
@@ -124,13 +132,12 @@ export default function Home() {
   }, [servings, budget, includeSoup, includeDessert, locked, preferences]);
 
   const handleGenerate = () => {
-    const activeCourses: (keyof LockedMap)[] = [
-      "main",
-      "side",
-      ...(includeSoup ? ["soup" as const] : []),
-      ...(includeDessert ? ["dessert" as const] : []),
-    ];
-    if (activeCourses.every((course) => locked[course])) {
+    const everyDishLocked =
+      locked.main &&
+      mealSides(meal).every((side) => isSideLocked(locked, side)) &&
+      (!includeSoup || locked.soup) &&
+      (!includeDessert || locked.dessert);
+    if (everyDishLocked) {
       toast.info(t.meal.allLocked);
       return;
     }
@@ -156,7 +163,19 @@ export default function Home() {
     }, 60);
   };
 
-  const toggleLock = (course: keyof LockedMap) => {
+  const toggleLock = (course: CourseKey, recipeId?: string) => {
+    if (course === "side" && recipeId) {
+      setLocked((current) => {
+        const sideIds = current.sideIds ?? [];
+        return {
+          ...current,
+          sideIds: sideIds.includes(recipeId)
+            ? sideIds.filter((id) => id !== recipeId)
+            : [...sideIds, recipeId],
+        };
+      });
+      return;
+    }
     setLocked((current) => ({ ...current, [course]: !current[course] }));
   };
 

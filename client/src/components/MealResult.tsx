@@ -8,7 +8,9 @@ import {
 import { fill } from "@/lib/format";
 import {
   formatCost,
+  isSideLocked,
   mealCost,
+  mealSides,
   scaledCost,
   type LockedMap,
   type Meal,
@@ -30,12 +32,10 @@ interface MealResultProps {
   servings: number;
   budget: number;
   locked: LockedMap;
-  onToggleLock: (course: CourseKey) => void;
+  onToggleLock: (course: CourseKey, recipeId?: string) => void;
   onReroll: () => void;
   onUnlockAll: () => void;
 }
-
-const COURSE_ORDER: CourseKey[] = ["main", "side", "soup", "dessert"];
 
 function CourseCard({
   course,
@@ -170,14 +170,25 @@ export default function MealResult({
   const { lang, t } = useLanguage();
   const { addMealToShopping } = useAppState();
 
-  const courseOrder = COURSE_ORDER.filter((course) => meal[course] !== undefined);
+  const courseCards: { course: CourseKey; recipe: Recipe }[] = [
+    { course: "main", recipe: meal.main },
+    ...mealSides(meal).map((recipe) => ({ course: "side" as const, recipe })),
+    ...(meal.soup ? [{ course: "soup" as const, recipe: meal.soup }] : []),
+    ...(meal.dessert ? [{ course: "dessert" as const, recipe: meal.dessert }] : []),
+  ];
   const total = mealCost(meal, servings);
   const perPerson = total / servings;
   const withinBudget = total <= budget;
   const usedPct = budget > 0 ? Math.round((total / budget) * 100) : 0;
   const barPct = Math.min(100, usedPct);
-  const anyLocked = courseOrder.some((course) => locked[course]);
-  const allLocked = courseOrder.every((course) => locked[course]);
+  const cardIsLocked = (course: CourseKey, recipe: Recipe) =>
+    course === "side" ? isSideLocked(locked, recipe) : locked[course];
+  const anyLocked = courseCards.some(({ course, recipe }) =>
+    cardIsLocked(course, recipe)
+  );
+  const allLocked = courseCards.every(({ course, recipe }) =>
+    cardIsLocked(course, recipe)
+  );
 
   const dateLabel = new Intl.DateTimeFormat(
     lang === "zh" ? "zh-HK" : "en-GB",
@@ -232,16 +243,14 @@ export default function MealResult({
         <div
           className={cn(
             "mt-7 grid gap-4",
-            courseOrder.length === 2
+            courseCards.length === 2
               ? "md:grid-cols-2"
-              : courseOrder.length === 4
-                ? "md:grid-cols-2 xl:grid-cols-4"
-                : "md:grid-cols-3"
+              : courseCards.length === 3
+                ? "md:grid-cols-3"
+                : "md:grid-cols-2 xl:grid-cols-4"
           )}
         >
-          {courseOrder.map((course, index) => {
-            const recipe = meal[course];
-            if (!recipe) return null;
+          {courseCards.map(({ course, recipe }, index) => {
             return (
               <div
                 key={`${course}-${recipe.id}-${servings}`}
@@ -253,8 +262,8 @@ export default function MealResult({
                   recipe={recipe}
                   index={index}
                   servings={servings}
-                  locked={locked[course]}
-                  onToggleLock={() => onToggleLock(course)}
+                  locked={cardIsLocked(course, recipe)}
+                  onToggleLock={() => onToggleLock(course, recipe.id)}
                 />
               </div>
             );

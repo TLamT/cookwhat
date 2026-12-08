@@ -10,12 +10,39 @@ import {
   type Recipe,
 } from "@/data/recipes";
 
-export type LockedMap = Record<CourseKey, boolean>;
+export interface LockedMap extends Record<CourseKey, boolean> {
+  /** Recipe IDs support independent locking for automatically added side dishes. */
+  sideIds?: string[];
+}
+
 export interface Meal {
   main: Recipe;
   side: Recipe;
+  extraSides?: Recipe[];
   soup?: Recipe;
   dessert?: Recipe;
+}
+
+export function mealSides(meal: Meal): Recipe[] {
+  const seen = new Set<string>();
+  return [meal.side, ...(meal.extraSides ?? [])].filter((recipe) => {
+    if (seen.has(recipe.id)) return false;
+    seen.add(recipe.id);
+    return true;
+  });
+}
+
+export function isSideLocked(locked: LockedMap, recipe: Recipe): boolean {
+  return locked.side || (locked.sideIds ?? []).includes(recipe.id);
+}
+
+export function maxSideDishesForServings(
+  servings: number,
+  availableSides = Number.POSITIVE_INFINITY
+): number {
+  if (availableSides <= 0) return 0;
+  const peopleBasedLimit = Math.min(5, Math.max(1, Math.ceil(servings / 2) + 1));
+  return Math.min(peopleBasedLimit, availableSides);
 }
 
 export function scaledCost(recipe: Recipe, servings: number): number {
@@ -23,7 +50,7 @@ export function scaledCost(recipe: Recipe, servings: number): number {
 }
 
 export function mealCost(meal: Meal, servings: number): number {
-  return [meal.main, meal.side, meal.soup, meal.dessert]
+  return [meal.main, ...mealSides(meal), meal.soup, meal.dessert]
     .filter((recipe): recipe is Recipe => recipe !== undefined)
     .reduce((total, recipe) => total + scaledCost(recipe, servings), 0);
 }
@@ -93,7 +120,7 @@ export function mealMatchesPreferences(
 ): boolean {
   const activeRecipes = [
     meal.main,
-    meal.side,
+    ...mealSides(meal),
     ...(includeSoup && meal.soup ? [meal.soup] : []),
     ...(includeDessert && meal.dessert ? [meal.dessert] : []),
   ];
@@ -101,17 +128,20 @@ export function mealMatchesPreferences(
     meal.main,
     preferences.spice ?? "all"
   );
-  return mainMatchesSpice && activeRecipes.every((recipe) => {
-    const matchesCuisine =
-      preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine;
-    const matchesProtein =
-      recipe.role !== "main" ||
-      preferences.proteins.length === 0 ||
-      (recipe.protein !== undefined &&
-        recipe.protein !== "other" &&
-        preferences.proteins.includes(recipe.protein));
-    return matchesCuisine && matchesProtein;
-  });
+  return (
+    mainMatchesSpice &&
+    activeRecipes.every((recipe) => {
+      const matchesCuisine =
+        preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine;
+      const matchesProtein =
+        recipe.role !== "main" ||
+        preferences.proteins.length === 0 ||
+        (recipe.protein !== undefined &&
+          recipe.protein !== "other" &&
+          preferences.proteins.includes(recipe.protein));
+      return matchesCuisine && matchesProtein;
+    })
+  );
 }
 
 function coursePools(preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES) {
@@ -123,16 +153,44 @@ function coursePools(preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES) {
   const mains = eligibleMains(preferences).filter((recipe) =>
     recipeMatchesSpice(recipe, spice)
   );
-  const vegetableSides = SIDE_RECIPES.filter(
-    (recipe) => recipe.category === "vegetable"
-  );
-  const eggSides = SIDE_RECIPES.filter((recipe) => recipe.category === "egg");
+  const sides = byCuisine(SIDE_RECIPES);
   return {
     mains,
-    sides: byCuisine([...vegetableSides, ...vegetableSides, ...eggSides]),
+    sides,
     soups: byCuisine(SOUP_RECIPES),
     desserts: byCuisine(DESSERT_RECIPES),
   };
+}
+
+function lockedSideRecipes(
+  current: Meal | undefined,
+  locked: LockedMap | undefined,
+  pool: Recipe[]
+): Recipe[] {
+  if (!current || !locked) return [];
+  const lockedIds = new Set(locked.sideIds ?? []);
+  const eligibleIds = new Set(pool.map((recipe) => recipe.id));
+  const seen = new Set<string>();
+  return mealSides(current).filter((recipe) => {
+    if (!eligibleIds.has(recipe.id) || seen.has(recipe.id)) return false;
+    const shouldLock = locked.side || lockedIds.has(recipe.id);
+    if (shouldLock) seen.add(recipe.id);
+    return shouldLock;
+  });
+}
+
+function cheapestSides(
+  pool: Recipe[],
+  servings: number,
+  sideCount: number,
+  fixedSides: Recipe[]
+): Recipe[] {
+  const fixedIds = new Set(fixedSides.map((recipe) => recipe.id));
+  const additional = pool
+    .filter((recipe) => !fixedIds.has(recipe.id))
+    .sort((a, b) => scaledCost(a, servings) - scaledCost(b, servings))
+    .slice(0, Math.max(0, sideCount - fixedSides.length));
+  return [...fixedSides, ...additional];
 }
 
 export function cheapestMealCost(
@@ -144,7 +202,7 @@ export function cheapestMealCost(
   preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES
 ): number {
   const pools = coursePools(preferences);
-  const cheapest = (list: Recipe[], key: CourseKey) => {
+  const cheapest = (list: Recipe[], key: Exclude<CourseKey, "side">) => {
     if (list.length === 0) return 0;
     const lockedRecipe = current?.[key];
     if (locked?.[key] && lockedRecipe && list.includes(lockedRecipe)) {
@@ -152,10 +210,20 @@ export function cheapestMealCost(
     }
     return Math.min(...list.map((recipe) => scaledCost(recipe, servings)));
   };
-  return cheapest(pools.mains, "main") +
-    cheapest(pools.sides, "side") +
+  const fixedSides = lockedSideRecipes(current, locked, pools.sides);
+  const requiredSideCount = Math.max(1, fixedSides.length);
+  const minimumSides = cheapestSides(
+    pools.sides,
+    servings,
+    requiredSideCount,
+    fixedSides
+  );
+  return (
+    cheapest(pools.mains, "main") +
+    minimumSides.reduce((total, recipe) => total + scaledCost(recipe, servings), 0) +
     (includeSoup ? cheapest(pools.soups, "soup") : 0) +
-    (includeDessert ? cheapest(pools.desserts, "dessert") : 0);
+    (includeDessert ? cheapest(pools.desserts, "dessert") : 0)
+  );
 }
 
 interface GenerateOptions {
@@ -174,91 +242,266 @@ export interface GeneratedMeal {
   withinBudget: boolean;
 }
 
-function optionsFor(
-  key: CourseKey,
+interface SideState {
+  recipes: Recipe[];
+  ways: number;
+}
+
+interface SideChoiceTable {
+  costs: number[];
+  choices: Map<number, Recipe[]>;
+}
+
+function buildSideChoiceTables(
   pool: Recipe[],
-  options: GenerateOptions
-): Recipe[] {
-  const current = options.current[key];
-  if (options.locked[key] && current && pool.includes(current)) return [current];
-  return pool;
+  servings: number,
+  maxSideCount: number,
+  budget: number,
+  fixedSides: Recipe[]
+): SideChoiceTable[] {
+  const fixedCost = fixedSides.reduce(
+    (total, recipe) => total + scaledCost(recipe, servings),
+    0
+  );
+  const maxAdditionalCount = Math.max(0, maxSideCount - fixedSides.length);
+  const emptyTable = (): SideChoiceTable => ({
+    costs: [],
+    choices: new Map<number, Recipe[]>(),
+  });
+  if (fixedCost > budget) {
+    return Array.from({ length: maxAdditionalCount + 1 }, emptyTable);
+  }
+
+  const remainingBudget = budget - fixedCost;
+  const dp = Array.from(
+    { length: maxAdditionalCount + 1 },
+    () => new Map<number, SideState>()
+  );
+  dp[0].set(0, { recipes: [], ways: 1 });
+  const fixedIds = new Set(fixedSides.map((recipe) => recipe.id));
+  const uniquePool = Array.from(
+    new Map(pool.map((recipe) => [recipe.id, recipe])).values()
+  ).filter((recipe) => !fixedIds.has(recipe.id));
+
+  for (const recipe of uniquePool) {
+    const recipeCost = scaledCost(recipe, servings);
+    for (let count = maxAdditionalCount - 1; count >= 0; count -= 1) {
+      for (const [cost, state] of Array.from(dp[count].entries())) {
+        const nextCost = cost + recipeCost;
+        if (nextCost > remainingBudget) continue;
+        const nextLayer = dp[count + 1];
+        const existing = nextLayer.get(nextCost);
+        const candidate = [...state.recipes, recipe];
+        if (!existing) {
+          nextLayer.set(nextCost, { recipes: candidate, ways: state.ways });
+          continue;
+        }
+        const combinedWays = existing.ways + state.ways;
+        if (Math.random() < state.ways / combinedWays) {
+          existing.recipes = candidate;
+        }
+        existing.ways = combinedWays;
+      }
+    }
+  }
+
+  return dp.map((layer, additionalCount) => {
+    const choices = new Map<number, Recipe[]>();
+    for (const [cost, state] of layer) {
+      choices.set(fixedCost + cost, [...fixedSides, ...state.recipes]);
+    }
+    const costs = Array.from(choices.keys()).sort((a, b) => a - b);
+    if (additionalCount === 0 && fixedSides.length === 0) {
+      choices.clear();
+      costs.length = 0;
+    }
+    return { costs, choices };
+  });
+}
+
+function bestSideChoiceAtMost(
+  table: SideChoiceTable,
+  maxCost: number
+): { cost: number; recipes: Recipe[] } | undefined {
+  let low = 0;
+  let high = table.costs.length - 1;
+  let bestIndex = -1;
+  while (low <= high) {
+    const middle = Math.floor((low + high) / 2);
+    if (table.costs[middle] <= maxCost) {
+      bestIndex = middle;
+      low = middle + 1;
+    } else {
+      high = middle - 1;
+    }
+  }
+  if (bestIndex < 0) return undefined;
+  const cost = table.costs[bestIndex];
+  const recipes = table.choices.get(cost);
+  return recipes ? { cost, recipes } : undefined;
+}
+
+function sameRecipeSet(a: Recipe[], b: Recipe[]): boolean {
+  if (a.length !== b.length) return false;
+  const ids = new Set(a.map((recipe) => recipe.id));
+  return b.every((recipe) => ids.has(recipe.id));
+}
+
+function createMeal(
+  main: Recipe,
+  sides: Recipe[],
+  soup?: Recipe,
+  dessert?: Recipe
+): Meal {
+  return {
+    main,
+    side: sides[0],
+    ...(sides.length > 1 ? { extraSides: sides.slice(1) } : {}),
+    ...(soup ? { soup } : {}),
+    ...(dessert ? { dessert } : {}),
+  };
 }
 
 export function generateMeal(options: GenerateOptions): GeneratedMeal {
   const { servings, budget } = options;
   const includeSoup = options.includeSoup ?? true;
   const includeDessert = options.includeDessert ?? false;
-  const courseKeys: CourseKey[] = [
-    "main",
-    "side",
-    ...(includeSoup ? ["soup" as const] : []),
-    ...(includeDessert ? ["dessert" as const] : []),
-  ];
-  const pools = coursePools(options.preferences);
-  const mainOptions = optionsFor("main", pools.mains, options);
-  const sideOptions = optionsFor("side", pools.sides, options);
+  const preferences = options.preferences ?? DEFAULT_MEAL_PREFERENCES;
+  const pools = coursePools(preferences);
+  const mainOptions = options.locked.main && pools.mains.includes(options.current.main)
+    ? [options.current.main]
+    : pools.mains;
   const soupOptions = includeSoup
-    ? optionsFor("soup", pools.soups, options)
+    ? options.locked.soup && options.current.soup && pools.soups.includes(options.current.soup)
+      ? [options.current.soup]
+      : pools.soups
     : [undefined];
   const dessertOptions = includeDessert
-    ? optionsFor("dessert", pools.desserts, options)
+    ? options.locked.dessert && options.current.dessert && pools.desserts.includes(options.current.dessert)
+      ? [options.current.dessert]
+      : pools.desserts
     : [undefined];
 
+  if (pools.mains.length === 0 || pools.sides.length === 0) {
+    throw new Error("No meal combinations available for the selected preferences.");
+  }
+
+  const fixedSides = lockedSideRecipes(options.current, options.locked, pools.sides);
+  const servingLimit = maxSideDishesForServings(servings, pools.sides.length);
+  const maxSideCount = options.locked.side && fixedSides.length > 0
+    ? fixedSides.length
+    : Math.max(servingLimit, fixedSides.length);
+  const minSideCount = Math.max(1, fixedSides.length);
+  const sideTables = buildSideChoiceTables(
+    pools.sides,
+    servings,
+    maxSideCount,
+    budget,
+    fixedSides
+  );
+
   type Candidate = GeneratedMeal & { changed: number };
-  let bestWithin: Candidate | undefined;
-  let bestWithinCount = 0;
+  const changedCount = (meal: Meal) => {
+    const sideChanged = !sameRecipeSet(mealSides(meal), mealSides(options.current));
+    return (
+      (!options.locked.main && meal.main.id !== options.current.main.id ? 1 : 0) +
+      (!options.locked.side && sideChanged ? 1 : 0) +
+      (includeSoup && !options.locked.soup && meal.soup?.id !== options.current.soup?.id ? 1 : 0) +
+      (includeDessert && !options.locked.dessert && meal.dessert?.id !== options.current.dessert?.id ? 1 : 0)
+    );
+  };
+  const isBetterTie = (
+    current: Candidate | undefined,
+    candidate: Candidate,
+    tieCount: number
+  ) => {
+    if (
+      !current ||
+      candidate.total > current.total ||
+      (candidate.total === current.total && candidate.changed > current.changed)
+    ) {
+      return { selected: candidate, tieCount: 1 };
+    }
+    if (
+      candidate.total === current.total &&
+      candidate.changed === current.changed
+    ) {
+      const nextTieCount = tieCount + 1;
+      return {
+        selected: Math.random() < 1 / nextTieCount ? candidate : current,
+        tieCount: nextTieCount,
+      };
+    }
+    return { selected: current, tieCount };
+  };
+
+  for (let sideCount = maxSideCount; sideCount >= minSideCount; sideCount -= 1) {
+    const table = sideTables[sideCount - fixedSides.length];
+    if (!table || table.costs.length === 0) continue;
+    let bestWithin: Candidate | undefined;
+    let bestWithinTieCount = 0;
+
+    for (const main of mainOptions) {
+      const mainCost = scaledCost(main, servings);
+      for (const soup of soupOptions) {
+        const soupCost = soup ? scaledCost(soup, servings) : 0;
+        for (const dessert of dessertOptions) {
+          const dessertCost = dessert ? scaledCost(dessert, servings) : 0;
+          const sideChoice = bestSideChoiceAtMost(
+            table,
+            budget - mainCost - soupCost - dessertCost
+          );
+          if (!sideChoice) continue;
+          const meal = createMeal(main, sideChoice.recipes, soup, dessert);
+          const candidate: Candidate = {
+            meal,
+            total: mainCost + soupCost + dessertCost + sideChoice.cost,
+            withinBudget: true,
+            changed: changedCount(meal),
+          };
+          const result = isBetterTie(bestWithin, candidate, bestWithinTieCount);
+          bestWithin = result.selected;
+          bestWithinTieCount = result.tieCount;
+        }
+      }
+    }
+
+    if (bestWithin) return bestWithin;
+  }
+
+  const fallbackSideCount = Math.max(1, fixedSides.length);
+  const fallbackSides = cheapestSides(
+    pools.sides,
+    servings,
+    fallbackSideCount,
+    fixedSides
+  );
   let cheapest: Candidate | undefined;
   for (const main of mainOptions) {
-    for (const side of sideOptions) {
-      for (const soup of soupOptions) {
-        for (const dessert of dessertOptions) {
-          const meal: Meal = {
-            main,
-            side,
-            ...(soup ? { soup } : {}),
-            ...(dessert ? { dessert } : {}),
-          };
-          const total = mealCost(meal, servings);
-          const changed = courseKeys.reduce((count, key) => {
-            if (options.locked[key]) return count;
-            return count +
-              (meal[key]?.id !== options.current[key]?.id ? 1 : 0);
-          }, 0);
-          const candidate = {
-            meal,
-            total,
-            withinBudget: total <= budget,
-            changed,
-          };
-          if (!cheapest || total < cheapest.total) cheapest = candidate;
-          if (total > budget) continue;
-
-          if (
-            !bestWithin ||
-            total > bestWithin.total ||
-            (total === bestWithin.total && changed > bestWithin.changed)
-          ) {
-            bestWithin = candidate;
-            bestWithinCount = 1;
-          } else if (
-            total === bestWithin.total &&
-            changed === bestWithin.changed
-          ) {
-            bestWithinCount += 1;
-            if (Math.random() < 1 / bestWithinCount) bestWithin = candidate;
-          }
+    for (const soup of soupOptions) {
+      for (const dessert of dessertOptions) {
+        const meal = createMeal(main, fallbackSides, soup, dessert);
+        const total = mealCost(meal, servings);
+        const candidate: Candidate = {
+          meal,
+          total,
+          withinBudget: total <= budget,
+          changed: changedCount(meal),
+        };
+        if (
+          !cheapest ||
+          total < cheapest.total ||
+          (total === cheapest.total && candidate.changed > cheapest.changed)
+        ) {
+          cheapest = candidate;
         }
       }
     }
   }
-
-  // Spend as much of the available budget as possible without exceeding it.
-  // Reservoir sampling keeps ties random without retaining the full product.
-  if (bestWithin) return bestWithin;
   if (!cheapest) {
     throw new Error("No meal combinations available for the selected preferences.");
   }
-  return { ...cheapest, withinBudget: false };
+  return { ...cheapest, withinBudget: cheapest.total <= budget };
 }
 
 export {

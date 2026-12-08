@@ -1,5 +1,4 @@
 import type {
-  CourseKey,
   Ingredient,
   LocalizedText,
   Recipe,
@@ -8,6 +7,7 @@ import type {
 interface ShoppingMeal {
   main: Recipe;
   side: Recipe;
+  extraSides?: Recipe[];
   soup?: Recipe;
   dessert?: Recipe;
 }
@@ -121,8 +121,14 @@ export function mealToShoppingItems(
   existing: ShoppingItem[] = []
 ): ShoppingItem[] {
   let items = existing;
-  (Object.keys(meal) as CourseKey[]).forEach((key) => {
-    const recipe = meal[key];
+  const recipes = [
+    meal.main,
+    meal.side,
+    ...(meal.extraSides ?? []),
+    meal.soup,
+    meal.dessert,
+  ];
+  recipes.forEach((recipe) => {
     if (recipe) items = recipeToShoppingItems(recipe, servings, items);
   });
   return items;
