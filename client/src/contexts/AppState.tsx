@@ -1,10 +1,6 @@
 import type { Recipe } from "@/data/recipes";
-import {
-  mealToShoppingItems,
-  recipeToShoppingItems,
-  type Meal,
-  type ShoppingItem,
-} from "@/lib/meal";
+import { mealToShoppingItems, recipeToShoppingItems } from "@/lib/shopping";
+import type { Meal, ShoppingItem } from "@/lib/meal";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import React, { createContext, useCallback, useContext, useState } from "react";
 import { toast } from "sonner";

@@ -1,18 +1,19 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import RecipeDialog from "@/components/RecipeDialog";
-import ShoppingDrawer from "@/components/ShoppingDrawer";
-import { AppStateProvider } from "@/contexts/AppState";
-import { LanguageProvider } from "@/contexts/LanguageContext";
-import NotFound from "@/pages/NotFound";
-import Favorites from "@/pages/Favorites";
-import Home from "@/pages/Home";
-import Recipes from "@/pages/Recipes";
-import { Toaster } from "sonner";
-import { useEffect, type CSSProperties } from "react";
+import { AppStateProvider, useAppState } from "@/contexts/AppState";
+import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
+import { useEffect, useState, lazy, Suspense, type CSSProperties } from "react";
 import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { Toaster } from "sonner";
+
+const Home = lazy(() => import("@/pages/Home"));
+const Recipes = lazy(() => import("@/pages/Recipes"));
+const Favorites = lazy(() => import("@/pages/Favorites"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+const RecipeDialog = lazy(() => import("@/components/RecipeDialog"));
+const ShoppingDrawer = lazy(() => import("@/components/ShoppingDrawer"));
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -22,15 +23,64 @@ function ScrollToTop() {
   return null;
 }
 
+function RouteLoading() {
+  const { lang } = useLanguage();
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+      className="container-wide flex min-h-[42vh] items-start py-16"
+    >
+      <span className="sr-only">{lang === "zh" ? "載入中" : "Loading"}</span>
+      <span
+        className="h-1.5 w-20 animate-pulse rounded-full bg-forest/35"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/recipes" component={Recipes} />
-      <Route path="/favorites" component={Favorites} />
-      <Route path="/404" component={NotFound} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={<RouteLoading />}>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/recipes" component={Recipes} />
+        <Route path="/favorites" component={Favorites} />
+        <Route path="/404" component={NotFound} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
+  );
+}
+
+function DeferredOverlays() {
+  const { recipeDialog, shoppingOpen } = useAppState();
+  const [hasOpenedRecipe, setHasOpenedRecipe] = useState(false);
+  const [hasOpenedShopping, setHasOpenedShopping] = useState(false);
+
+  useEffect(() => {
+    if (recipeDialog) setHasOpenedRecipe(true);
+  }, [recipeDialog]);
+
+  useEffect(() => {
+    if (shoppingOpen) setHasOpenedShopping(true);
+  }, [shoppingOpen]);
+
+  return (
+    <>
+      {hasOpenedRecipe && (
+        <Suspense fallback={null}>
+          <RecipeDialog />
+        </Suspense>
+      )}
+      {hasOpenedShopping && (
+        <Suspense fallback={null}>
+          <ShoppingDrawer />
+        </Suspense>
+      )}
+    </>
   );
 }
 
@@ -48,8 +98,7 @@ function App() {
               </main>
               <Footer />
             </div>
-            <RecipeDialog />
-            <ShoppingDrawer />
+            <DeferredOverlays />
             <Toaster
               position="top-center"
               theme="light"
