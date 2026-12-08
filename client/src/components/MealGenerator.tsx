@@ -1,7 +1,13 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fill } from "@/lib/format";
-import { formatCost } from "@/lib/meal";
+import {
+  formatCost,
+  type CuisinePreference,
+  type MealPreferences,
+  type ProteinPreference,
+} from "@/lib/meal";
 import { cn } from "@/lib/utils";
+import { Switch } from "@/components/ui/switch";
 import { ArrowRight, Info, Minus, Plus, Shuffle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -10,8 +16,14 @@ interface MealGeneratorProps {
   servings: number;
   budget: number;
   minCost: number;
+  includeSoup: boolean;
+  includeDessert: boolean;
+  preferences: MealPreferences;
   onServingsChange: (servings: number) => void;
   onBudgetChange: (budget: number) => void;
+  onIncludeSoupChange: (included: boolean) => void;
+  onIncludeDessertChange: (included: boolean) => void;
+  onPreferencesChange: (preferences: MealPreferences) => void;
   onGenerate: () => void;
 }
 
@@ -19,8 +31,14 @@ export default function MealGenerator({
   servings,
   budget,
   minCost,
+  includeSoup,
+  includeDessert,
+  preferences,
   onServingsChange,
   onBudgetChange,
+  onIncludeSoupChange,
+  onIncludeDessertChange,
+  onPreferencesChange,
   onGenerate,
 }: MealGeneratorProps) {
   const { lang, t } = useLanguage();
@@ -124,6 +142,87 @@ export default function MealGenerator({
           <p className="mt-1.5 text-[10px] text-muted-foreground/70">
             {t.generator.budgetHint}
           </p>
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        {[
+          {
+            id: "include-soup",
+            label: t.generator.soupLabel,
+            checked: includeSoup,
+            onChange: onIncludeSoupChange,
+          },
+          {
+            id: "include-dessert",
+            label: t.generator.dessertLabel,
+            checked: includeDessert,
+            onChange: onIncludeDessertChange,
+          },
+        ].map((option) => (
+          <label
+            key={option.id}
+            htmlFor={option.id}
+            className="flex min-h-12 cursor-pointer items-center justify-between rounded-xl border border-border bg-paper px-3.5 text-xs font-medium text-ink/80 transition-colors hover:border-forest/30"
+          >
+            {option.label}
+            <Switch
+              id={option.id}
+              checked={option.checked}
+              onCheckedChange={option.onChange}
+              aria-label={option.label}
+            />
+          </label>
+        ))}
+      </div>
+
+      <div className="mt-4">
+        <p className="field-label">{t.generator.preferenceLabel}</p>
+        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+          <label className="block text-[10px] text-muted-foreground">
+            {t.generator.cuisineLabel}
+            <select
+              value={preferences.cuisine}
+              onChange={(event) =>
+                onPreferencesChange({
+                  ...preferences,
+                  cuisine: event.target.value as CuisinePreference,
+                })
+              }
+              className="mt-1.5 h-10 w-full rounded-xl border border-border bg-paper px-3 text-xs text-ink outline-none focus:border-forest/50 focus:ring-2 focus:ring-forest/10"
+            >
+              {[
+                ["all", t.generator.cuisineOptions.all],
+                ["chinese", t.generator.cuisineOptions.chinese],
+                ["western", t.generator.cuisineOptions.western],
+              ].map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
+            </select>
+          </label>
+          <label className="block text-[10px] text-muted-foreground">
+            {t.generator.proteinLabel}
+            <select
+              value={preferences.protein}
+              onChange={(event) =>
+                onPreferencesChange({
+                  ...preferences,
+                  protein: event.target.value as ProteinPreference,
+                })
+              }
+              className="mt-1.5 h-10 w-full rounded-xl border border-border bg-paper px-3 text-xs text-ink outline-none focus:border-forest/50 focus:ring-2 focus:ring-forest/10"
+            >
+              {[
+                ["all", t.generator.proteinOptions.all],
+                ["pork", t.generator.proteinOptions.pork],
+                ["beef", t.generator.proteinOptions.beef],
+                ["chicken", t.generator.proteinOptions.chicken],
+                ["seafood", t.generator.proteinOptions.seafood],
+              ].map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
+            </select>
+          </label>
         </div>
       </div>
 

@@ -1,0 +1,210 @@
+import { describe, expect, it } from "vitest";
+import {
+  DESSERT_RECIPES,
+  MAIN_RECIPES,
+  SIDE_RECIPES,
+  SOUP_RECIPES,
+} from "@/data/recipes";
+import {
+  cheapestMealCost,
+  generateMeal,
+  mealCost,
+  mealMatchesPreferences,
+  mealToShoppingItems,
+  type LockedMap,
+  type Meal,
+  type MealPreferences,
+} from "@/lib/meal";
+
+const noLocks: LockedMap = {
+  main: false,
+  side: false,
+  soup: false,
+  dessert: false,
+};
+const startingMeal: Meal = {
+  main: MAIN_RECIPES[0],
+  side: SIDE_RECIPES[0],
+  soup: SOUP_RECIPES[0],
+};
+
+const preferences: MealPreferences[] = [
+  { cuisine: "chinese", protein: "all" },
+  { cuisine: "western", protein: "all" },
+  { cuisine: "all", protein: "pork" },
+  { cuisine: "all", protein: "beef" },
+  { cuisine: "all", protein: "chicken" },
+  { cuisine: "all", protein: "seafood" },
+  { cuisine: "western", protein: "beef" },
+  { cuisine: "chinese", protein: "chicken" },
+  { cuisine: "chinese", protein: "pork" },
+  { cuisine: "chinese", protein: "beef" },
+  { cuisine: "chinese", protein: "seafood" },
+  { cuisine: "western", protein: "pork" },
+  { cuisine: "western", protein: "chicken" },
+  { cuisine: "western", protein: "seafood" },
+];
+
+describe("meal options", () => {
+  it("detects when the current meal no longer matches updated preferences", () => {
+    expect(
+      mealMatchesPreferences(
+        startingMeal,
+        { cuisine: "western", protein: "all" },
+        true,
+        false
+      )
+    ).toBe(false);
+    expect(
+      mealMatchesPreferences(
+        startingMeal,
+        { cuisine: "all", protein: "all" },
+        true,
+        false
+      )
+    ).toBe(true);
+  });
+
+  it("omits both optional courses when disabled", () => {
+    const result = generateMeal({
+      servings: 2,
+      budget: 1000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: false,
+    });
+    expect(result.meal.main).toBeDefined();
+    expect(result.meal.side).toBeDefined();
+    expect(result.meal.soup).toBeUndefined();
+    expect(result.meal.dessert).toBeUndefined();
+    expect(result.total).toBe(mealCost(result.meal, 2));
+  });
+
+  it("can add dessert without soup and both optional courses together", () => {
+    const dessertMeal = generateMeal({
+      servings: 2,
+      budget: 1000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: true,
+    }).meal;
+    expect(dessertMeal.soup).toBeUndefined();
+    expect(DESSERT_RECIPES).toContain(dessertMeal.dessert);
+
+    const fullMeal = generateMeal({
+      servings: 2,
+      budget: 1000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: true,
+      includeDessert: true,
+    }).meal;
+    expect(SOUP_RECIPES).toContain(fullMeal.soup);
+    expect(DESSERT_RECIPES).toContain(fullMeal.dessert);
+  });
+
+  it("keeps dessert selection and minimum cost within the chosen cuisine", () => {
+    const western = { cuisine: "western", protein: "all" } as const;
+    const minimum = cheapestMealCost(
+      2,
+      noLocks,
+      startingMeal,
+      false,
+      true,
+      western
+    );
+    const result = generateMeal({
+      servings: 2,
+      budget: minimum,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: true,
+      preferences: western,
+    });
+    expect(result.withinBudget).toBe(true);
+    expect(result.meal.dessert?.cuisine).toBe("western");
+    expect(result.total).toBeLessThanOrEqual(minimum);
+  });
+
+  it("does not let an incompatible locked dish override cuisine or protein preferences", () => {
+    const lockedChineseMain = MAIN_RECIPES.find(
+      (recipe) => recipe.cuisine === "chinese"
+    )!;
+    const current = { ...startingMeal, main: lockedChineseMain };
+    const result = generateMeal({
+      servings: 2,
+      budget: 1000,
+      locked: { ...noLocks, main: true },
+      current,
+      includeSoup: false,
+      includeDessert: false,
+      preferences: { cuisine: "western", protein: "beef" },
+    });
+    expect(result.meal.main.cuisine).toBe("western");
+    expect(result.meal.main.protein).toBe("beef");
+  });
+
+  it.each(preferences)("keeps generated dishes within $cuisine/$protein preference", (choice) => {
+    const result = generateMeal({
+      servings: 2,
+      budget: 1000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: true,
+      includeDessert: false,
+      preferences: choice,
+    });
+    if (choice.cuisine !== "all") {
+      expect(result.meal.main.cuisine).toBe(choice.cuisine);
+    } else {
+      expect(["chinese", "western"]).toContain(result.meal.main.cuisine);
+    }
+    if (choice.protein !== "all") {
+      expect(result.meal.main.protein).toBe(choice.protein);
+    }
+    if (choice.cuisine !== "all") {
+      expect(result.meal.side.cuisine).toBe(choice.cuisine);
+      expect(result.meal.soup?.cuisine).toBe(choice.cuisine);
+    }
+  });
+
+  it.each(preferences)("calculates a feasible minimum for $cuisine/$protein", (choice) => {
+    const minimum = cheapestMealCost(
+      2,
+      noLocks,
+      startingMeal,
+      false,
+      false,
+      choice
+    );
+    const result = generateMeal({
+      servings: 2,
+      budget: minimum,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: false,
+      preferences: choice,
+    });
+    expect(result.withinBudget).toBe(true);
+    expect(result.total).toBeLessThanOrEqual(minimum);
+  });
+
+  it("only turns selected course ingredients into shopping items", () => {
+    const mealWithoutOptionalCourses: Meal = {
+      main: startingMeal.main,
+      side: startingMeal.side,
+    };
+    const mealWithDessert: Meal = {
+      ...mealWithoutOptionalCourses,
+      dessert: DESSERT_RECIPES[0],
+    };
+    const baseItems = mealToShoppingItems(mealWithoutOptionalCourses, 2);
+    const dessertItems = mealToShoppingItems(mealWithDessert, 2);
+    expect(dessertItems.length).toBeGreaterThanOrEqual(baseItems.length);
+    expect(() => mealToShoppingItems(mealWithoutOptionalCourses, 2)).not.toThrow();
+  });
+});

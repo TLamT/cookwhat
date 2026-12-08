@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
-type Filter = "all" | Category;
+type Filter = "all" | "western" | Category;
 
 export default function Recipes() {
   const { t, lang } = useLanguage();
@@ -24,7 +24,12 @@ export default function Recipes() {
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return RECIPES.filter((recipe) => {
-      if (filter !== "all" && recipe.category !== filter) return false;
+      if (filter === "western" && recipe.cuisine !== "western") return false;
+      if (
+        filter !== "all" &&
+        filter !== "western" &&
+        recipe.category !== filter
+      ) return false;
       if (!normalized) return true;
       const haystack = [
         recipe.name.zh,
@@ -41,6 +46,12 @@ export default function Recipes() {
 
   const tabs: { key: Filter; label: string; color?: string; count: number }[] = [
     { key: "all", label: t.database.all, count: RECIPES.length },
+    {
+      key: "western",
+      label: t.database.western,
+      color: "#66766A",
+      count: RECIPES.filter((recipe) => recipe.cuisine === "western").length,
+    },
     ...CATEGORIES.map((category) => ({
       key: category.key as Filter,
       label: category.label[lang],

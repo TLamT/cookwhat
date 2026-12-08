@@ -2,14 +2,22 @@ import {
   MAIN_RECIPES,
   SIDE_RECIPES,
   SOUP_RECIPES,
+  DESSERT_RECIPES,
+  type Cuisine,
   type CourseKey,
   type Ingredient,
   type LocalizedText,
+  type Protein,
   type Recipe,
 } from "@/data/recipes";
 
 export type LockedMap = Record<CourseKey, boolean>;
-export type Meal = Record<CourseKey, Recipe>;
+export interface Meal {
+  main: Recipe;
+  side: Recipe;
+  soup?: Recipe;
+  dessert?: Recipe;
+}
 
 export interface ShoppingItem {
   id: string;
@@ -40,6 +48,12 @@ export function scaleQty(
 
 export function scaledCost(recipe: Recipe, servings: number): number {
   return Math.round((recipe.cost * servings) / recipe.baseServings);
+}
+
+export function mealCost(meal: Meal, servings: number): number {
+  return [meal.main, meal.side, meal.soup, meal.dessert]
+    .filter((recipe): recipe is Recipe => recipe !== undefined)
+    .reduce((total, recipe) => total + scaledCost(recipe, servings), 0);
 }
 
 export function formatQty(qty: number): string {
@@ -85,22 +99,82 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
+export type CuisinePreference = "all" | Cuisine;
+export type ProteinPreference = "all" | Exclude<Protein, "other">;
+
+export interface MealPreferences {
+  cuisine: CuisinePreference;
+  protein: ProteinPreference;
+}
+
+export const DEFAULT_MEAL_PREFERENCES: MealPreferences = {
+  cuisine: "all",
+  protein: "all",
+};
+
+export function mealMatchesPreferences(
+  meal: Meal,
+  preferences: MealPreferences,
+  includeSoup: boolean,
+  includeDessert: boolean
+): boolean {
+  const activeRecipes = [
+    meal.main,
+    meal.side,
+    ...(includeSoup && meal.soup ? [meal.soup] : []),
+    ...(includeDessert && meal.dessert ? [meal.dessert] : []),
+  ];
+  return activeRecipes.every(
+    (recipe) =>
+      (preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine) &&
+      (recipe.role !== "main" ||
+        preferences.protein === "all" ||
+        recipe.protein === preferences.protein)
+  );
+}
+
+function coursePools(preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES) {
+  const byCuisine = (pool: Recipe[]) =>
+    preferences.cuisine === "all"
+      ? pool
+      : pool.filter((recipe) => recipe.cuisine === preferences.cuisine);
+  const mains = byCuisine(MAIN_RECIPES).filter(
+    (recipe) =>
+      preferences.protein === "all" || recipe.protein === preferences.protein
+  );
+  const vegetableSides = SIDE_RECIPES.filter(
+    (recipe) => recipe.category === "vegetable"
+  );
+  const eggSides = SIDE_RECIPES.filter((recipe) => recipe.category === "egg");
+  return {
+    mains,
+    sides: byCuisine([...vegetableSides, ...vegetableSides, ...eggSides]),
+    soups: byCuisine(SOUP_RECIPES),
+    desserts: byCuisine(DESSERT_RECIPES),
+  };
+}
+
 export function cheapestMealCost(
   servings: number,
   locked?: LockedMap,
-  current?: Meal
+  current?: Meal,
+  includeSoup = true,
+  includeDessert = false,
+  preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES
 ): number {
+  const pools = coursePools(preferences);
   const cheapest = (list: Recipe[], key: CourseKey) => {
-    if (locked?.[key] && current) {
-      return scaledCost(current[key], servings);
+    if (list.length === 0) return 0;
+    const lockedRecipe = current?.[key];
+    if (locked?.[key] && lockedRecipe && list.includes(lockedRecipe)) {
+      return scaledCost(lockedRecipe, servings);
     }
     return Math.min(...list.map((recipe) => scaledCost(recipe, servings)));
   };
-  return (
-    cheapest(MAIN_RECIPES, "main") +
-    cheapest(SIDE_RECIPES, "side") +
-    cheapest(SOUP_RECIPES, "soup")
-  );
+  return cheapest(pools.mains, "main") +
+    cheapest(pools.sides, "side") +
+    (includeSoup ? cheapest(pools.soups, "soup") : 0) +
+    (includeDessert ? cheapest(pools.desserts, "dessert") : 0);
 }
 
 interface GenerateOptions {
@@ -108,6 +182,9 @@ interface GenerateOptions {
   budget: number;
   locked: LockedMap;
   current: Meal;
+  includeSoup?: boolean;
+  includeDessert?: boolean;
+  preferences?: MealPreferences;
 }
 
 export interface GeneratedMeal {
@@ -122,43 +199,54 @@ function optionsFor(
   options: GenerateOptions
 ): Recipe[] {
   const current = options.current[key];
-  if (options.locked[key]) return [current];
+  if (options.locked[key] && current && pool.includes(current)) return [current];
   return pool;
 }
 
 export function generateMeal(options: GenerateOptions): GeneratedMeal {
   const { servings, budget } = options;
-  const courseKeys: CourseKey[] = ["main", "side", "soup"];
-  const mainOptions = optionsFor("main", MAIN_RECIPES, options);
-  // Weight the side slot towards vegetables so most meals include a green dish;
-  // egg dishes remain in rotation as an occasional quick side.
-  const vegetableSides = SIDE_RECIPES.filter(
-    (recipe) => recipe.category === "vegetable"
-  );
-  const eggSides = SIDE_RECIPES.filter((recipe) => recipe.category === "egg");
-  const weightedSides = [...vegetableSides, ...vegetableSides, ...eggSides];
-  const sideOptions = optionsFor("side", weightedSides, options);
-  const soupOptions = optionsFor("soup", SOUP_RECIPES, options);
+  const includeSoup = options.includeSoup ?? true;
+  const includeDessert = options.includeDessert ?? false;
+  const courseKeys: CourseKey[] = [
+    "main",
+    "side",
+    ...(includeSoup ? ["soup" as const] : []),
+    ...(includeDessert ? ["dessert" as const] : []),
+  ];
+  const pools = coursePools(options.preferences);
+  const mainOptions = optionsFor("main", pools.mains, options);
+  const sideOptions = optionsFor("side", pools.sides, options);
+  const soupOptions = includeSoup
+    ? optionsFor("soup", pools.soups, options)
+    : [undefined];
+  const dessertOptions = includeDessert
+    ? optionsFor("dessert", pools.desserts, options)
+    : [undefined];
 
   const combos: Array<GeneratedMeal & { changed: number }> = [];
   for (const main of mainOptions) {
     for (const side of sideOptions) {
       for (const soup of soupOptions) {
-        const meal = { main, side, soup };
-        const total =
-          scaledCost(main, servings) +
-          scaledCost(side, servings) +
-          scaledCost(soup, servings);
-        const changed = courseKeys.reduce((count, key) => {
-          if (options.locked[key]) return count;
-          return count + (meal[key].id !== options.current[key].id ? 1 : 0);
-        }, 0);
-        combos.push({
-          meal,
-          total,
-          withinBudget: total <= budget,
-          changed,
-        });
+        for (const dessert of dessertOptions) {
+          const meal: Meal = {
+            main,
+            side,
+            ...(soup ? { soup } : {}),
+            ...(dessert ? { dessert } : {}),
+          };
+          const total = mealCost(meal, servings);
+          const changed = courseKeys.reduce((count, key) => {
+            if (options.locked[key]) return count;
+            return count +
+              (meal[key]?.id !== options.current[key]?.id ? 1 : 0);
+          }, 0);
+          combos.push({
+            meal,
+            total,
+            withinBudget: total <= budget,
+            changed,
+          });
+        }
       }
     }
   }
@@ -231,7 +319,8 @@ export function mealToShoppingItems(
 ): ShoppingItem[] {
   let items = existing;
   (Object.keys(meal) as CourseKey[]).forEach((key) => {
-    items = recipeToShoppingItems(meal[key], servings, items);
+    const recipe = meal[key];
+    if (recipe) items = recipeToShoppingItems(recipe, servings, items);
   });
   return items;
 }

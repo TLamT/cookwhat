@@ -38,10 +38,17 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
       />
 
       <div className="pointer-events-none relative z-10 flex items-start justify-between">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cat-soft)] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[var(--cat)] uppercase">
-          <span className="size-1.5 rounded-full bg-[var(--cat)]" />
-          {category.label[lang]}
-        </span>
+        <div className="flex flex-wrap gap-1.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cat-soft)] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[var(--cat)] uppercase">
+            <span className="size-1.5 rounded-full bg-[var(--cat)]" />
+            {category.label[lang]}
+          </span>
+          {recipe.cuisine === "western" && (
+            <span className="inline-flex items-center rounded-full bg-forest/8 px-2.5 py-1 text-[10px] font-semibold tracking-[0.08em] text-forest">
+              {t.database.western}
+            </span>
+          )}
+        </div>
         <button
           type="button"
           onClick={(event) => {

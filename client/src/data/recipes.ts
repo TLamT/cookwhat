@@ -6,7 +6,9 @@ export type Category =
   | "soup"
   | "dessert";
 export type Role = "main" | "side" | "soup" | "dessert";
-export type CourseKey = "main" | "side" | "soup";
+export type CourseKey = "main" | "side" | "soup" | "dessert";
+export type Cuisine = "chinese" | "western";
+export type Protein = "pork" | "beef" | "chicken" | "seafood" | "other";
 export type Difficulty = 1 | 2 | 3;
 
 export interface LocalizedText {
@@ -25,6 +27,8 @@ export interface Recipe {
   name: LocalizedText;
   category: Category;
   role: Role;
+  cuisine?: Cuisine;
+  protein?: Protein;
   description: LocalizedText;
   baseServings: number;
   cost: number;
@@ -77,6 +81,40 @@ function season(
   unit: LocalizedText
 ): Ingredient {
   return { name: { zh: nameZh, en: nameEn }, qty, unit };
+}
+
+type UnitKey = keyof typeof u;
+type IngredientDraft = [nameZh: string, nameEn: string, qty: number, unit: UnitKey];
+
+function westernRecipe(data: {
+  id: string;
+  name: LocalizedText;
+  category: Category;
+  role: Role;
+  description: LocalizedText;
+  cost: number;
+  time: number;
+  difficulty: Difficulty;
+  ingredients: IngredientDraft[];
+  seasonings: IngredientDraft[];
+  steps: [zh: string, en: string][];
+  tip: LocalizedText;
+}): Recipe {
+  return {
+    ...data,
+    cuisine: "western",
+    baseServings: 2,
+    ingredients: data.ingredients.map(([zh, en, qty, unit]) =>
+      ing(zh, en, qty, u[unit])
+    ),
+    seasonings: data.seasonings.map(([zh, en, qty, unit]) =>
+      season(zh, en, qty, u[unit])
+    ),
+    steps: {
+      zh: data.steps.map(([zh]) => zh),
+      en: data.steps.map(([, en]) => en),
+    },
+  };
 }
 
 export const CATEGORIES: CategoryMeta[] = [
@@ -654,6 +692,7 @@ export const RECIPES: Recipe[] = [
     name: { zh: "香煎三文魚", en: "Pan-seared Salmon with Lemon" },
     category: "seafood",
     role: "main",
+    cuisine: "western",
     description: {
       zh: "外皮煎得香脆，魚肉仍然粉嫩，檸檬一擠就清新起來。",
       en: "Crisp skin, blushing pink flesh, and a squeeze of lemon to keep it bright.",
@@ -4281,7 +4320,386 @@ export const RECIPES: Recipe[] = [
       zh: "想要椰香更濃，可用少量椰奶代替部分清水；冷藏後西米會吸汁，享用前可拌入少許水調整濃度。",
     },
   },
+  westernRecipe({
+    id: "lemon-herb-chicken-thighs",
+    name: { zh: "檸檬香草雞腿", en: "Lemon Herb Chicken Thighs" },
+    category: "meat",
+    role: "main",
+    description: {
+      zh: "雞腿以檸檬、蒜蓉及乾香草醃香，再焗至外皮金黃、肉熟多汁。",
+      en: "Chicken thighs roasted with lemon, garlic and dried herbs until golden and juicy.",
+    },
+    cost: 85,
+    time: 55,
+    difficulty: 1,
+    ingredients: [
+      ["帶骨雞腿", "Bone-in chicken thighs", 2, "piece"],
+      ["檸檬", "Lemon", 1, "pc"],
+      ["蒜頭", "Garlic", 3, "clove"],
+    ],
+    seasonings: [
+      ["橄欖油", "Olive oil", 1.5, "tbsp"],
+      ["乾百里香", "Dried thyme", 1, "tsp"],
+      ["乾迷迭香", "Dried rosemary", 0.5, "tsp"],
+      ["鹽", "Salt", 0.75, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+    ],
+    steps: [
+      ["焗爐預熱至200°C。雞腿抹乾，檸檬刨少許皮後榨汁，蒜頭剁蓉。", "Preheat the oven to 200°C. Pat the chicken dry; zest and juice the lemon and mince the garlic."],
+      ["將橄欖油、檸檬汁及皮、蒜蓉、香草、鹽和黑胡椒拌勻，抹勻雞腿並醃15分鐘。", "Mix the oil, lemon, garlic, herbs, salt and pepper; coat the chicken and marinate for 15 minutes."],
+      ["雞腿皮向上放入焗盤，焗約30至35分鐘至金黃；最厚位置須熟透，中心達74°C。", "Roast skin-side up for 30–35 minutes until golden and cooked through to 74°C at the thickest part."],
+      ["出爐後靜置5分鐘，淋上焗盤肉汁即可上碟。", "Rest for 5 minutes, then serve with the pan juices."],
+    ],
+    tip: {
+      zh: "有食物溫度計的話，確認雞腿最厚位置達74°C；沒有的話切開檢查肉汁清澈、肉不帶粉紅色。",
+      en: "Check that the thickest part reaches 74°C; without a thermometer, cut in to ensure the juices run clear and the meat is no longer pink.",
+    },
+  }),
+  westernRecipe({
+    id: "tomato-basil-meatballs",
+    name: { zh: "番茄羅勒肉丸", en: "Tomato Basil Meatballs" },
+    category: "meat",
+    role: "main",
+    description: {
+      zh: "香煎肉丸以番茄羅勒醬慢煮，配意粉或麵包就是簡單飽足的一餐。",
+      en: "Pan-seared meatballs simmered in tomato and basil sauce; serve with pasta or bread.",
+    },
+    cost: 75,
+    time: 35,
+    difficulty: 2,
+    ingredients: [
+      ["免治牛肉", "Ground beef", 300, "g"],
+      ["麵包糠", "Breadcrumbs", 30, "g"],
+      ["雞蛋", "Egg", 1, "pc"],
+      ["洋蔥", "Onion", 0.5, "pc"],
+      ["蒜頭", "Garlic", 2, "clove"],
+      ["罐裝碎番茄", "Canned chopped tomatoes", 400, "g"],
+      ["新鮮羅勒", "Fresh basil", 10, "g"],
+    ],
+    seasonings: [
+      ["橄欖油", "Olive oil", 1, "tbsp"],
+      ["鹽", "Salt", 0.5, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+    ],
+    steps: [
+      ["洋蔥切半，一半切碎、一半切粒；蒜頭切蓉。免治牛肉、麵包糠、雞蛋、碎洋蔥、半份蒜蓉及調味料拌勻，搓成約8粒肉丸。", "Finely chop half the onion and dice the rest; mince the garlic. Mix beef, breadcrumbs, egg, chopped onion, half the garlic and seasonings, then shape into about 8 meatballs."],
+      ["平底鑊中火燒熱橄欖油，肉丸煎約6至8分鐘至表面上色，盛起。", "Heat the oil over medium heat and brown the meatballs for 6–8 minutes, turning occasionally; set aside."],
+      ["原鑊炒香洋蔥粒和餘下蒜蓉，加入碎番茄煮滾，再放回肉丸。", "Soften the diced onion and remaining garlic in the same pan, add tomatoes and bring to a boil, then return the meatballs."],
+      ["轉細火加蓋煮12至15分鐘，至肉丸中心全熟、沒有粉紅色；拌入撕碎羅勒後上碟。", "Cover and simmer on low for 12–15 minutes until cooked through with no pink in the centre; stir in torn basil and serve."],
+    ],
+    tip: {
+      zh: "肉丸大小盡量一致會更均勻熟透；有溫度計的話，可確認中心達71°C。",
+      en: "Keep the meatballs similar in size so they cook evenly; a thermometer should read 71°C at the centre.",
+    },
+  }),
+  westernRecipe({
+    id: "creamy-mushroom-chicken",
+    name: { zh: "忌廉蘑菇雞扒", en: "Creamy Mushroom Chicken" },
+    category: "meat",
+    role: "main",
+    description: {
+      zh: "香煎雞扒配蘑菇忌廉汁，做法簡單，配薯蓉或麵包都合適。",
+      en: "Pan-seared chicken with a creamy mushroom sauce, simple to make and lovely with potatoes or bread.",
+    },
+    cost: 85,
+    time: 35,
+    difficulty: 2,
+    ingredients: [
+      ["去骨雞扒", "Boneless chicken thighs", 2, "piece"],
+      ["啡蘑菇", "Brown mushrooms", 150, "g"],
+      ["淡忌廉", "Cooking cream", 150, "ml"],
+      ["蒜頭", "Garlic", 2, "clove"],
+      ["洋蔥", "Onion", 0.5, "pc"],
+      ["雞湯", "Chicken stock", 60, "ml"],
+    ],
+    seasonings: [
+      ["橄欖油", "Olive oil", 1, "tbsp"],
+      ["牛油", "Butter", 10, "g"],
+      ["鹽", "Salt", 0.5, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+    ],
+    steps: [
+      ["雞扒抹乾，兩面灑上鹽和黑胡椒；蘑菇切片，洋蔥和蒜頭切碎。", "Pat the chicken dry and season both sides; slice the mushrooms and chop the onion and garlic."],
+      ["平底鑊中火燒熱橄欖油，雞扒每面煎約5至7分鐘，至中心全熟，盛起備用。", "Heat the oil over medium heat and cook the chicken for 5–7 minutes per side until cooked through; set aside."],
+      ["原鑊加入牛油，炒香洋蔥和蒜頭，加入蘑菇炒軟，再倒入雞湯煮約2分鐘。", "Melt the butter in the same pan, sauté onion and garlic, add mushrooms until softened, then pour in the stock and simmer for 2 minutes."],
+      ["加入淡忌廉，小火煮2至3分鐘至汁略濃；雞扒回鑊翻熱並裹上醬汁。", "Stir in the cream and simmer gently for 2–3 minutes until slightly thickened; return the chicken and coat with sauce."],
+    ],
+    tip: {
+      zh: "想醬汁更香濃，可先用廚房紙吸乾蘑菇水分再下鑊。",
+      en: "For a richer flavour, pat the mushrooms dry before cooking.",
+    },
+  }),
+  westernRecipe({
+    id: "dijon-pork-chops",
+    name: { zh: "芥末香煎豬扒", en: "Dijon Pork Chops" },
+    category: "meat",
+    role: "main",
+    description: {
+      zh: "香煎豬扒配第戎芥末忌廉汁，香濃惹味又容易做。",
+      en: "Pan-seared pork chops with a creamy Dijon mustard sauce, rich in flavour and easy to make.",
+    },
+    cost: 85,
+    time: 25,
+    difficulty: 2,
+    ingredients: [
+      ["無骨豬扒", "Boneless pork chops", 2, "piece"],
+      ["第戎芥末", "Dijon mustard", 1, "tbsp"],
+      ["淡忌廉", "Cooking cream", 100, "ml"],
+      ["蒜頭", "Garlic", 2, "clove"],
+      ["雞湯", "Chicken stock", 60, "ml"],
+      ["牛油", "Butter", 15, "g"],
+    ],
+    seasonings: [
+      ["橄欖油", "Olive oil", 1, "tbsp"],
+      ["乾百里香", "Dried thyme", 0.5, "tsp"],
+      ["鹽", "Salt", 0.5, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+    ],
+    steps: [
+      ["豬扒抹乾，兩面均勻撒上鹽和黑胡椒；蒜頭切碎。", "Pat the pork chops dry and season both sides; finely chop the garlic."],
+      ["平底鑊中大火燒熱橄欖油，每面煎約3至5分鐘至中心熟透；離火後靜置至少3分鐘。", "Heat the oil over medium-high heat and cook each side for 3–5 minutes until cooked through; rest off the heat for at least 3 minutes."],
+      ["原鑊轉中火加入牛油和蒜蓉炒香，加入雞湯、忌廉、第戎芥末及百里香，小火煮2至3分鐘至汁略濃。", "Reduce to medium, melt the butter and briefly cook the garlic; add stock, cream, Dijon and thyme and simmer 2–3 minutes until slightly thickened."],
+      ["豬扒回鑊翻面裹上醬汁，煮約1分鐘即可上碟。", "Return the pork chops, turn to coat in sauce and cook for about 1 minute before serving."],
+    ],
+    tip: {
+      zh: "煎煮時間視乎豬扒厚度；中心達63°C後靜置至少3分鐘，避免煮過火。",
+      en: "Cooking time depends on thickness; once the centre reaches 63°C, rest for at least 3 minutes.",
+    },
+  }),
+  westernRecipe({
+    id: "garlic-butter-shrimp-pasta",
+    name: { zh: "蒜香牛油大蝦意粉", en: "Garlic Butter Shrimp Pasta" },
+    category: "seafood",
+    role: "main",
+    description: {
+      zh: "蒜香牛油大蝦拌意粉，加入檸檬汁和芝士，香濃又清新。",
+      en: "Juicy shrimp tossed with pasta in garlic butter, lemon and Parmesan.",
+    },
+    cost: 85,
+    time: 25,
+    difficulty: 1,
+    ingredients: [
+      ["意大利粉", "Spaghetti", 180, "g"],
+      ["去殼大蝦", "Peeled shrimp", 250, "g"],
+      ["無鹽牛油", "Unsalted butter", 30, "g"],
+      ["蒜頭", "Garlic", 3, "clove"],
+      ["檸檬", "Lemon", 0.5, "pc"],
+      ["巴馬臣芝士碎", "Grated Parmesan", 20, "g"],
+    ],
+    seasonings: [
+      ["橄欖油", "Olive oil", 1, "tbsp"],
+      ["乾辣椒碎（可選）", "Chilli flakes (optional)", 0.25, "tsp"],
+      ["鹽", "Salt", 0.5, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+    ],
+    steps: [
+      ["煲滾一大鍋水，加少許鹽，按包裝時間煮意粉至剛熟；留起半杯煮麵水後瀝乾。", "Boil salted water and cook the pasta until just tender; reserve half a cup of pasta water and drain."],
+      ["大蝦抹乾，以少許鹽和黑胡椒調味；蒜頭切片，檸檬榨汁。", "Pat the shrimp dry and season lightly; slice the garlic and juice the lemon."],
+      ["平底鑊中火煎大蝦，每面約1至2分鐘至全熟不透明，盛起。", "Pan-fry the shrimp over medium heat for 1–2 minutes per side until opaque and cooked through; set aside."],
+      ["轉中細火融化牛油，加入蒜片及辣椒碎炒香；拌入意粉、大蝦、檸檬汁、少量煮麵水和芝士碎，趁熱上碟。", "Melt the butter over medium-low heat and cook the garlic and chilli briefly; toss with pasta, shrimp, lemon, a splash of pasta water and Parmesan. Serve hot."],
+    ],
+    tip: {
+      zh: "大蝦煮至剛熟便要離火，避免變韌；煮麵水分次加入可調出滑身醬汁。",
+      en: "Remove shrimp from the heat as soon as cooked to keep them tender; add pasta water gradually for a silky sauce.",
+    },
+  }),
+  westernRecipe({
+    id: "lemon-herb-baked-cod",
+    name: { zh: "香草檸檬焗鱈魚", en: "Lemon Herb Baked Cod" },
+    category: "seafood",
+    role: "main",
+    description: {
+      zh: "鱈魚以檸檬、蒜蓉和香草調味後焗至嫩滑熟透，味道清新。",
+      en: "Cod seasoned with lemon, garlic and herbs, then baked until tender and thoroughly cooked.",
+    },
+    cost: 78,
+    time: 25,
+    difficulty: 1,
+    ingredients: [
+      ["鱈魚柳", "Cod fillets", 300, "g"],
+      ["檸檬", "Lemon", 1, "pc"],
+      ["蒜頭", "Garlic", 2, "clove"],
+      ["牛油", "Butter", 15, "g"],
+    ],
+    seasonings: [
+      ["橄欖油", "Olive oil", 1, "tbsp"],
+      ["乾燥意大利香草", "Dried Italian herbs", 1, "tsp"],
+      ["鹽", "Salt", 0.25, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+    ],
+    steps: [
+      ["焗爐預熱至200°C。鱈魚抹乾放入焗盤，抹上橄欖油，撒上鹽、黑胡椒和香草。", "Preheat the oven to 200°C. Pat the cod dry, place in a baking dish, coat with oil and season with salt, pepper and herbs."],
+      ["刨少許檸檬皮，蒜頭切碎，鋪在魚面，再擠上半個檸檬汁。", "Zest a little lemon and mince the garlic; scatter over the fish and squeeze on half the lemon juice."],
+      ["牛油切小粒放在魚面，焗約12至15分鐘，至魚肉中心不透明並可輕易剝開。", "Dot the fish with butter and bake for 12–15 minutes until opaque in the centre and flaking easily."],
+      ["出爐後擠上餘下檸檬汁，稍等1分鐘即可上碟。", "Squeeze over the remaining lemon juice and rest for 1 minute before serving."],
+    ],
+    tip: {
+      zh: "魚柳厚薄不一，約12分鐘開始檢查；急凍魚柳先完全解凍並印乾水分。",
+      en: "Start checking at about 12 minutes; thaw frozen fillets completely and pat dry first.",
+    },
+  }),
+  westernRecipe({
+    id: "apple-crumble",
+    name: { zh: "英式蘋果金寶", en: "Apple Crumble" },
+    category: "dessert",
+    role: "dessert",
+    description: {
+      zh: "肉桂蘋果焗至軟甜，再鋪上牛油燕麥酥粒，是簡單暖心的英式甜品。",
+      en: "Cinnamon apples baked until tender beneath a buttery oat crumble—a simple, comforting British dessert.",
+    },
+    cost: 48,
+    time: 40,
+    difficulty: 1,
+    ingredients: [
+      ["蘋果", "Apples", 3, "pc"],
+      ["原片燕麥", "Rolled oats", 50, "g"],
+      ["中筋麵粉", "Plain flour", 50, "g"],
+      ["無鹽牛油", "Unsalted butter", 45, "g"],
+      ["紅糖", "Brown sugar", 40, "g"],
+    ],
+    seasonings: [
+      ["肉桂粉", "Ground cinnamon", 0.5, "tsp"],
+      ["檸檬汁", "Lemon juice", 1, "tbsp"],
+    ],
+    steps: [
+      ["焗爐預熱至180°C。蘋果去芯切粒，拌入檸檬汁及一半紅糖，放入焗盤。", "Preheat the oven to 180°C. Core and dice the apples, toss with lemon juice and half the brown sugar, then place in a baking dish."],
+      ["將燕麥、麵粉、餘下紅糖及肉桂粉拌勻，加入切粒牛油，用指尖搓成粗粒狀。", "Mix the oats, flour, remaining brown sugar and cinnamon. Rub in the diced butter with your fingertips until coarse crumbs form."],
+      ["將酥粒平均鋪在蘋果上，焗30至35分鐘，至表面金黃、蘋果冒泡變軟。", "Scatter the crumble evenly over the apples and bake for 30–35 minutes, until golden and the fruit is bubbling and tender."],
+      ["出爐放涼約10分鐘，趁暖享用。", "Leave to cool for about 10 minutes, then serve warm."],
+    ],
+    tip: {
+      zh: "牛油保持冰凍更易搓出酥粒；配雲呢拿雪糕尤其美味。",
+      en: "Cold butter makes a crispier crumble; serve with vanilla ice cream if you like.",
+    },
+  }),
+  westernRecipe({
+    id: "rosemary-roasted-potatoes",
+    name: { zh: "迷迭香焗薯仔", en: "Rosemary Roasted Potatoes" },
+    category: "vegetable",
+    role: "side",
+    description: {
+      zh: "薯仔拌橄欖油、蒜蓉和迷迭香焗至金黃香脆，是百搭西式配菜。",
+      en: "Potatoes tossed with olive oil, garlic and rosemary, then roasted until golden and crisp.",
+    },
+    cost: 35,
+    time: 45,
+    difficulty: 1,
+    ingredients: [
+      ["中型薯仔", "Medium potatoes", 500, "g"],
+      ["蒜頭", "Garlic", 2, "clove"],
+      ["新鮮迷迭香", "Fresh rosemary", 1, "stalk"],
+    ],
+    seasonings: [
+      ["橄欖油", "Olive oil", 1.5, "tbsp"],
+      ["鹽", "Salt", 0.5, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+      ["檸檬汁", "Lemon juice", 1, "tsp"],
+    ],
+    steps: [
+      ["焗爐預熱至220°C。薯仔洗淨抹乾，切成約2厘米方塊。", "Preheat the oven to 220°C. Wash and dry the potatoes, then cut into 2 cm cubes."],
+      ["迷迭香摘葉切碎，蒜頭切片；薯仔與橄欖油、香草、蒜頭及調味料拌勻。", "Chop the rosemary leaves and slice the garlic; toss potatoes with oil, herbs, garlic and seasonings."],
+      ["薯仔平鋪焗盤，焗30至35分鐘，中途翻拌一次，至金黃及中心熟透。", "Spread on a tray and roast 30–35 minutes, turning once, until golden and cooked through."],
+      ["出爐後拌入檸檬汁，試味並按需要加鹽，趁熱享用。", "Toss with lemon juice, adjust the salt to taste and serve hot."],
+    ],
+    tip: {
+      zh: "薯仔切得大小相近會更均勻受熱；焗盤不要擠得太密，較容易焗香脆。",
+      en: "Cut evenly and leave space on the tray so the potatoes roast crisp rather than steam.",
+    },
+  }),
+  westernRecipe({
+    id: "caesar-style-salad",
+    name: { zh: "凱撒風味沙律", en: "Caesar-Style Salad" },
+    category: "vegetable",
+    role: "side",
+    description: {
+      zh: "爽脆羅馬生菜配香煎雞肉、自製免生蛋凱撒醬及麵包粒。",
+      en: "Crisp romaine with pan-seared chicken, an egg-free Caesar-style dressing and croutons.",
+    },
+    cost: 75,
+    time: 25,
+    difficulty: 1,
+    ingredients: [
+      ["羅馬生菜", "Romaine lettuce", 1, "piece"],
+      ["雞胸肉", "Chicken breast", 220, "g"],
+      ["麵包粒", "Croutons", 40, "g"],
+      ["巴馬臣芝士碎", "Grated Parmesan", 25, "g"],
+      ["原味希臘乳酪", "Plain Greek yogurt", 60, "g"],
+      ["蛋黃醬", "Mayonnaise", 1, "tbsp"],
+      ["檸檬汁", "Lemon juice", 1, "tbsp"],
+    ],
+    seasonings: [
+      ["蒜蓉", "Minced garlic", 0.5, "tsp"],
+      ["橄欖油", "Olive oil", 1, "tsp"],
+      ["鹽", "Salt", 0.25, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+    ],
+    steps: [
+      ["雞胸肉抹上橄欖油、鹽和黑胡椒；平底鑊中火煎每面約5至7分鐘，至中心全熟、沒有粉紅色，稍放涼後切片。", "Season the chicken with oil, salt and pepper; pan-fry 5–7 minutes per side until fully cooked with no pink in the centre, rest briefly and slice."],
+      ["將希臘乳酪、蛋黃醬、檸檬汁及蒜蓉拌勻，按需要加少許鹽和黑胡椒。", "Mix the yogurt, mayonnaise, lemon juice and garlic; season with a little salt and pepper if needed."],
+      ["生菜洗淨並徹底瀝乾，撕成易入口大小，加入一半醬汁拌勻。", "Wash and thoroughly dry the lettuce, tear into bite-sized pieces and toss with half the dressing."],
+      ["鋪上雞肉片、麵包粒及巴馬臣芝士碎，淋上餘下醬汁即成。", "Top with chicken, croutons and Parmesan; drizzle with the remaining dressing and serve."],
+    ],
+    tip: {
+      zh: "生菜洗後要徹底瀝乾，醬汁才會掛得住；雞肉可用溫度計確認中心達74°C。",
+      en: "Dry the lettuce thoroughly so the dressing clings; check the chicken reaches 74°C at the centre.",
+    },
+  }),
+  westernRecipe({
+    id: "french-onion-soup",
+    name: { zh: "法式洋蔥湯", en: "French Onion Soup" },
+    category: "soup",
+    role: "soup",
+    description: {
+      zh: "洋蔥慢炒至焦糖色，再以牛肉湯和少量白酒煮出香甜濃郁的法式湯。",
+      en: "Slow-caramelised onions simmered in beef stock and a splash of white wine for a rich French soup.",
+    },
+    cost: 75,
+    time: 55,
+    difficulty: 2,
+    ingredients: [
+      ["黃洋蔥", "Yellow onions", 3, "pc"],
+      ["無鹽牛油", "Unsalted butter", 25, "g"],
+      ["牛肉湯", "Beef stock", 750, "ml"],
+      ["乾白酒", "Dry white wine", 100, "ml"],
+      ["中筋麵粉", "Plain flour", 1, "tbsp"],
+      ["法包", "Baguette", 4, "slice"],
+      ["格呂耶爾芝士（或瑞士芝士）", "Gruyère or Swiss cheese", 60, "g"],
+    ],
+    seasonings: [
+      ["橄欖油", "Olive oil", 1, "tbsp"],
+      ["百里香", "Thyme", 0.5, "tsp"],
+      ["鹽及黑椒", "Salt and black pepper", 1, "pinch"],
+    ],
+    steps: [
+      ["洋蔥去皮切薄片。厚底鍋中小火融化牛油並加入橄欖油，放入洋蔥炒約25分鐘至深金黃色、軟身；太乾可加少許水。", "Peel and thinly slice the onions. Melt butter with oil over medium-low heat and cook the onions for about 25 minutes until deep golden and soft; add a splash of water if dry."],
+      ["加入麵粉和百里香炒1分鐘，倒入白酒刮起鍋底焦香，再加牛肉湯煮滾；轉細火半蓋煮15分鐘，以鹽和黑椒調味。", "Stir in flour and thyme for 1 minute. Add wine, scraping up browned bits, then stock; bring to a boil, partly cover and simmer for 15 minutes. Season."],
+      ["焗爐預熱至220°C。法包片焗約4分鐘至微脆，灑上芝士再焗2至3分鐘至融化金黃。", "Preheat the oven to 220°C. Toast the baguette for 4 minutes, top with cheese and bake 2–3 minutes more until melted and golden."],
+      ["熱湯盛入耐熱湯碗，各放兩片芝士麵包在湯面，趁熱享用。", "Ladle the hot soup into oven-safe bowls, float two cheesy toasts on each and serve hot."],
+    ],
+    tip: {
+      zh: "洋蔥要用中小火慢炒至金黃，避免大火炒燶而帶苦味。",
+      en: "Cook the onions slowly over medium-low heat until golden; high heat can burn them and make the soup bitter.",
+    },
+  }),
 ];
+
+// Recipes predating the style tags are home-style Chinese dishes. Infer a
+// useful main-protein filter from their bilingual names and ingredients.
+for (const recipe of RECIPES) {
+  recipe.cuisine ??= "chinese";
+  if (recipe.role !== "main") continue;
+  const text = [recipe.name.zh, recipe.name.en, ...recipe.ingredients.map((i) => `${i.name.zh} ${i.name.en}`)]
+    .join(" ")
+    .toLowerCase();
+  if (
+    recipe.category === "seafood" ||
+    /(seafood|shrimp|prawn|fish|salmon|cod|scallop|squid|clam|oyster|蝦|魚|蜆|貝|魷|蠔)/i.test(text)
+  ) recipe.protein = "seafood";
+  else if (/(pork|豬|排骨|叉燒|肋骨|ribs)/i.test(text)) recipe.protein = "pork";
+  else if (/(beef|牛肉|牛腩|牛扒|牛筋|牛丸|steak)/i.test(text)) recipe.protein = "beef";
+  else if (/(chicken|雞|雞翼|雞腿|雞扒)/i.test(text)) recipe.protein = "chicken";
+  else recipe.protein = "other";
+}
 
 export const RECIPE_MAP: Record<string, Recipe> = RECIPES.reduce(
   (acc, recipe) => {
@@ -4294,3 +4712,4 @@ export const RECIPE_MAP: Record<string, Recipe> = RECIPES.reduce(
 export const MAIN_RECIPES = RECIPES.filter(r => r.role === "main");
 export const SIDE_RECIPES = RECIPES.filter(r => r.role === "side");
 export const SOUP_RECIPES = RECIPES.filter(r => r.role === "soup");
+export const DESSERT_RECIPES = RECIPES.filter(r => r.role === "dessert");

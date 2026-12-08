@@ -10,10 +10,13 @@ import {
 } from "@/data/recipes";
 import {
   cheapestMealCost,
+  DEFAULT_MEAL_PREFERENCES,
   generateMeal,
-  scaledCost,
+  mealCost,
+  mealMatchesPreferences,
   type LockedMap,
   type Meal,
+  type MealPreferences,
 } from "@/lib/meal";
 import { cn } from "@/lib/utils";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -38,12 +41,22 @@ const INITIAL_MEAL: Meal = {
   soup: SOUP_RECIPES[0],
 };
 
-const NO_LOCKS: LockedMap = { main: false, side: false, soup: false };
+const NO_LOCKS: LockedMap = {
+  main: false,
+  side: false,
+  soup: false,
+  dessert: false,
+};
 
 export default function Home() {
   const { lang, t } = useLanguage();
   const [servings, setServings] = useState(2);
   const [budget, setBudget] = useState(120);
+  const [includeSoup, setIncludeSoup] = useState(true);
+  const [includeDessert, setIncludeDessert] = useState(false);
+  const [preferences, setPreferences] = useState<MealPreferences>(
+    DEFAULT_MEAL_PREFERENCES
+  );
   const [locked, setLocked] = useState<LockedMap>(NO_LOCKS);
   const [meal, setMeal] = useState<Meal>(
     () =>
@@ -52,32 +65,66 @@ export default function Home() {
         budget: 120,
         locked: NO_LOCKS,
         current: INITIAL_MEAL,
+        includeSoup: true,
+        includeDessert: false,
+        preferences: DEFAULT_MEAL_PREFERENCES,
       }).meal
   );
 
-  const minCost = cheapestMealCost(servings, locked, meal);
+  const minCost = cheapestMealCost(
+    servings,
+    locked,
+    meal,
+    includeSoup,
+    includeDessert,
+    preferences
+  );
 
   // If a change to servings or budget leaves the current meal over budget,
   // quietly recompose the unlocked dishes so the result stays honest.
   useEffect(() => {
     setMeal((currentMeal) => {
-      const total =
-        scaledCost(currentMeal.main, servings) +
-        scaledCost(currentMeal.side, servings) +
-        scaledCost(currentMeal.soup, servings);
-      if (total <= budget) return currentMeal;
-      if (locked.main && locked.side && locked.soup) return currentMeal;
+      const courseSelectionMatches =
+        Boolean(currentMeal.soup) === includeSoup &&
+        Boolean(currentMeal.dessert) === includeDessert;
+      const preferencesMatch = mealMatchesPreferences(
+        currentMeal,
+        preferences,
+        includeSoup,
+        includeDessert
+      );
+      if (
+        courseSelectionMatches &&
+        preferencesMatch &&
+        mealCost(currentMeal, servings) <= budget
+      ) {
+        return currentMeal;
+      }
+      const activeLocks: LockedMap = {
+        ...locked,
+        soup: includeSoup && locked.soup,
+        dessert: includeDessert && locked.dessert,
+      };
       return generateMeal({
         servings,
         budget,
-        locked,
+        locked: activeLocks,
         current: currentMeal,
+        includeSoup,
+        includeDessert,
+        preferences,
       }).meal;
     });
-  }, [servings, budget]);
+  }, [servings, budget, includeSoup, includeDessert, locked, preferences]);
 
   const handleGenerate = () => {
-    if (locked.main && locked.side && locked.soup) {
+    const activeCourses: (keyof LockedMap)[] = [
+      "main",
+      "side",
+      ...(includeSoup ? ["soup" as const] : []),
+      ...(includeDessert ? ["dessert" as const] : []),
+    ];
+    if (activeCourses.every((course) => locked[course])) {
       toast.info(t.meal.allLocked);
       return;
     }
@@ -86,6 +133,9 @@ export default function Home() {
       budget,
       locked,
       current: meal,
+      includeSoup,
+      includeDessert,
+      preferences,
     });
     setMeal(result.meal);
     toast.success(t.meal.rerolled);
@@ -102,6 +152,21 @@ export default function Home() {
 
   const toggleLock = (course: keyof LockedMap) => {
     setLocked((current) => ({ ...current, [course]: !current[course] }));
+  };
+
+  const handleSoupChange = (included: boolean) => {
+    setIncludeSoup(included);
+    if (!included) setLocked((current) => ({ ...current, soup: false }));
+  };
+
+  const handleDessertChange = (included: boolean) => {
+    setIncludeDessert(included);
+    if (!included) setLocked((current) => ({ ...current, dessert: false }));
+  };
+
+  const handlePreferencesChange = (next: MealPreferences) => {
+    setPreferences(next);
+    setLocked(NO_LOCKS);
   };
 
   const featured = FEATURED_IDS.map((id) => RECIPE_MAP[id]).filter(Boolean);
@@ -136,8 +201,14 @@ export default function Home() {
                 servings={servings}
                 budget={budget}
                 minCost={minCost}
+                includeSoup={includeSoup}
+                includeDessert={includeDessert}
+                preferences={preferences}
                 onServingsChange={setServings}
                 onBudgetChange={setBudget}
+                onIncludeSoupChange={handleSoupChange}
+                onIncludeDessertChange={handleDessertChange}
+                onPreferencesChange={handlePreferencesChange}
                 onGenerate={handleGenerate}
               />
             </div>

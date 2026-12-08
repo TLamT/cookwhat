@@ -8,6 +8,7 @@ import {
 import { fill } from "@/lib/format";
 import {
   formatCost,
+  mealCost,
   scaledCost,
   type LockedMap,
   type Meal,
@@ -34,7 +35,7 @@ interface MealResultProps {
   onUnlockAll: () => void;
 }
 
-const COURSE_ORDER: CourseKey[] = ["main", "side", "soup"];
+const COURSE_ORDER: CourseKey[] = ["main", "side", "soup", "dessert"];
 
 function CourseCard({
   course,
@@ -169,16 +170,14 @@ export default function MealResult({
   const { lang, t } = useLanguage();
   const { addMealToShopping } = useAppState();
 
-  const total = COURSE_ORDER.reduce(
-    (sum, course) => sum + scaledCost(meal[course], servings),
-    0
-  );
+  const courseOrder = COURSE_ORDER.filter((course) => meal[course] !== undefined);
+  const total = mealCost(meal, servings);
   const perPerson = total / servings;
   const withinBudget = total <= budget;
   const usedPct = budget > 0 ? Math.round((total / budget) * 100) : 0;
   const barPct = Math.min(100, usedPct);
-  const anyLocked = COURSE_ORDER.some((course) => locked[course]);
-  const allLocked = COURSE_ORDER.every((course) => locked[course]);
+  const anyLocked = courseOrder.some((course) => locked[course]);
+  const allLocked = courseOrder.every((course) => locked[course]);
 
   const dateLabel = new Intl.DateTimeFormat(
     lang === "zh" ? "zh-HK" : "en-GB",
@@ -230,23 +229,36 @@ export default function MealResult({
           </p>
         )}
 
-        <div className="mt-7 grid gap-4 md:grid-cols-3">
-          {COURSE_ORDER.map((course, index) => (
-            <div
-              key={`${course}-${meal[course].id}-${servings}`}
-              className="h-full animate-card-in"
-              style={{ animationDelay: `${index * 70}ms` }}
-            >
-              <CourseCard
-                course={course}
-                recipe={meal[course]}
-                index={index}
-                servings={servings}
-                locked={locked[course]}
-                onToggleLock={() => onToggleLock(course)}
-              />
-            </div>
-          ))}
+        <div
+          className={cn(
+            "mt-7 grid gap-4",
+            courseOrder.length === 2
+              ? "md:grid-cols-2"
+              : courseOrder.length === 4
+                ? "md:grid-cols-2 xl:grid-cols-4"
+                : "md:grid-cols-3"
+          )}
+        >
+          {courseOrder.map((course, index) => {
+            const recipe = meal[course];
+            if (!recipe) return null;
+            return (
+              <div
+                key={`${course}-${recipe.id}-${servings}`}
+                className="h-full animate-card-in"
+                style={{ animationDelay: `${index * 70}ms` }}
+              >
+                <CourseCard
+                  course={course}
+                  recipe={recipe}
+                  index={index}
+                  servings={servings}
+                  locked={locked[course]}
+                  onToggleLock={() => onToggleLock(course)}
+                />
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-5 overflow-hidden rounded-[1.4rem] bg-forest text-paper">
