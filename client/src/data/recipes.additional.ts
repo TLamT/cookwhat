@@ -14206,5 +14206,2503 @@ export const ADDITIONAL_RECIPES: Recipe[] = [
       "zh": "加熱忌廉牛奶時切勿煮沸，以免影響奶凍的細滑口感；魚膠粉要先在冷牛奶中浸潤，並在熱奶液中徹底溶解，凝固才會均勻。",
       "en": "Avoid boiling the cream and milk to keep the texture smooth. Bloom the gelatin in cold milk first, then dissolve it fully in the warm mixture for an even set."
     }
+  },
+  {
+    "baseServings": 2,
+    "category": "meat",
+    "cost": 58,
+    "cuisine": "chinese",
+    "description": {
+      "en": "A comforting Hong Kong-style home-cooked pot of tender beef in a rich satay sauce, with glass noodles that soak up the savoury broth. Serve with rice or enjoy on its own.",
+      "zh": "以香濃沙嗲醬汁煮成的港式家常煲菜，肥牛嫩滑，粉絲吸滿惹味湯汁，適合配白飯或直接享用。"
+    },
+    "difficulty": 2,
+    "id": "hk-satay-beef-glass-noodle-pot",
+    "ingredients": [
+      {
+        "name": {
+          "en": "thinly sliced beef",
+          "zh": "肥牛片"
+        },
+        "qty": 250,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "mung bean glass noodles",
+          "zh": "綠豆粉絲"
+        },
+        "qty": 100,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "onion",
+          "zh": "洋蔥"
+        },
+        "qty": 0.5,
+        "unit": {
+          "en": "piece",
+          "zh": "個"
+        }
+      },
+      {
+        "name": {
+          "en": "Chinese cabbage",
+          "zh": "白菜"
+        },
+        "qty": 150,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "fresh shiitake mushrooms",
+          "zh": "鮮冬菇"
+        },
+        "qty": 4,
+        "unit": {
+          "en": "pieces",
+          "zh": "朵"
+        }
+      },
+      {
+        "name": {
+          "en": "garlic cloves",
+          "zh": "蒜頭"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "cloves",
+          "zh": "瓣"
+        }
+      },
+      {
+        "name": {
+          "en": "ginger",
+          "zh": "薑"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "cooking oil",
+          "zh": "食油"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      }
+    ],
+    "name": {
+      "en": "Satay Beef and Glass Noodle Pot",
+      "zh": "沙嗲肥牛粉絲煲"
+    },
+    "protein": "beef",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "satay sauce",
+          "zh": "沙嗲醬"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "oyster sauce",
+          "zh": "蠔油"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "sugar",
+          "zh": "砂糖"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "cornstarch",
+          "zh": "粟粉"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "sesame oil",
+          "zh": "麻油"
+        },
+        "qty": 0.5,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "water",
+          "zh": "清水"
+        },
+        "qty": 300,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Soak the glass noodles in room-temperature water for about 10 minutes until pliable, then drain. Wash and cut the cabbage into pieces; slice the mushrooms and onion, and finely chop the garlic and ginger.",
+        "Mix the satay sauce, light soy sauce, oyster sauce, sugar, cornstarch, sesame oil and water to make the sauce.",
+        "Heat the cooking oil in a clay pot or heavy-based pan over medium heat. Stir-fry the garlic, ginger and onion for about 2 minutes until fragrant, then add the mushrooms and cabbage stems and cook for 1 minute.",
+        "Pour in the sauce and bring to a boil. Add the cabbage leaves and glass noodles, cover and cook for about 3 minutes, until the noodles absorb some sauce and the cabbage softens.",
+        "Add the beef and gently separate the slices. Cook for 1–2 minutes, just until done, then remove from the heat and serve immediately. Avoid overcooking to keep the beef tender."
+      ],
+      "zh": [
+        "粉絲用室溫水浸約10分鐘至軟身，瀝乾；白菜洗淨切段，冬菇切片，洋蔥切絲，蒜頭及薑切碎。",
+        "將沙嗲醬、生抽、蠔油、砂糖、粟粉、麻油和清水拌勻成醬汁。",
+        "煲仔或厚底鍋中燒熱食油，以中火炒香蒜、薑和洋蔥約2分鐘；加入冬菇和白菜梗炒1分鐘。",
+        "倒入醬汁煮滾，加入白菜葉和粉絲，蓋上煮約3分鐘至粉絲吸汁、白菜變軟。",
+        "放入肥牛片輕輕撥散，煮約1至2分鐘至剛熟，立即離火上桌；避免久煮以保持牛肉嫩滑。"
+      ]
+    },
+    "time": 25,
+    "tip": {
+      "en": "Satay sauce varies in saltiness and heat, so start with the stated amount and adjust to taste. Glass noodles continue to absorb liquid; add a splash of hot water if the pot becomes too dry.",
+      "zh": "不同品牌沙嗲醬的鹹度和辣度有別，先按食譜份量調味，再試味增減；粉絲會繼續吸汁，如煮得太乾可加少量熱水。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "meat",
+    "cost": 180,
+    "cuisine": "chinese",
+    "description": {
+      "en": "Lamb brisket is blanched to remove excess gaminess, then gently braised with fermented bean curd, chu hou paste and daikon until tender. Bean-curd sticks soak up the rich sauce in this comforting Hong Kong claypot dish, best served with rice.",
+      "zh": "羊腩先汆水去羶，再與南乳、柱侯醬及白蘿蔔慢煮至軟腍入味，最後以枝竹吸收濃香醬汁，是適合配白飯的港式家常煲仔菜。"
+    },
+    "difficulty": 2,
+    "id": "hk-lamb-brisket-claypot",
+    "ingredients": [
+      {
+        "name": {
+          "en": "Lamb brisket, cut into chunks",
+          "zh": "羊腩（切件）"
+        },
+        "qty": 500,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Daikon, peeled and cut into chunks",
+          "zh": "白蘿蔔（去皮切件）"
+        },
+        "qty": 250,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Dried bean-curd sticks",
+          "zh": "枝竹（乾）"
+        },
+        "qty": 40,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Ginger, sliced",
+          "zh": "薑（切片）"
+        },
+        "qty": 25,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Shallots, lightly crushed",
+          "zh": "乾蔥（拍裂）"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "pieces",
+          "zh": "粒"
+        }
+      },
+      {
+        "name": {
+          "en": "Garlic cloves, lightly crushed",
+          "zh": "蒜頭（拍裂）"
+        },
+        "qty": 3,
+        "unit": {
+          "en": "cloves",
+          "zh": "瓣"
+        }
+      },
+      {
+        "name": {
+          "en": "Dried tangerine peel, soaked and scraped",
+          "zh": "陳皮（浸軟刮囊）"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "small piece",
+          "zh": "小片"
+        }
+      },
+      {
+        "name": {
+          "en": "Water or unsalted stock",
+          "zh": "清水或無鹽高湯"
+        },
+        "qty": 700,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "name": {
+      "en": "Hong Kong Lamb Brisket Claypot",
+      "zh": "港式羊腩煲"
+    },
+    "protein": "lamb",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "Red fermented bean curd",
+          "zh": "南乳"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "cube",
+          "zh": "磚"
+        }
+      },
+      {
+        "name": {
+          "en": "Chu hou paste",
+          "zh": "柱侯醬"
+        },
+        "qty": 1.5,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Oyster sauce",
+          "zh": "蠔油"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Rock sugar",
+          "zh": "冰糖"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Shaoxing wine",
+          "zh": "紹興酒"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Ground white pepper",
+          "zh": "白胡椒粉"
+        },
+        "qty": 0.25,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Cooking oil",
+          "zh": "食油"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Soak the bean-curd sticks in water for about 30 minutes until pliable, then cut into 5 cm lengths. Mash the red fermented bean curd with a little water. Start the lamb in a pot of cold water, bring to a boil and blanch for 5 minutes; drain, rinse and pat dry.",
+        "Heat the oil in a pot and fry the ginger, shallots, garlic and tangerine peel until fragrant. Add the lamb and brown lightly, splash in the Shaoxing wine, then stir in the mashed bean curd, chu hou paste, oyster sauce, soy sauce and white pepper.",
+        "Add the water or stock and rock sugar. Bring to a boil, cover and simmer gently for about 75 minutes, turning the lamb occasionally; add a little hot water if the pot becomes too dry.",
+        "Add the daikon and bean-curd sticks, cover and simmer for a further 30–40 minutes, until the lamb is tender and the daikon has absorbed the sauce. Taste and adjust seasoning as needed, then serve hot."
+      ],
+      "zh": [
+        "枝竹用清水浸約30分鐘至軟身，剪成約5厘米段；南乳加少許水壓成糊狀。羊腩冷水下鍋，煮沸汆水5分鐘，撈起沖洗並瀝乾。",
+        "鍋中燒熱油，爆香薑、乾蔥、蒜頭及陳皮；加入羊腩炒至表面微焦，灒紹興酒，再拌入南乳、柱侯醬、蠔油、生抽及白胡椒。",
+        "加入清水或高湯及冰糖，煮沸後轉小火，加蓋煮約75分鐘；期間偶爾翻動，水量不足時補少量熱水。",
+        "加入白蘿蔔及枝竹，再加蓋煮約30至40分鐘，直至羊腩軟腍、蘿蔔入味；試味後按需要調整鹹度，趁熱上桌。"
+      ]
+    },
+    "time": 150,
+    "tip": {
+      "en": "Rinse away the scum thoroughly after blanching the lamb. Add the bean-curd sticks near the end so they keep their shape. For a thicker sauce, simmer uncovered briefly at the end; serve with lettuce or steamed rice.",
+      "zh": "羊腩汆水後務必沖淨浮沫；枝竹不要太早加入，否則容易煮散。若想醬汁更濃，可在最後開蓋以小火收汁，並配生菜或白飯享用。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "meat",
+    "cost": 85,
+    "cuisine": "chinese",
+    "description": {
+      "en": "Beef brisket is browned, then slowly simmered with Hong Kong-style curry, ginger, garlic, and coconut milk until tender, with potatoes and carrots.",
+      "zh": "牛腩先煎香，再以港式咖喱、薑蒜和椰奶慢煮至軟腍，配薯仔和紅蘿蔔享用。"
+    },
+    "difficulty": 2,
+    "id": "hk-curry-beef-brisket",
+    "ingredients": [
+      {
+        "name": {
+          "en": "beef brisket",
+          "zh": "牛腩"
+        },
+        "qty": 400,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "potato",
+          "zh": "薯仔"
+        },
+        "qty": 200,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "carrot",
+          "zh": "紅蘿蔔"
+        },
+        "qty": 100,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "onion",
+          "zh": "洋蔥"
+        },
+        "qty": 120,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "ginger",
+          "zh": "薑"
+        },
+        "qty": 20,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "garlic",
+          "zh": "蒜頭"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      }
+    ],
+    "name": {
+      "en": "Hong Kong Curry Beef Brisket",
+      "zh": "港式咖喱牛腩"
+    },
+    "protein": "beef",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "curry powder",
+          "zh": "咖喱粉"
+        },
+        "qty": 18,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "curry paste",
+          "zh": "咖喱醬"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "coconut milk",
+          "zh": "椰奶"
+        },
+        "qty": 120,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "water or beef stock",
+          "zh": "清水或牛肉湯"
+        },
+        "qty": 600,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "sugar",
+          "zh": "砂糖"
+        },
+        "qty": 5,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "salt",
+          "zh": "鹽"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "cooking oil",
+          "zh": "食油"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Cut the brisket into roughly 4 cm pieces. Peel and chunk the potato and carrot, slice the onion and ginger, and finely chop the garlic.",
+        "Heat the oil in a pot over medium-high heat. Brown the brisket on all sides and set aside. Lower the heat to medium and fry the onion, ginger, and garlic until fragrant. Stir in the curry powder and curry paste for about 1 minute.",
+        "Return the brisket to the pot. Add the water or beef stock, light soy sauce, and sugar. Bring to a boil, cover, and simmer gently for about 75 minutes, stirring occasionally. Add a little hot water if the pot becomes dry.",
+        "Add the potato and carrot and simmer for about 20 minutes, until the brisket and vegetables are tender. Stir in the coconut milk and cook gently for 3 to 5 minutes. Season with salt and serve with steamed rice."
+      ],
+      "zh": [
+        "牛腩切成約 4 厘米塊，薯仔和紅蘿蔔去皮切塊，洋蔥切片；薑切片，蒜頭剁碎。",
+        "鍋中燒熱食油，以中大火把牛腩表面煎至微焦，盛起備用。轉中火炒香洋蔥、薑和蒜頭，加入咖喱粉及咖喱醬炒約 1 分鐘。",
+        "牛腩回鍋，加入清水或牛肉湯、生抽和砂糖。煮滾後轉小火，蓋上鍋蓋慢煮約 75 分鐘，期間偶爾攪拌；如水分快乾，可補少量熱水。",
+        "加入薯仔和紅蘿蔔，再煮約 20 分鐘至牛腩和蔬菜軟腍。拌入椰奶，小火煮 3 至 5 分鐘，以鹽調味，配白飯享用。"
+      ]
+    },
+    "time": 120,
+    "tip": {
+      "en": "The brisket is tender when a chopstick slides easily into its thickest piece. For a thicker curry, simmer uncovered to reduce the sauce after the brisket is tender, then stir in the coconut milk.",
+      "zh": "牛腩煮至筷子能輕易插入最厚的部分便算軟腍；若想咖喱汁更濃，可先把牛腩煮腍後開蓋收汁，再拌入椰奶。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "meat",
+    "cost": 40,
+    "cuisine": "chinese",
+    "description": {
+      "en": "A tender, savoury Hong Kong home-style pork patty steamed with preserved mustard greens; especially good with steamed rice.",
+      "zh": "鹹香梅菜拌入鮮嫩豬肉，蒸出香港家常風味；配白飯享用最合適。"
+    },
+    "difficulty": 1,
+    "id": "hk-mui-choy-pork-patty",
+    "ingredients": [
+      {
+        "name": {
+          "en": "Ground pork (with some fat)",
+          "zh": "豬肉免治肉（半肥瘦）"
+        },
+        "qty": 250,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Sweet preserved mustard greens",
+          "zh": "甜梅菜"
+        },
+        "qty": 45,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Ginger",
+          "zh": "薑"
+        },
+        "qty": 8,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      }
+    ],
+    "name": {
+      "en": "Steamed Pork Patty with Preserved Mustard Greens",
+      "zh": "梅菜蒸肉餅"
+    },
+    "protein": "pork",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "Light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 1.5,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Sugar",
+          "zh": "砂糖"
+        },
+        "qty": 0.5,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Cornstarch",
+          "zh": "粟粉"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Sesame oil",
+          "zh": "麻油"
+        },
+        "qty": 0.5,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Ground white pepper",
+          "zh": "白胡椒粉"
+        },
+        "qty": 0.25,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Water",
+          "zh": "清水"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Soak the preserved mustard greens in water for about 10 minutes and taste; soak longer if very salty. Rinse, squeeze dry and finely chop. Peel and finely dice the ginger.",
+        "Add the soy sauce, sugar, cornstarch, sesame oil, white pepper and water to the ground pork. Stir in one direction until the mixture turns sticky, then mix in the greens and ginger.",
+        "Spread the mixture on a shallow heatproof plate into a patty about 1.5 cm thick. Once the steamer water is boiling, cover and steam over medium-high heat for 15–18 minutes, until cooked through (71°C at the centre).",
+        "Carefully remove the plate and spoon the juices over the patty. Serve hot with steamed rice."
+      ],
+      "zh": [
+        "梅菜浸清水約10分鐘，試味；如偏鹹可再浸一會。洗淨後擠乾水分，切碎。薑去皮切幼粒。",
+        "豬肉加入生抽、砂糖、粟粉、麻油、白胡椒粉及清水，朝同一方向攪拌至肉餡黏身；分次拌入梅菜和薑。",
+        "把肉餡鋪在淺碟上，整成約1.5厘米厚的肉餅。水滾後放入蒸鍋，蓋好以中大火蒸約15至18分鐘，至中心熟透（中心溫度達71°C）。",
+        "小心取出，將碟中肉汁淋回肉餅上，趁熱配白飯享用。"
+      ]
+    },
+    "time": 30,
+    "tip": {
+      "en": "Saltiness varies by brand. Taste the greens after soaking; if using especially salty greens, soak them longer and reduce the soy sauce.",
+      "zh": "梅菜鹹度因品牌而異，浸泡後先試味；若用鹹梅菜，浸久一點並減少生抽。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "meat",
+    "cost": 55,
+    "cuisine": "chinese",
+    "description": {
+      "en": "A homestyle Hong Kong soy-braised chicken gently cooked with light and dark soy, rock sugar, ginger and scallions. The chicken is tender and savoury, and the sauce is delicious over rice.",
+      "zh": "以生抽、老抽、冰糖和薑蔥慢火浸煮的港式家常豉油雞，雞肉入味嫩滑，豉油汁可拌飯。"
+    },
+    "difficulty": 2,
+    "id": "hk-soy-sauce-chicken",
+    "ingredients": [
+      {
+        "name": {
+          "en": "Chicken leg quarters",
+          "zh": "雞髀連髀根"
+        },
+        "qty": 600,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Ginger",
+          "zh": "薑"
+        },
+        "qty": 25,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Scallions",
+          "zh": "蔥"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "stalks",
+          "zh": "條"
+        }
+      },
+      {
+        "name": {
+          "en": "Water",
+          "zh": "清水"
+        },
+        "qty": 500,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "name": {
+      "en": "Hong Kong Soy Sauce Chicken",
+      "zh": "港式豉油雞"
+    },
+    "protein": "chicken",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "Light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 80,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "Dark soy sauce",
+          "zh": "老抽"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "Rock sugar",
+          "zh": "冰糖"
+        },
+        "qty": 25,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Shaoxing rice wine",
+          "zh": "紹興酒"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Pat the chicken legs dry. Slice the ginger and cut the scallions into lengths.",
+        "Put the water, light and dark soy sauces, rock sugar and Shaoxing wine in a small pot. Add the ginger and scallions, bring to a boil and stir until the sugar dissolves.",
+        "Add the chicken. Once the liquid returns to a gentle simmer, cover and cook over the lowest heat for about 20 minutes, turning the chicken once and spooning sauce over it.",
+        "Turn off the heat and leave the chicken to steep in the pot for about 10 minutes. Check the thickest part with a food thermometer; it should reach 74°C. If not, simmer gently until fully cooked.",
+        "Let the chicken cool slightly, chop into serving pieces and spoon over a little sauce. Bring any remaining sauce to a boil and serve it on the side."
+      ],
+      "zh": [
+        "雞髀抹乾；薑切片，蔥切段。",
+        "把清水、生抽、老抽、冰糖和紹興酒放入小鍋，加入薑及蔥段煮滾，攪拌至冰糖溶化。",
+        "放入雞髀，待汁液重新微滾後轉最小火，蓋上鍋蓋煮約20分鐘；期間翻面一次，並用豉油汁淋面。",
+        "熄火後讓雞肉留在鍋內浸約10分鐘。用食物溫度計量度最厚處，確保達74°C；未達標便再以小火煮至熟透。",
+        "取出稍放涼後斬件，淋上少許豉油汁即成；剩餘汁液可煮滾後另碗上桌。"
+      ]
+    },
+    "time": 50,
+    "tip": {
+      "en": "Choose a pot that fits the chicken snugly so the sauce comes at least halfway up the pieces. Gentle cooking and an occasional turn help the chicken colour and season evenly.",
+      "zh": "鍋子以剛好能放入雞件為宜，讓豉油汁覆蓋雞肉一半以上；慢火浸煮並適時翻面，顏色和鹹甜味會更均勻。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "meat",
+    "cost": 75,
+    "cuisine": "chinese",
+    "description": {
+      "en": "A home-style Hong Kong café classic: pan-seared pork chops over rice, covered with tangy tomato and onion sauce, then baked until the cheese is golden and bubbling.",
+      "zh": "港式茶餐廳風味的家常焗飯：煎香豬扒鋪在白飯上，淋上酸甜番茄洋蔥汁，再焗至芝士金黃融化。"
+    },
+    "difficulty": 2,
+    "id": "hk-baked-pork-chop-rice",
+    "ingredients": [
+      {
+        "name": {
+          "en": "cooked white rice",
+          "zh": "熟白飯"
+        },
+        "qty": 360,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "boneless pork chops",
+          "zh": "無骨豬扒"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "pieces",
+          "zh": "塊"
+        }
+      },
+      {
+        "name": {
+          "en": "onion",
+          "zh": "洋蔥"
+        },
+        "qty": 100,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "tomatoes",
+          "zh": "番茄"
+        },
+        "qty": 250,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "shredded cheddar cheese",
+          "zh": "車打芝士碎"
+        },
+        "qty": 80,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      }
+    ],
+    "name": {
+      "en": "Hong Kong Baked Pork Chop Rice",
+      "zh": "港式焗豬扒飯"
+    },
+    "protein": "pork",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "Shaoxing wine",
+          "zh": "紹興酒"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "cornstarch",
+          "zh": "粟粉"
+        },
+        "qty": 8,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "ketchup",
+          "zh": "茄汁"
+        },
+        "qty": 40,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "tomato paste",
+          "zh": "茄膏"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "chicken stock",
+          "zh": "雞湯"
+        },
+        "qty": 120,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "sugar",
+          "zh": "砂糖"
+        },
+        "qty": 5,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "salt",
+          "zh": "鹽"
+        },
+        "qty": 3,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "ground white pepper",
+          "zh": "白胡椒粉"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "vegetable oil",
+          "zh": "植物油"
+        },
+        "qty": 25,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Pat the pork chops dry and gently pound to about 1.5 cm thick. Mix with the light soy sauce, Shaoxing wine, cornstarch, and half the salt and white pepper; marinate for 15 minutes. Slice the onion and dice the tomatoes.",
+        "Preheat the oven to 220°C. Heat about 15 ml oil in a frying pan and sear the chops for about 3 minutes per side, until golden and nearly cooked through. Set aside briefly, then cut into thick strips.",
+        "Add the remaining oil to the pan and cook the onion until softened, about 2 minutes. Add the tomatoes and cook until juicy. Stir in the ketchup, tomato paste, chicken stock, sugar, and remaining salt and white pepper; simmer for about 5 minutes until slightly thickened.",
+        "Divide the cooked rice between two ovenproof dishes. Arrange the pork on top, spoon over the tomato sauce, and sprinkle with cheese. Bake for 10–12 minutes, until the cheese is melted and golden and the sauce is bubbling. Carefully remove and serve."
+      ],
+      "zh": [
+        "將豬扒抹乾，用肉槌或刀背略為拍鬆至厚度約1.5厘米；以生抽、紹興酒、粟粉及一半鹽和白胡椒拌勻，醃15分鐘。洋蔥切絲，番茄切粒。",
+        "預熱焗爐至220°C。平底鑊以約15毫升油燒熱，將豬扒每面煎約3分鐘至兩面金黃並基本熟透，盛起稍放涼後切成粗條。",
+        "原鑊加入餘下油，炒軟洋蔥約2分鐘，加入番茄炒至出汁；拌入茄汁、茄膏、雞湯、砂糖及餘下鹽和白胡椒，小火煮約5分鐘至醬汁稍濃。",
+        "把熟白飯分放入兩個焗盅，鋪上豬扒並淋上番茄醬汁，撒上芝士。焗10至12分鐘，至芝士融化並呈金黃色、醬汁滾起，即可小心取出享用。"
+      ]
+    },
+    "time": 50,
+    "tip": {
+      "en": "Cooking time depends on chop thickness; check the thickest part is opaque and cooked through. If using freshly cooked rice, let it cool slightly and release excess steam first for a less soggy bake.",
+      "zh": "豬扒厚薄會影響熟成時間；切開最厚處確認肉色不透明、沒有生肉感。若飯是新煮的，先稍為攤涼並瀝走多餘水氣，焗出來會更乾身。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "meat",
+    "cost": 55,
+    "cuisine": "chinese",
+    "description": {
+      "en": "A Hong Kong-style home-style chow fun with tender beef, satay sauce and sweet onion, quickly stir-fried over high heat and best served hot.",
+      "zh": "港式家常炒河粉，以嫩滑牛肉、沙嗲醬和爽甜洋蔥快炒，鑊氣十足，適合趁熱享用。"
+    },
+    "difficulty": 2,
+    "id": "hk-satay-beef-chow-fun",
+    "ingredients": [
+      {
+        "name": {
+          "en": "Fresh ho fun (wide rice noodles)",
+          "zh": "鮮河粉"
+        },
+        "qty": 500,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Beef (tenderloin or flank, thinly sliced against the grain)",
+          "zh": "牛肉（牛柳或牛腿肉，逆紋切片）"
+        },
+        "qty": 200,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Onion",
+          "zh": "洋蔥"
+        },
+        "qty": 100,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Green bell pepper",
+          "zh": "青椒"
+        },
+        "qty": 80,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "spring onion",
+          "zh": "蔥"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "stalks",
+          "zh": "條"
+        }
+      }
+    ],
+    "name": {
+      "en": "Satay Beef Chow Fun",
+      "zh": "沙嗲牛肉炒河粉"
+    },
+    "protein": "beef",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "Satay sauce",
+          "zh": "沙嗲醬"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 1.5,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Oyster sauce",
+          "zh": "蠔油"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Sugar",
+          "zh": "糖"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Cornstarch",
+          "zh": "粟粉"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Sesame oil",
+          "zh": "麻油"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Water",
+          "zh": "清水"
+        },
+        "qty": 3,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Cooking oil",
+          "zh": "食油"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Mix the beef with 1/2 tablespoon soy sauce, the cornstarch and sesame oil. Marinate for about 10 minutes. Slice the onion, cut the pepper into strips and cut the spring onion into short lengths.",
+        "Stir together the satay sauce, remaining soy sauce, oyster sauce, sugar and water. Gently loosen the ho fun; separate any stuck noodles by hand first.",
+        "Heat about 1 tablespoon oil in a wok over high heat. Stir-fry the beef until about 70% cooked, then transfer to a plate. Add a little more oil and stir-fry the onion and pepper for about 2 minutes.",
+        "Add the noodles and sauce, then toss briskly over high heat for 2–3 minutes until hot and coated. Return the beef to the wok, add the spring onion and toss until the beef is fully cooked; serve at once."
+      ],
+      "zh": [
+        "牛肉加入半湯匙生抽、粟粉及麻油拌勻，醃約10分鐘；洋蔥切絲、青椒切條，蔥切段。",
+        "將沙嗲醬、餘下生抽、蠔油、糖和清水拌勻成醬汁；河粉輕輕撥鬆，若黏結可先用手分開。",
+        "燒熱鑊，下約一湯匙油，以大火將牛肉炒至約七成熟，盛起；再下少許油，炒香洋蔥和青椒約2分鐘。",
+        "加入河粉及醬汁，以大火快速翻炒約2至3分鐘至熱透入味；牛肉回鑊，加入蔥段炒勻，牛肉熟透後立即上碟。"
+      ]
+    },
+    "time": 25,
+    "tip": {
+      "en": "Ho fun can break easily, so loosen it gently and avoid pressing it repeatedly while frying. Use high heat, and stir-fry in two batches if your wok is small for better wok hei.",
+      "zh": "河粉容易碎，撥鬆時要輕手；炒粉用大火並避免不停按壓，若鑊較小可分兩批炒，較易炒出鑊氣。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "vegetable",
+    "cost": 38,
+    "cuisine": "chinese",
+    "description": {
+      "en": "A homestyle vegetarian pot of tender eggplant and tofu in a savoury, gently spicy sauce with the classic fish-fragrant combination of garlic, ginger, chilli bean paste, vinegar and sugar.",
+      "zh": "以蒜、薑、辣豆瓣醬、醋和糖調出魚香風味，茄子煮至軟滑，再配嫩豆腐煲成香濃惹味的家常素菜。"
+    },
+    "difficulty": 2,
+    "id": "hk-fish-fragrant-eggplant-tofu-pot",
+    "ingredients": [
+      {
+        "name": {
+          "en": "eggplant",
+          "zh": "茄子"
+        },
+        "qty": 300,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "firm tofu",
+          "zh": "硬豆腐"
+        },
+        "qty": 300,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "garlic cloves",
+          "zh": "蒜頭"
+        },
+        "qty": 3,
+        "unit": {
+          "en": "cloves",
+          "zh": "瓣"
+        }
+      },
+      {
+        "name": {
+          "en": "fresh ginger",
+          "zh": "薑"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "spring onions",
+          "zh": "蔥"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "stalks",
+          "zh": "條"
+        }
+      },
+      {
+        "name": {
+          "en": "red chilli",
+          "zh": "紅辣椒"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "piece",
+          "zh": "隻"
+        }
+      }
+    ],
+    "name": {
+      "en": "Fish-Fragrant Eggplant and Tofu Pot",
+      "zh": "魚香茄子豆腐煲"
+    },
+    "protein": "vegetable",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "neutral cooking oil",
+          "zh": "食油"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "chilli bean paste",
+          "zh": "辣豆瓣醬"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Chinese black vinegar",
+          "zh": "鎮江香醋"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "sugar",
+          "zh": "砂糖"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "cornstarch",
+          "zh": "粟粉"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "water",
+          "zh": "清水"
+        },
+        "qty": 120,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "sesame oil",
+          "zh": "麻油"
+        },
+        "qty": 0.5,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Wash and cut the eggplant into roughly 4 cm batons. Cut the tofu into 2 cm cubes and pat dry. Finely chop the garlic and ginger; cut the spring onions into lengths and slice the chilli.",
+        "Stir together the light soy sauce, black vinegar, sugar, cornstarch and water to make the sauce.",
+        "Heat the oil in a wok and stir-fry the eggplant in batches until lightly browned and beginning to soften; set aside. Add the garlic, ginger, chilli and bean paste to the wok and fry over medium-low heat for about 30 seconds until fragrant.",
+        "Pour in the sauce and bring to a boil. Add the eggplant and tofu and fold gently to coat. Cover and simmer over low heat for about 8 minutes, gently nudging the ingredients once, until the eggplant is tender and the tofu is heated through.",
+        "Uncover, drizzle with sesame oil and scatter over the spring onions. Taste and adjust if needed, then serve hot in the pot with steamed rice."
+      ],
+      "zh": [
+        "茄子洗淨切成約 4 厘米長條；豆腐切成約 2 厘米方塊並用廚房紙吸乾。蒜頭、薑切末，蔥切段，紅辣椒切片。",
+        "把生抽、香醋、砂糖、粟粉和清水拌勻成醬汁。",
+        "燒熱鑊，下食油，將茄子分批煎炒至表面微焦、開始變軟，盛起。原鑊加入蒜、薑、辣椒和豆瓣醬，以中小火炒約 30 秒至出香。",
+        "倒入醬汁煮滾，加入茄子和豆腐，輕輕拌勻；加蓋以小火煮約 8 分鐘，期間輕推食材一次，至茄子軟腍、豆腐熱透。",
+        "開蓋淋入麻油，撒上蔥段；試味後即可連煲上桌，配白飯享用。"
+      ]
+    },
+    "time": 30,
+    "tip": {
+      "en": "Eggplant absorbs oil readily, so cook it in batches and soften it before braising to avoid adding too much oil later. Bean pastes vary in saltiness; start with the stated amount and taste before adjusting.",
+      "zh": "茄子吸油較多，分批煎炒並先煎至微軟，可減少燜煮時吸入過多油分；豆瓣醬鹹度不同，先按份量調味，最後再試味。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "vegetable",
+    "cost": 68,
+    "cuisine": "chinese",
+    "description": {
+      "en": "A homestyle Hong Kong vegetarian pot of tofu puffs, shiitake mushrooms, wood ear and fresh vegetables, gently braised in a savoury-sweet sauce and served with rice.",
+      "zh": "以豆腐卜、冬菇、木耳和時蔬燴煮的港式家常齋菜，醬香甘甜，適合配白飯。"
+    },
+    "difficulty": 2,
+    "id": "hk-buddhist-delight-tofu-pot",
+    "ingredients": [
+      {
+        "name": {
+          "en": "tofu puffs",
+          "zh": "豆腐卜"
+        },
+        "qty": 150,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "dried shiitake mushrooms",
+          "zh": "乾冬菇"
+        },
+        "qty": 20,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "dried wood ear mushrooms",
+          "zh": "乾木耳"
+        },
+        "qty": 5,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "napa cabbage",
+          "zh": "紹菜"
+        },
+        "qty": 200,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "carrot",
+          "zh": "紅蘿蔔"
+        },
+        "qty": 60,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "snow peas",
+          "zh": "荷蘭豆"
+        },
+        "qty": 60,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "glass noodles",
+          "zh": "粉絲"
+        },
+        "qty": 25,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "fresh ginger",
+          "zh": "薑"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "cornstarch",
+          "zh": "粟粉"
+        },
+        "qty": 5,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "water",
+          "zh": "清水"
+        },
+        "qty": 250,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "name": {
+      "en": "Hong Kong Buddhist Delight Tofu Pot",
+      "zh": "港式羅漢齋豆腐煲"
+    },
+    "protein": "vegetable",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "vegetarian oyster-style mushroom sauce",
+          "zh": "素蠔油（菇菌蠔油）"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "sugar",
+          "zh": "砂糖"
+        },
+        "qty": 4,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "sesame oil",
+          "zh": "麻油"
+        },
+        "qty": 5,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "ground white pepper",
+          "zh": "白胡椒粉"
+        },
+        "qty": 0.5,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "salt",
+          "zh": "鹽"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "cooking oil",
+          "zh": "食油"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Soak the dried shiitake and wood ear mushrooms separately in warm water until softened. Remove the shiitake stems and slice; tear the wood ear into bite-sized pieces. Soak and drain the glass noodles. Mix the cornstarch with 30 ml water to make a slurry.",
+        "Cut the napa cabbage into chunks and the carrot into thin slices; trim the snow peas. Slice the ginger. Rinse the tofu puffs briefly with hot water and gently squeeze out excess oil.",
+        "Heat a little oil in a pot over medium heat and stir-fry the ginger until fragrant. Add the shiitake, wood ear and carrot and cook for about 2 minutes. Add 250 ml water, light soy sauce, vegetarian mushroom sauce, sugar, white pepper and salt. Bring to a boil, then cover and simmer for 8 minutes.",
+        "Add the napa cabbage and tofu puffs, cover and cook for 5 minutes. Add the glass noodles and snow peas and cook for another 2–3 minutes. Stir the cornstarch slurry and pour it in gradually, gently stirring until the sauce lightly thickens. Finish with sesame oil."
+      ],
+      "zh": [
+        "乾冬菇和木耳分別用暖水浸軟；冬菇去蒂切片，木耳摘成小朵。粉絲浸軟後瀝乾，粟粉與30毫升清水拌勻成芡汁。",
+        "紹菜切段，紅蘿蔔切薄片，荷蘭豆去筋；薑切片。豆腐卜用熱水略沖並輕輕擠乾，去除多餘油分。",
+        "燒熱鍋，加少許油（不用另計調味），以中火爆香薑片，加入冬菇、木耳和紅蘿蔔炒約2分鐘。倒入250毫升水、生抽、素蠔油、砂糖、白胡椒粉和鹽，煮沸後轉小火加蓋煮8分鐘。",
+        "加入紹菜和豆腐卜，蓋上煮5分鐘；放入粉絲和荷蘭豆再煮2至3分鐘。拌勻芡汁後慢慢倒入鍋中，輕推至湯汁略為濃稠，最後淋上麻油即可。"
+      ]
+    },
+    "time": 40,
+    "tip": {
+      "en": "For deeper mushroom flavour, strain the shiitake soaking liquid and use it to replace some of the water; leave any grit settled at the bottom behind.",
+      "zh": "浸冬菇的水可先過濾，再取代部分清水入煲，菇香會更濃；若使用浸菇水，記得避免倒入底部沉澱。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "vegetable",
+    "cost": 42,
+    "cuisine": "chinese",
+    "description": {
+      "en": "Shiitake mushrooms, bean curd sticks and soft tofu are gently braised in a homestyle savoury sauce, making a comforting main dish with steamed rice.",
+      "zh": "冬菇、枝竹與滑豆腐以家常醬汁炆煮入味，配白飯作簡單暖胃的一餐。"
+    },
+    "difficulty": 2,
+    "id": "hk-mushroom-bean-curd-tofu-pot",
+    "ingredients": [
+      {
+        "name": {
+          "en": "dried shiitake mushrooms",
+          "zh": "乾冬菇"
+        },
+        "qty": 6,
+        "unit": {
+          "en": "pieces",
+          "zh": "隻"
+        }
+      },
+      {
+        "name": {
+          "en": "dried bean curd sticks",
+          "zh": "枝竹"
+        },
+        "qty": 50,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "firm tofu",
+          "zh": "硬豆腐"
+        },
+        "qty": 300,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "ginger",
+          "zh": "薑"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "garlic",
+          "zh": "蒜頭"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "cloves",
+          "zh": "瓣"
+        }
+      },
+      {
+        "name": {
+          "en": "spring onion",
+          "zh": "葱"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "stalk",
+          "zh": "條"
+        }
+      }
+    ],
+    "name": {
+      "en": "Mushroom, Bean Curd Stick and Tofu Pot",
+      "zh": "冬菇枝竹豆腐煲"
+    },
+    "protein": "vegetable",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 1.5,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "vegetarian oyster sauce",
+          "zh": "素蠔油（菇菌蠔油）"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "dark soy sauce",
+          "zh": "老抽"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "sugar",
+          "zh": "砂糖"
+        },
+        "qty": 0.5,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "ground white pepper",
+          "zh": "白胡椒粉"
+        },
+        "qty": 0.25,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "cornstarch",
+          "zh": "粟粉"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "cooking oil",
+          "zh": "食油"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "water",
+          "zh": "清水"
+        },
+        "qty": 250,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Rinse the dried shiitake mushrooms and soak in about 300 ml warm water for 30 minutes until soft. Reserve the soaking liquid, remove the stems and halve the mushrooms. Break the bean curd sticks into lengths, soak in fresh water for about 20 minutes until pliable, then drain.",
+        "Cut the tofu into roughly 2 cm-thick pieces and pat dry. Slice the ginger, lightly crush the garlic and cut the spring onion into lengths. Mix the light and dark soy sauces, vegetarian oyster sauce, sugar, white pepper, cornstarch and 250 ml water; set aside about 150 ml of the mushroom soaking liquid as well.",
+        "Heat the oil in a wok or clay pot over medium heat. Pan-fry the tofu until lightly golden on both sides, then set aside. In the same pot, stir-fry the ginger and garlic until fragrant; add the mushrooms and bean curd sticks and stir briefly.",
+        "Pour in the sauce mixture and mushroom liquid. Bring to a boil, return the tofu, then cover and simmer gently for about 15 minutes, turning carefully once midway. Uncover and check the seasoning; simmer until the sauce thickens, then add the spring onion and cook for 1 minute before serving."
+      ],
+      "zh": [
+        "乾冬菇洗淨，用約300毫升溫水浸泡30分鐘至軟；留起浸菇水，剪去菇蒂，冬菇切半。枝竹折段，以清水浸約20分鐘至軟身，瀝乾。",
+        "豆腐切成約2厘米厚件並用廚房紙印乾。薑切片、蒜頭拍裂，葱切段。將生抽、素蠔油、老抽、砂糖、白胡椒粉及粟粉與清水拌勻；另取約150毫升浸菇水備用。",
+        "燒熱鑊或砂鍋，下油，以中火把豆腐煎至兩面微金黃，盛起。原鍋下薑片及蒜頭炒香，加入冬菇和枝竹略炒。",
+        "倒入調好的醬汁及浸菇水，煮滾後放回豆腐，轉小火加蓋炆約15分鐘，中途輕輕翻動一次。開蓋試味，煮至醬汁濃稠；加入葱段再煮1分鐘即可。"
+      ]
+    },
+    "time": 50,
+    "tip": {
+      "en": "Soak the bean curd sticks until pliable but still intact, and handle the tofu gently while braising. Let the mushroom soaking liquid settle and use the clear portion.",
+      "zh": "枝竹要浸至柔軟但仍完整，炆煮時避免大力翻動豆腐。浸菇水沉澱後取上層使用，湯汁會更清澈。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "meat",
+    "cost": 55,
+    "cuisine": "chinese",
+    "description": {
+      "en": "Tender, savory beef is stir-fried with crisp Chinese broccoli and a glossy oyster sauce, a homestyle Hong Kong dish made for serving with rice.",
+      "zh": "牛肉嫩滑入味，配爽脆芥蘭和蠔油醬汁，是簡單下飯的香港家常小炒。"
+    },
+    "difficulty": 2,
+    "id": "hk-oyster-beef-gai-lan",
+    "ingredients": [
+      {
+        "name": {
+          "en": "Beef (tenderloin or sirloin)",
+          "zh": "牛肉（牛柳或西冷）"
+        },
+        "qty": 250,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Chinese broccoli (gai lan)",
+          "zh": "芥蘭"
+        },
+        "qty": 300,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "Garlic",
+          "zh": "蒜頭"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "cloves",
+          "zh": "瓣"
+        }
+      },
+      {
+        "name": {
+          "en": "Ginger",
+          "zh": "薑"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      }
+    ],
+    "name": {
+      "en": "Oyster Sauce Beef with Chinese Broccoli",
+      "zh": "蠔油牛肉炒芥蘭"
+    },
+    "protein": "beef",
+    "role": "main",
+    "seasonings": [
+      {
+        "name": {
+          "en": "Oyster sauce",
+          "zh": "蠔油"
+        },
+        "qty": 1.5,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Shaoxing wine",
+          "zh": "紹興酒"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Cornstarch",
+          "zh": "粟粉"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Sugar",
+          "zh": "糖"
+        },
+        "qty": 0.5,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "White pepper",
+          "zh": "白胡椒粉"
+        },
+        "qty": 0.125,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Water",
+          "zh": "清水"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "Neutral cooking oil",
+          "zh": "食油"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Slice the beef thinly across the grain. Toss with the light soy sauce, Shaoxing wine, cornstarch, white pepper, and ½ teaspoon of oil; marinate for about 10 minutes.",
+        "Wash the Chinese broccoli. Slice the thicker stems diagonally and keep them separate from the leafy tops. Slice the garlic and ginger.",
+        "Bring a pot of water to a boil. Blanch the stems for about 1 minute, add the leaves for 30 seconds, then drain well.",
+        "Mix the oyster sauce, sugar, and water. Heat a wok with a little oil and stir-fry the beef quickly until about 80% cooked; transfer to a plate.",
+        "Add the remaining oil to the wok and stir-fry the garlic and ginger until fragrant. Add the Chinese broccoli and sauce and toss well. Return the beef and stir-fry just until cooked through and coated in sauce."
+      ],
+      "zh": [
+        "牛肉逆紋切薄片，加入生抽、紹興酒、粟粉、白胡椒粉及半茶匙食油拌勻，醃約10分鐘。",
+        "芥蘭洗淨，粗莖斜切薄片，嫩葉與莖分開；蒜頭切片，薑切絲。",
+        "燒一鍋水，先將芥蘭莖汆燙約1分鐘，再加入嫩葉汆燙30秒；瀝乾備用。",
+        "用蠔油、糖和清水拌成醬汁。炒鑊燒熱，加少許油，將牛肉快速炒至約八成熟後盛起。",
+        "鑊中加餘下食油，爆香蒜片和薑絲；加入芥蘭及醬汁炒勻，再放回牛肉快炒至熟透、醬汁裹勻即成。"
+      ]
+    },
+    "time": 25,
+    "tip": {
+      "en": "Chill the beef in the freezer for about 20 minutes before slicing to make thin cuts easier. Keep the wok very hot, and cook the beef in batches if needed to prevent it steaming and turning tough.",
+      "zh": "牛肉切片前可放入雪櫃冷凍約20分鐘，會較容易切薄；炒牛肉時保持鑊夠熱，分批炒可避免出水變韌。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "vegetable",
+    "cost": 18,
+    "cuisine": "chinese",
+    "description": {
+      "en": "Water spinach is quickly stir-fried with garlic and fermented bean curd for a savory, aromatic side dish.",
+      "zh": "通菜以蒜蓉和腐乳快炒，鹹香開胃，適合作家常配菜。"
+    },
+    "difficulty": 1,
+    "id": "hk-fermented-bean-curd-water-spinach",
+    "ingredients": [
+      {
+        "name": {
+          "en": "water spinach",
+          "zh": "通菜"
+        },
+        "qty": 300,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "garlic cloves",
+          "zh": "蒜頭"
+        },
+        "qty": 3,
+        "unit": {
+          "en": "cloves",
+          "zh": "瓣"
+        }
+      },
+      {
+        "name": {
+          "en": "red chili",
+          "zh": "紅辣椒"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "piece",
+          "zh": "隻"
+        }
+      },
+      {
+        "name": {
+          "en": "neutral cooking oil",
+          "zh": "食油"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "name": {
+      "en": "Water Spinach with Fermented Bean Curd",
+      "zh": "腐乳炒通菜"
+    },
+    "protein": "other",
+    "role": "side",
+    "seasonings": [
+      {
+        "name": {
+          "en": "fermented bean curd",
+          "zh": "南乳"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "cubes",
+          "zh": "磚"
+        }
+      },
+      {
+        "name": {
+          "en": "liquid from the fermented bean curd jar",
+          "zh": "腐乳汁"
+        },
+        "qty": 10,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "water",
+          "zh": "清水"
+        },
+        "qty": 30,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "sugar",
+          "zh": "砂糖"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Trim off any tough ends of the water spinach, wash and drain well. Separate the stems from the leaves and cut the stems into roughly 8 cm lengths.",
+        "Finely chop the garlic and slice the chili. Mix the fermented bean curd, jar liquid, water and sugar, mashing the bean curd with a spoon.",
+        "Heat a wok over high heat. Add the oil and garlic and stir-fry until fragrant. Add the chili if you like a little heat and stir briefly.",
+        "Add the stems and stir-fry for about 1 minute, then add the leaves. Pour in the bean curd mixture and stir-fry until the leaves are wilted but the stems remain crisp, then serve."
+      ],
+      "zh": [
+        "通菜摘去老根，洗淨瀝乾；菜梗和菜葉分開，菜梗切成約八厘米長。",
+        "蒜頭剁蓉，紅辣椒切片。把南乳、腐乳汁、清水和砂糖拌勻，並用匙羹壓碎南乳。",
+        "鑊以大火燒熱，加入食油和蒜蓉炒香；喜歡微辣可加入紅辣椒略炒。",
+        "先放菜梗炒約一分鐘，再加入菜葉翻炒；倒入腐乳醬汁，炒至菜葉軟身、菜梗仍爽脆，即可上碟。"
+      ]
+    },
+    "time": 15,
+    "tip": {
+      "en": "Drain the water spinach well after washing so it does not release excess water in the wok. Fermented bean curd is salty, so taste the dish before adding any extra salt.",
+      "zh": "通菜洗後要瀝乾，否則炒時容易出水。腐乳鹹味較重，先按份量調味，試味後才另加鹽。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "vegetable",
+    "cost": 24,
+    "cuisine": "chinese",
+    "description": {
+      "en": "Tofu is pan-fried until golden outside and tender inside, then quickly glazed with soy sauce, sugar, and garlic for a savoury Hong Kong home-style side dish.",
+      "zh": "豆腐煎至外香內嫩，再以豉油、糖和蒜香快速收汁，是簡單惹味的香港家常小菜。"
+    },
+    "difficulty": 2,
+    "id": "hk-soy-sauce-pan-fried-tofu",
+    "ingredients": [
+      {
+        "name": {
+          "en": "firm tofu",
+          "zh": "硬豆腐"
+        },
+        "qty": 350,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "garlic cloves",
+          "zh": "蒜頭"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "cloves",
+          "zh": "瓣"
+        }
+      },
+      {
+        "name": {
+          "en": "spring onion",
+          "zh": "蔥"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "stalk",
+          "zh": "棵"
+        }
+      },
+      {
+        "name": {
+          "en": "cornstarch",
+          "zh": "生粉"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "cooking oil",
+          "zh": "食油"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      }
+    ],
+    "name": {
+      "en": "Pan-Fried Tofu with Soy Sauce",
+      "zh": "豉油王煎豆腐"
+    },
+    "protein": "other",
+    "role": "side",
+    "seasonings": [
+      {
+        "name": {
+          "en": "light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 1.5,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      },
+      {
+        "name": {
+          "en": "dark soy sauce",
+          "zh": "老抽"
+        },
+        "qty": 0.5,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "sugar",
+          "zh": "砂糖"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "ground white pepper",
+          "zh": "白胡椒粉"
+        },
+        "qty": 0.25,
+        "unit": {
+          "en": "tsp",
+          "zh": "茶匙"
+        }
+      },
+      {
+        "name": {
+          "en": "water",
+          "zh": "清水"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "tbsp",
+          "zh": "湯匙"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Drain the tofu and pat it dry with kitchen paper. Cut into roughly 1.5 cm-thick pieces; mince the garlic and slice the spring onion.",
+        "Dust the tofu lightly with cornstarch. Heat the oil in a frying pan over medium heat and fry the tofu in batches for 3–4 minutes per side until golden. Set aside.",
+        "Leave about 1 tsp oil in the pan and fry the garlic over medium-low heat for about 20 seconds. Add the light and dark soy sauces, sugar, white pepper, and water; stir and bring to a gentle simmer.",
+        "Return the tofu and turn gently to coat in the sauce. Cook for 1–2 minutes until the sauce has reduced slightly, scatter over the spring onion, and serve hot."
+      ],
+      "zh": [
+        "豆腐瀝乾水分，用廚房紙印乾，切成約1.5厘米厚的方塊；蒜頭切蓉，蔥切粒。",
+        "在豆腐表面薄薄拍上一層生粉。平底鑊以中火燒熱食油，分批放入豆腐，每面煎約3至4分鐘至金黃，盛起備用。",
+        "用同一鑊留約1茶匙油，轉中小火爆香蒜蓉約20秒；加入生抽、老抽、砂糖、白胡椒粉和清水，攪勻煮至微滾。",
+        "放回豆腐，輕輕翻面讓醬汁裹勻，煮約1至2分鐘至汁略收；撒上蔥粒，趁熱上碟。"
+      ]
+    },
+    "time": 25,
+    "tip": {
+      "en": "Pat the tofu thoroughly dry and avoid turning it too soon for an intact golden crust. Soy sauce saltiness varies, so start with a little less light soy sauce and adjust to taste.",
+      "zh": "煎豆腐前務必印乾，並避免太早翻動，較容易煎出完整金黃外皮；豉油鹹度各有不同，可先用較少生抽再按口味調整。"
+    }
+  },
+  {
+    "baseServings": 2,
+    "category": "vegetable",
+    "cost": 48,
+    "cuisine": "chinese",
+    "description": {
+      "en": "Pan-fried until crisp outside and tender inside, radish cake is tossed with aromatic, savoury XO sauce for a classic Hong Kong-style side dish.",
+      "zh": "蘿蔔糕煎至外脆內軟，再以XO醬快炒，香辣惹味，是港式茶餐廳風味的小菜。"
+    },
+    "difficulty": 2,
+    "id": "hk-xo-radish-cake",
+    "ingredients": [
+      {
+        "name": {
+          "en": "radish cake",
+          "zh": "蘿蔔糕"
+        },
+        "qty": 300,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "onion",
+          "zh": "洋蔥"
+        },
+        "qty": 40,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "spring onion",
+          "zh": "青蔥"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "stalk",
+          "zh": "條"
+        }
+      },
+      {
+        "name": {
+          "en": "garlic",
+          "zh": "蒜頭"
+        },
+        "qty": 1,
+        "unit": {
+          "en": "clove",
+          "zh": "瓣"
+        }
+      }
+    ],
+    "name": {
+      "en": "Radish Cake with XO Sauce",
+      "zh": "XO醬炒蘿蔔糕"
+    },
+    "protein": "other",
+    "role": "side",
+    "seasonings": [
+      {
+        "name": {
+          "en": "XO sauce",
+          "zh": "XO醬"
+        },
+        "qty": 25,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "light soy sauce",
+          "zh": "生抽"
+        },
+        "qty": 5,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      },
+      {
+        "name": {
+          "en": "sugar",
+          "zh": "糖"
+        },
+        "qty": 2,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "ground white pepper",
+          "zh": "白胡椒粉"
+        },
+        "qty": 0.3,
+        "unit": {
+          "en": "g",
+          "zh": "克"
+        }
+      },
+      {
+        "name": {
+          "en": "cooking oil",
+          "zh": "食油"
+        },
+        "qty": 15,
+        "unit": {
+          "en": "ml",
+          "zh": "毫升"
+        }
+      }
+    ],
+    "steps": {
+      "en": [
+        "Cut the radish cake into 1.5 cm cubes. Slice the onion, mince the garlic and cut the spring onion into short lengths.",
+        "Heat half the oil in a frying pan over medium heat. Fry the radish cake in batches for 3–4 minutes, turn and cook until golden on both sides. Transfer to a plate.",
+        "Add the remaining oil and stir-fry the garlic and onion for about 1 minute until fragrant. Add the XO sauce and stir to combine.",
+        "Return the radish cake to the pan. Add the soy sauce, sugar and white pepper, then toss gently for about 1 minute until evenly coated and hot.",
+        "Toss in the spring onion, taste and adjust if needed, then serve hot."
+      ],
+      "zh": [
+        "蘿蔔糕切成約1.5厘米厚的方塊；洋蔥切絲，蒜頭切蓉，青蔥切段。",
+        "平底鑊以中火燒熱一半食油，分批放入蘿蔔糕煎約3至4分鐘，翻面再煎至兩面金黃，盛起備用。",
+        "加入餘下食油，炒香蒜蓉和洋蔥約1分鐘；加入XO醬炒勻。",
+        "放回蘿蔔糕，加入生抽、糖和白胡椒粉，輕手翻炒約1分鐘至均勻熱透。",
+        "拌入青蔥段，試味後即上碟。"
+      ]
+    },
+    "time": 20,
+    "tip": {
+      "en": "Blot the radish cake dry before frying for a crisper crust. XO sauces vary in saltiness, so start with the listed soy sauce and adjust to taste.",
+      "zh": "蘿蔔糕煎之前用廚房紙印乾表面，較容易煎脆。XO醬鹹度各有不同，先按食材份量落生抽，再試味調整。"
+    }
   }
 ];

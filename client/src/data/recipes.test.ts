@@ -18,11 +18,38 @@ describe("recipe spice classification", () => {
 
 describe("expanded bilingual recipe library", () => {
   const added = RECIPES.filter((recipe) => recipe.id.startsWith("new-"));
+  const hongKong = RECIPES.filter((recipe) => recipe.id.startsWith("hk-"));
 
-  it("contains the original 77 recipes plus 100 unique new recipes", () => {
-    expect(RECIPES).toHaveLength(177);
+  it("contains the existing library, 100 expansion recipes and 14 Hong Kong recipes", () => {
+    expect(RECIPES).toHaveLength(191);
     expect(added).toHaveLength(100);
-    expect(new Set(RECIPES.map((recipe) => recipe.id)).size).toBe(177);
+    expect(hongKong).toHaveLength(14);
+    expect(new Set(RECIPES.map((recipe) => recipe.id)).size).toBe(191);
+  });
+
+  it("includes the requested Hong Kong dishes and vegetable mains", () => {
+    const hongKongIds = hongKong.map((recipe) => recipe.id);
+    expect(hongKongIds).toContain("hk-satay-beef-glass-noodle-pot");
+    expect(hongKongIds).toContain("hk-lamb-brisket-claypot");
+    expect(
+      hongKong.filter(
+        (recipe) => recipe.role === "main" && recipe.protein === "vegetable"
+      )
+    ).toHaveLength(3);
+    for (const recipe of hongKong) {
+      expect(recipe.name.zh.trim()).not.toBe("");
+      expect(recipe.name.en.trim()).not.toBe("");
+      expect(recipe.steps.zh.length).toBeGreaterThan(0);
+      expect(recipe.steps.zh.length).toBe(recipe.steps.en.length);
+    }
+    const existingChineseNames = new Set(
+      RECIPES.filter((recipe) => !recipe.id.startsWith("hk-")).map(
+        (recipe) => recipe.name.zh
+      )
+    );
+    expect(hongKong.every((recipe) => !existingChineseNames.has(recipe.name.zh))).toBe(
+      true
+    );
   });
 
   it("keeps the requested main, side, soup and dessert mix", () => {

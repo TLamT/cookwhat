@@ -64,6 +64,7 @@ export default function MealGenerator({
     { value: "chicken", label: t.generator.proteinOptions.chicken },
     { value: "seafood", label: t.generator.proteinOptions.seafood },
     { value: "lamb", label: t.generator.proteinOptions.lamb },
+    { value: "vegetable", label: t.generator.proteinOptions.vegetable },
   ];
   const spiceOptions: { value: SpicePreference; label: string }[] = [
     { value: "all", label: t.generator.spiceOptions.all },

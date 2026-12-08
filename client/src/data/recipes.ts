@@ -27,6 +27,7 @@ export type Protein =
   | "chicken"
   | "seafood"
   | "lamb"
+  | "vegetable"
   | "other";
 export type Difficulty = 1 | 2 | 3;
 import { ADDITIONAL_RECIPES } from "./recipes.additional";
@@ -5293,7 +5294,12 @@ RECIPES.push(...ADDITIONAL_RECIPES);
 // useful main-protein filter from their bilingual names and ingredients.
 for (const recipe of RECIPES) {
   recipe.cuisine ??= "chinese";
-  if (recipe.role !== "main" || recipe.protein) continue;
+  if (recipe.role !== "main") continue;
+  if (recipe.category === "vegetable") {
+    recipe.protein = "vegetable";
+    continue;
+  }
+  if (recipe.protein) continue;
   const text = [recipe.name.zh, recipe.name.en, ...recipe.ingredients.map((i) => `${i.name.zh} ${i.name.en}`)]
     .join(" ")
     .toLowerCase();

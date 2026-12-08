@@ -79,8 +79,8 @@ describe("nutrition estimates", () => {
     expect(result.perServing.energyKcal).toBe(0);
   });
 
-  it("returns finite, non-negative estimates for all 177 recipes", () => {
-    expect(RECIPES).toHaveLength(177);
+  it("returns finite, non-negative estimates for all 191 recipes", () => {
+    expect(RECIPES).toHaveLength(191);
     for (const recipe of RECIPES) {
       const { perServing, coverage } = estimateNutrition(recipe);
       for (const value of Object.values(perServing)) {

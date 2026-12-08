@@ -64,6 +64,7 @@ const zh = {
       chicken: "雞肉",
       seafood: "海鮮",
       lamb: "羊肉",
+      vegetable: "蔬菜",
     },
     spiceOptions: {
       all: "不限",
@@ -306,6 +307,7 @@ const en: DeepString<typeof zh> = {
       chicken: "Chicken",
       seafood: "Seafood",
       lamb: "Lamb",
+      vegetable: "Vegetables",
     },
     spiceOptions: {
       all: "Any",

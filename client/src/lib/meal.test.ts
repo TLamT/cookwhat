@@ -60,6 +60,8 @@ const preferences: MealPreferences[] = [
   { cuisine: "chinese", proteins: ["pork"] },
   { cuisine: "chinese", proteins: ["beef"] },
   { cuisine: "chinese", proteins: ["seafood"] },
+  { cuisine: "chinese", proteins: ["vegetable"] },
+  { cuisine: "all", proteins: ["vegetable"] },
   { cuisine: "western", proteins: ["pork"] },
   { cuisine: "western", proteins: ["chicken"] },
   { cuisine: "western", proteins: ["seafood"] },
@@ -445,6 +447,30 @@ describe("meal options", () => {
     });
     expect(result.meal.main.cuisine).toBe("western");
     expect(result.meal.main.protein).toBe("beef");
+  });
+
+  it("filters the Chinese recipe library to vegetable mains", () => {
+    const vegetableMains = MAIN_RECIPES.filter(
+      (recipe) => recipe.cuisine === "chinese" && recipe.protein === "vegetable"
+    );
+    expect(vegetableMains.map((recipe) => recipe.id)).toContain(
+      "hk-fish-fragrant-eggplant-tofu-pot"
+    );
+    expect(vegetableMains.map((recipe) => recipe.id)).toContain(
+      "new-mushroom-tofu-braise"
+    );
+
+    const result = generateMeal({
+      servings: 2,
+      budget: 1000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: false,
+      preferences: { cuisine: "chinese", proteins: ["vegetable"] },
+    });
+    expect(result.meal.main.protein).toBe("vegetable");
+    expect(result.meal.main.cuisine).toBe("chinese");
   });
 
   it.each(preferences)("keeps generated dishes within $cuisine/$proteins preference", (choice) => {
