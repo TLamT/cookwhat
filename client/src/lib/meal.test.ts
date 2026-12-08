@@ -43,6 +43,9 @@ const preferences: MealPreferences[] = [
   { cuisine: "western", protein: "pork" },
   { cuisine: "western", protein: "chicken" },
   { cuisine: "western", protein: "seafood" },
+  { cuisine: "international", protein: "all" },
+  { cuisine: "international", protein: "lamb" },
+  { cuisine: "all", protein: "lamb" },
 ];
 
 describe("meal options", () => {
@@ -129,6 +132,22 @@ describe("meal options", () => {
     expect(result.total).toBeLessThanOrEqual(minimum);
   });
 
+  it("builds an international meal with matching soup, side and dessert", () => {
+    const result = generateMeal({
+      servings: 2,
+      budget: 5000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: true,
+      includeDessert: true,
+      preferences: { cuisine: "international", protein: "all" },
+    });
+    expect(result.meal.main.cuisine).toBe("international");
+    expect(result.meal.side.cuisine).toBe("international");
+    expect(result.meal.soup?.cuisine).toBe("international");
+    expect(result.meal.dessert?.cuisine).toBe("international");
+  });
+
   it("does not let an incompatible locked dish override cuisine or protein preferences", () => {
     const lockedChineseMain = MAIN_RECIPES.find(
       (recipe) => recipe.cuisine === "chinese"
@@ -160,7 +179,9 @@ describe("meal options", () => {
     if (choice.cuisine !== "all") {
       expect(result.meal.main.cuisine).toBe(choice.cuisine);
     } else {
-      expect(["chinese", "western"]).toContain(result.meal.main.cuisine);
+      expect(["chinese", "western", "international"]).toContain(
+        result.meal.main.cuisine
+      );
     }
     if (choice.protein !== "all") {
       expect(result.meal.main.protein).toBe(choice.protein);

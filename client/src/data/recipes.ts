@@ -7,8 +7,26 @@ export type Category =
   | "dessert";
 export type Role = "main" | "side" | "soup" | "dessert";
 export type CourseKey = "main" | "side" | "soup" | "dessert";
-export type Cuisine = "chinese" | "western";
-export type Protein = "pork" | "beef" | "chicken" | "seafood" | "other";
+export type Cuisine = "chinese" | "western" | "international";
+export type Country =
+  | "japan"
+  | "korea"
+  | "france"
+  | "italy"
+  | "spain"
+  | "india"
+  | "mexico"
+  | "thailand"
+  | "vietnam"
+  | "greece"
+  | "portugal";
+export type Protein =
+  | "pork"
+  | "beef"
+  | "chicken"
+  | "seafood"
+  | "lamb"
+  | "other";
 export type Difficulty = 1 | 2 | 3;
 
 export interface LocalizedText {
@@ -28,6 +46,8 @@ export interface Recipe {
   category: Category;
   role: Role;
   cuisine?: Cuisine;
+  country?: Country;
+  premium?: boolean;
   protein?: Protein;
   description: LocalizedText;
   baseServings: number;
@@ -116,6 +136,58 @@ function westernRecipe(data: {
     },
   };
 }
+
+function internationalRecipe(data: {
+  id: string;
+  name: LocalizedText;
+  country: Country;
+  category: Category;
+  role: Role;
+  description: LocalizedText;
+  cost: number;
+  time: number;
+  difficulty: Difficulty;
+  ingredients: IngredientDraft[];
+  seasonings: IngredientDraft[];
+  steps: [zh: string, en: string][];
+  tip: LocalizedText;
+  protein?: Protein;
+}): Recipe {
+  return {
+    ...data,
+    cuisine: "international",
+    premium: true,
+    baseServings: 2,
+    ingredients: data.ingredients.map(([zh, en, qty, unit]) =>
+      ing(zh, en, qty, u[unit])
+    ),
+    seasonings: data.seasonings.map(([zh, en, qty, unit]) =>
+      season(zh, en, qty, u[unit])
+    ),
+    steps: {
+      zh: data.steps.map(([zh]) => zh),
+      en: data.steps.map(([, en]) => en),
+    },
+  };
+}
+
+export const COUNTRIES: { key: Country; label: LocalizedText }[] = [
+  { key: "japan", label: { zh: "日本", en: "Japan" } },
+  { key: "korea", label: { zh: "韓國", en: "South Korea" } },
+  { key: "france", label: { zh: "法國", en: "France" } },
+  { key: "italy", label: { zh: "意大利", en: "Italy" } },
+  { key: "spain", label: { zh: "西班牙", en: "Spain" } },
+  { key: "india", label: { zh: "印度", en: "India" } },
+  { key: "mexico", label: { zh: "墨西哥", en: "Mexico" } },
+  { key: "thailand", label: { zh: "泰國", en: "Thailand" } },
+  { key: "vietnam", label: { zh: "越南", en: "Vietnam" } },
+  { key: "greece", label: { zh: "希臘", en: "Greece" } },
+  { key: "portugal", label: { zh: "葡萄牙", en: "Portugal" } },
+];
+
+export const COUNTRY_MAP = Object.fromEntries(
+  COUNTRIES.map((country) => [country.key, country])
+) as Record<Country, (typeof COUNTRIES)[number]>;
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -4681,13 +4753,426 @@ export const RECIPES: Recipe[] = [
       en: "Cook the onions slowly over medium-low heat until golden; high heat can burn them and make the soup bitter.",
     },
   }),
+  internationalRecipe({
+    id: "japanese-a5-wagyu-steak",
+    name: { zh: "日本 A5 和牛鐵板燒", en: "Japanese A5 Wagyu Steak" },
+    country: "japan",
+    category: "meat",
+    role: "main",
+    protein: "beef",
+    description: {
+      zh: "以高溫快速煎香油花豐富的 A5 和牛，簡單調味突出肉香。",
+      en: "A5 Wagyu with generous marbling, seared quickly over high heat and simply seasoned to let the beef shine.",
+    },
+    cost: 520,
+    time: 20,
+    difficulty: 2,
+    ingredients: [["日本 A5 和牛扒", "Japanese A5 Wagyu steaks", 300, "g"]],
+    seasonings: [
+      ["海鹽", "Sea salt", 0.5, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+      ["蒜頭", "Garlic", 2, "clove"],
+      ["牛油", "Butter", 15, "g"],
+    ],
+    steps: [
+      ["和牛放室溫約20分鐘，用廚房紙印乾；煎前才撒上海鹽和黑胡椒。", "Bring the Wagyu to room temperature for about 20 minutes and pat dry; season with salt and pepper just before cooking."],
+      ["厚底鑊燒至非常熱，不用加油，放入牛扒每面煎約60至90秒至焦香。", "Heat a heavy pan until very hot. Add no oil and sear the steaks for 60–90 seconds per side until deeply browned."],
+      ["加入牛油及拍裂的蒜頭，將融化牛油淋在牛扒上約30秒。", "Add the butter and crushed garlic, then baste the steaks with the foaming butter for about 30 seconds."],
+      ["離火靜置3分鐘，逆紋切片，趁熱享用。", "Rest off the heat for 3 minutes, slice against the grain and serve hot."],
+    ],
+    tip: {
+      zh: "和牛油脂豐富，煎鑊毋須落油；時間短一點可保留軟嫩口感。",
+      en: "Wagyu is richly marbled, so the pan needs no extra oil; a short sear keeps it tender.",
+    },
+  }),
+  internationalRecipe({
+    id: "korean-galbi-short-ribs",
+    name: { zh: "韓式醬燒牛肋骨", en: "Korean Soy-Braised Galbi" },
+    country: "korea",
+    category: "meat",
+    role: "main",
+    protein: "beef",
+    description: {
+      zh: "牛肋骨以梨蓉、醬油和芝麻油醃香，再慢煮至軟腍入味。",
+      en: "Beef short ribs marinated with pear, soy and sesame, then slowly braised until tender.",
+    },
+    cost: 380,
+    time: 110,
+    difficulty: 2,
+    ingredients: [
+      ["牛肋骨", "Beef short ribs", 650, "g"],
+      ["韓國梨", "Korean pear", 0.5, "pc"],
+      ["紅蘿蔔", "Carrot", 1, "pc"],
+      ["白蘿蔔", "Daikon radish", 150, "g"],
+    ],
+    seasonings: [
+      ["生抽", "Soy sauce", 4, "tbsp"],
+      ["麻油", "Sesame oil", 1, "tbsp"],
+      ["蒜蓉", "Minced garlic", 1, "tbsp"],
+      ["紅糖", "Brown sugar", 1, "tbsp"],
+      ["米酒", "Rice wine", 2, "tbsp"],
+    ],
+    steps: [
+      ["牛肋骨浸冷水30分鐘，中途換水一次，瀝乾備用。", "Soak the ribs in cold water for 30 minutes, changing the water once, then drain."],
+      ["韓國梨磨蓉，與生抽、麻油、蒜蓉、紅糖及米酒拌成醃汁，加入牛肋骨醃至少30分鐘。", "Grate the pear and mix with soy, sesame oil, garlic, brown sugar and rice wine. Marinate the ribs for at least 30 minutes."],
+      ["連醃汁及約300毫升水放入厚底鍋煮滾，轉細火加蓋炆約75分鐘。", "Add the ribs, marinade and about 300 ml water to a heavy pot. Bring to a boil, cover and simmer gently for about 75 minutes."],
+      ["加入紅蘿蔔及白蘿蔔再炆20分鐘，至牛肉軟腍、醬汁濃稠即成。", "Add the carrot and daikon and braise for another 20 minutes until the beef is tender and the sauce is glossy."],
+    ],
+    tip: {
+      zh: "用梨蓉天然嫩化牛肉；炆煮時保持細火，肉質會更軟滑。",
+      en: "Pear naturally tenderises the beef; keep the braise at a gentle simmer for the softest texture.",
+    },
+  }),
+  internationalRecipe({
+    id: "french-duck-breast",
+    name: { zh: "法式香煎鴨胸橙汁", en: "French Duck Breast with Orange" },
+    country: "france",
+    category: "meat",
+    role: "main",
+    description: {
+      zh: "鴨皮煎至金黃酥脆，配上橙汁與紅酒醋調成的亮澤醬汁。",
+      en: "Crisp-skinned duck breast served with a glossy orange and red-wine-vinegar pan sauce.",
+    },
+    cost: 340,
+    time: 35,
+    difficulty: 2,
+    ingredients: [
+      ["鴨胸", "Duck breasts", 2, "pc"],
+      ["橙", "Orange", 1, "pc"],
+    ],
+    seasonings: [
+      ["紅酒醋", "Red wine vinegar", 1, "tbsp"],
+      ["蜂蜜", "Honey", 1, "tbsp"],
+      ["牛油", "Butter", 15, "g"],
+      ["海鹽及黑胡椒", "Sea salt and black pepper", 1, "pinch"],
+    ],
+    steps: [
+      ["鴨胸抹乾，在鴨皮以刀劃淺格紋，注意不要切到肉；兩面撒鹽和黑胡椒。", "Pat the duck dry and score a shallow crosshatch through the skin without cutting the meat. Season both sides."],
+      ["冷鑊放入鴨胸，鴨皮向下，中細火煎8至10分鐘，倒走多餘鴨油。", "Place the duck skin-side down in a cold pan. Cook over medium-low heat for 8–10 minutes, pouring off excess fat."],
+      ["翻面煎約4分鐘，移至碟上靜置8分鐘；倒去大部分鴨油。", "Turn and cook for about 4 minutes. Rest on a plate for 8 minutes and pour most of the duck fat from the pan."],
+      ["原鑊加入橙汁、橙皮屑、紅酒醋及蜂蜜煮至略濃，熄火拌入牛油；鴨胸切片配醬汁。", "Add orange juice and zest, vinegar and honey to the pan and reduce until lightly syrupy. Off the heat, whisk in butter; slice the duck and serve with the sauce."],
+    ],
+    tip: {
+      zh: "從冷鑊開始煎能慢慢逼出鴨皮脂肪，成品更酥脆。",
+      en: "Starting in a cold pan slowly renders the fat and helps the duck skin turn crisp.",
+    },
+  }),
+  internationalRecipe({
+    id: "italian-lobster-risotto",
+    name: { zh: "意式龍蝦藏紅花燴飯", en: "Italian Lobster Saffron Risotto" },
+    country: "italy",
+    category: "seafood",
+    role: "main",
+    protein: "seafood",
+    description: {
+      zh: "龍蝦肉、藏紅花與帕馬森芝士，煮成濃郁細滑的意大利燴飯。",
+      en: "Lobster, saffron and Parmesan folded into a rich, creamy Italian risotto.",
+    },
+    cost: 420,
+    time: 45,
+    difficulty: 3,
+    ingredients: [
+      ["龍蝦尾肉", "Lobster tail meat", 250, "g"],
+      ["意大利米", "Arborio rice", 180, "g"],
+      ["洋蔥", "Onion", 0.5, "pc"],
+      ["帕馬森芝士", "Parmesan cheese", 40, "g"],
+      ["魚湯", "Fish stock", 700, "ml"],
+    ],
+    seasonings: [
+      ["白酒", "White wine", 100, "ml"],
+      ["藏紅花", "Saffron", 0.15, "g"],
+      ["牛油", "Butter", 25, "g"],
+      ["橄欖油", "Olive oil", 1, "tbsp"],
+    ],
+    steps: [
+      ["魚湯加熱至微滾，加入藏紅花浸泡；龍蝦肉切件，洋蔥切碎。", "Warm the stock to a gentle simmer and steep the saffron in it. Cut the lobster into chunks and finely dice the onion."],
+      ["鍋中以橄欖油炒香洋蔥，加入意大利米炒至米粒邊緣微透。", "Soften the onion in olive oil, then add the rice and toast until the edges look translucent."],
+      ["加入白酒煮至吸收，之後每次加入一勺熱湯並持續攪拌，待吸收後再加，約18分鐘。", "Add the wine and cook until absorbed. Add hot stock a ladle at a time, stirring and allowing it to absorb; repeat for about 18 minutes."],
+      ["最後5分鐘加入龍蝦煮熟；熄火拌入牛油及芝士，趁熱享用。", "Add the lobster for the final 5 minutes. Off the heat, stir in the butter and Parmesan and serve immediately."],
+    ],
+    tip: {
+      zh: "高湯要保持熱，燴飯邊煮邊攪，才能煮出自然滑順的口感。",
+      en: "Keep the stock hot and stir as you cook for a naturally silky risotto.",
+    },
+  }),
+  internationalRecipe({
+    id: "spanish-seafood-paella",
+    name: { zh: "西班牙藏紅花海鮮飯", en: "Spanish Saffron Seafood Paella" },
+    country: "spain",
+    category: "seafood",
+    role: "main",
+    protein: "seafood",
+    description: {
+      zh: "大蝦、青口與藏紅花飯同煮，鍋底帶一層香脆鍋巴。",
+      en: "Prawns and mussels cooked with saffron rice, finished with a prized crisp layer at the bottom.",
+    },
+    cost: 390,
+    time: 50,
+    difficulty: 2,
+    ingredients: [
+      ["大蝦", "Jumbo prawns", 250, "g"],
+      ["青口", "Mussels", 300, "g"],
+      ["西班牙短米", "Spanish short-grain rice", 180, "g"],
+      ["雞湯", "Chicken stock", 550, "ml"],
+      ["紅甜椒", "Red bell pepper", 1, "pc"],
+      ["番茄", "Tomato", 1, "pc"],
+    ],
+    seasonings: [
+      ["藏紅花", "Saffron", 0.1, "g"],
+      ["煙燻紅椒粉", "Smoked paprika", 1, "tsp"],
+      ["橄欖油", "Olive oil", 1.5, "tbsp"],
+      ["檸檬", "Lemon", 0.5, "pc"],
+      ["鹽", "Salt", 0.5, "tsp"],
+    ],
+    steps: [
+      ["青口刷洗乾淨，大蝦去腸；番茄切粒，甜椒切條，藏紅花放入熱雞湯浸泡。", "Scrub the mussels and devein the prawns. Dice the tomato, slice the pepper and steep the saffron in hot stock."],
+      ["平底鍋燒熱橄欖油，將大蝦兩面煎至轉色後盛起；炒香甜椒和番茄。", "Heat the oil in a wide pan. Sear the prawns until just coloured and set aside; cook the pepper and tomato until fragrant."],
+      ["加入米和煙燻紅椒粉拌炒，倒入藏紅花雞湯，調味後鋪平米粒。", "Stir in the rice and paprika. Pour in the saffron stock, season and spread the rice evenly."],
+      ["中火煮約15分鐘，不要攪拌；放上青口及大蝦，再煮5至8分鐘至米熟、青口打開，配檸檬享用。", "Cook uncovered over medium heat for about 15 minutes without stirring. Add the mussels and prawns and cook 5–8 minutes more until the rice is tender and mussels open; serve with lemon."],
+    ],
+    tip: {
+      zh: "最後數分鐘不要攪動米飯，鍋底才會形成香脆的 socarrat。",
+      en: "Leave the rice undisturbed for the final minutes to develop a crisp socarrat on the bottom.",
+    },
+  }),
+  internationalRecipe({
+    id: "indian-lamb-rogan-josh",
+    name: { zh: "印度羊肉咖喱 Rogan Josh", en: "Indian Lamb Rogan Josh" },
+    country: "india",
+    category: "meat",
+    role: "main",
+    protein: "lamb",
+    description: {
+      zh: "羊肩肉以香料、番茄及乳酪慢煮，醬汁濃厚帶暖香。",
+      en: "Lamb shoulder slowly simmered with warm spices, tomato and yogurt in a rich, aromatic sauce.",
+    },
+    cost: 320,
+    time: 105,
+    difficulty: 2,
+    ingredients: [
+      ["羊肩肉", "Lamb shoulder", 500, "g"],
+      ["洋蔥", "Onion", 1, "pc"],
+      ["番茄碎", "Crushed tomatoes", 200, "g"],
+      ["原味乳酪", "Plain yogurt", 100, "g"],
+      ["薑蓉", "Grated ginger", 1, "tbsp"],
+      ["蒜蓉", "Minced garlic", 1, "tbsp"],
+    ],
+    seasonings: [
+      ["印度綜合香料", "Garam masala", 1, "tsp"],
+      ["孜然粉", "Ground cumin", 1, "tsp"],
+      ["辣椒粉", "Chilli powder", 0.5, "tsp"],
+      ["植物油", "Vegetable oil", 1, "tbsp"],
+      ["鹽", "Salt", 0.75, "tsp"],
+    ],
+    steps: [
+      ["羊肉切大塊，乳酪拌入一半綜合香料和少許鹽，與羊肉拌勻醃30分鐘。", "Cut the lamb into large chunks. Mix the yogurt with half the garam masala and a little salt, then marinate the lamb for 30 minutes."],
+      ["厚底鍋燒熱油，洋蔥炒至金黃，加入薑蓉、蒜蓉及餘下香料炒香。", "Heat the oil in a heavy pot. Cook the onion until golden, then add the ginger, garlic and remaining spices."],
+      ["加入羊肉連醃料煎至表面上色，拌入番茄碎及約200毫升水。", "Add the lamb and marinade and brown the outside. Stir in the tomatoes and about 200 ml water."],
+      ["加蓋以細火炆約75分鐘至羊肉軟腍，試味後配飯享用。", "Cover and simmer gently for about 75 minutes until the lamb is tender. Adjust the seasoning and serve with rice."],
+    ],
+    tip: {
+      zh: "羊肉以乳酪醃過會更嫩；炆煮期間偶爾攪拌，避免醬汁黏底。",
+      en: "Yogurt tenderises the lamb; stir occasionally while braising to keep the sauce from catching.",
+    },
+  }),
+  internationalRecipe({
+    id: "mexican-birria-tacos",
+    name: { zh: "墨西哥慢燉牛肉 Birria Taco", en: "Mexican Slow-Braised Birria Tacos" },
+    country: "mexico",
+    category: "meat",
+    role: "main",
+    protein: "beef",
+    description: {
+      zh: "牛腩以乾辣椒及香料慢燉至軟腍，再煎成外脆內嫩的 taco。",
+      en: "Beef braised with dried chillies and spices until tender, then crisped in tortillas for richly flavoured tacos.",
+    },
+    cost: 310,
+    time: 150,
+    difficulty: 3,
+    ingredients: [
+      ["牛腩", "Beef brisket", 500, "g"],
+      ["粟米餅", "Corn tortillas", 8, "pc"],
+      ["牛肉湯", "Beef stock", 500, "ml"],
+      ["番茄", "Tomato", 1, "pc"],
+      ["白洋蔥", "White onion", 1, "pc"],
+      ["車打芝士", "Cheddar cheese", 60, "g"],
+    ],
+    seasonings: [
+      ["乾辣椒", "Dried chillies", 3, "pc"],
+      ["孜然粉", "Ground cumin", 1, "tsp"],
+      ["牛至", "Dried oregano", 1, "tsp"],
+      ["蘋果醋", "Apple cider vinegar", 1, "tbsp"],
+      ["鹽", "Salt", 0.75, "tsp"],
+    ],
+    steps: [
+      ["乾辣椒去籽，以熱水浸軟；與番茄、孜然、牛至及醋打成醬。", "Remove the seeds from the dried chillies and soak them in hot water until soft. Blend with the tomato, cumin, oregano and vinegar."],
+      ["牛腩切大塊，厚底鍋中煎至表面焦香，倒入辣椒醬及牛肉湯。", "Cut the brisket into large chunks and brown in a heavy pot. Pour in the chilli sauce and beef stock."],
+      ["加蓋以細火炆約2小時，至牛肉可輕易撕開；撈起牛肉撕成絲，保留湯汁。", "Cover and braise gently for about 2 hours until the beef pulls apart easily. Shred the beef and keep the broth."],
+      ["粟米餅沾少許湯汁，放入平底鍋，加入牛肉及芝士，對摺煎至兩面香脆；配洋蔥碎及湯汁享用。", "Dip each tortilla lightly in the broth. Fill with beef and cheese, fold and pan-fry until crisp on both sides. Serve with diced onion and broth."],
+    ],
+    tip: {
+      zh: "牛肉要炆到容易撕開，餅皮只沾薄薄一層湯汁便可，避免煎時散開。",
+      en: "Braise the beef until it shreds easily; dip tortillas lightly so they crisp instead of falling apart.",
+    },
+  }),
+  internationalRecipe({
+    id: "thai-river-prawn-salad",
+    name: { zh: "泰式炭燒大頭蝦沙律", en: "Thai Grilled River Prawn Salad" },
+    country: "thailand",
+    category: "seafood",
+    role: "side",
+    description: {
+      zh: "炭燒大頭蝦配香草、青檸和魚露，酸辣鮮香的泰式沙律。",
+      en: "Char-grilled river prawns with fresh herbs, lime and fish sauce in a bright Thai-style salad.",
+    },
+    cost: 230,
+    time: 30,
+    difficulty: 2,
+    ingredients: [
+      ["大頭蝦", "Giant river prawns", 2, "pc"],
+      ["青檸", "Lime", 2, "pc"],
+      ["紫洋蔥", "Red onion", 0.5, "pc"],
+      ["薄荷葉", "Mint leaves", 10, "g"],
+      ["芫荽", "Coriander", 10, "g"],
+      ["車厘茄", "Cherry tomatoes", 100, "g"],
+    ],
+    seasonings: [
+      ["魚露", "Fish sauce", 1, "tbsp"],
+      ["棕櫚糖", "Palm sugar", 1, "tsp"],
+      ["紅辣椒", "Red chilli", 1, "pc"],
+      ["橄欖油", "Oil", 1, "tsp"],
+    ],
+    steps: [
+      ["大頭蝦洗淨抹乾，表面掃少許油；紫洋蔥切薄片，車厘茄切半。", "Rinse and dry the prawns, then brush lightly with oil. Thinly slice the red onion and halve the tomatoes."],
+      ["魚露、青檸汁、棕櫚糖及切碎紅辣椒拌勻成酸辣汁。", "Mix the fish sauce, lime juice, palm sugar and finely chopped chilli into a dressing."],
+      ["燒熱烤鍋，大頭蝦每面烤約3至4分鐘至熟透，取出剪開蝦殼取肉。", "Heat a grill pan and cook the prawns for 3–4 minutes per side until opaque. Remove and split the shells to take out the meat."],
+      ["蝦肉與洋蔥、車厘茄及香草拌勻，淋上酸辣汁即成。", "Toss the prawn meat with onion, tomatoes and herbs, then dress with the lime mixture."],
+    ],
+    tip: {
+      zh: "大頭蝦容易過熟，蝦肉轉橙紅且不透明便可離火。",
+      en: "River prawns overcook quickly; remove them as soon as the flesh turns orange and opaque.",
+    },
+  }),
+  internationalRecipe({
+    id: "greek-feta-salad",
+    name: { zh: "希臘菲達芝士沙律", en: "Greek Feta and Olive Salad" },
+    country: "greece",
+    category: "vegetable",
+    role: "side",
+    description: {
+      zh: "菲達芝士、卡拉馬塔橄欖、番茄及青瓜拌上初榨橄欖油。",
+      en: "Feta, Kalamata olives, ripe tomatoes and cucumber dressed with extra-virgin olive oil.",
+    },
+    cost: 165,
+    time: 15,
+    difficulty: 1,
+    ingredients: [
+      ["菲達芝士", "Feta cheese", 120, "g"],
+      ["卡拉馬塔橄欖", "Kalamata olives", 60, "g"],
+      ["番茄", "Tomatoes", 2, "pc"],
+      ["青瓜", "Cucumber", 1, "pc"],
+      ["紅洋蔥", "Red onion", 0.5, "pc"],
+    ],
+    seasonings: [
+      ["初榨橄欖油", "Extra-virgin olive oil", 2, "tbsp"],
+      ["乾牛至", "Dried oregano", 0.5, "tsp"],
+      ["紅酒醋", "Red wine vinegar", 1, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+    ],
+    steps: [
+      ["番茄切角，青瓜切厚片，紅洋蔥切薄片；菲達芝士切大塊。", "Cut the tomatoes into wedges, slice the cucumber thickly and the onion thinly, and break the feta into large pieces."],
+      ["將番茄、青瓜、洋蔥及橄欖放入大碗，輕輕拌勻。", "Place the tomatoes, cucumber, onion and olives in a large bowl and toss gently."],
+      ["放上菲達芝士，淋上橄欖油及紅酒醋，撒上牛至和黑胡椒。", "Top with feta, drizzle with olive oil and red wine vinegar, and sprinkle with oregano and black pepper."],
+      ["室溫靜置5分鐘讓味道融合，配新鮮麵包享用。", "Leave at room temperature for 5 minutes to let the flavours mingle, then serve with fresh bread."],
+    ],
+    tip: {
+      zh: "菲達芝士本身偏鹹，先試味再決定是否另加鹽。",
+      en: "Feta is naturally salty, so taste before adding any extra salt.",
+    },
+  }),
+  internationalRecipe({
+    id: "vietnamese-beef-pho-soup",
+    name: { zh: "越南香料牛肉河粉湯", en: "Vietnamese Beef Pho Soup" },
+    country: "vietnam",
+    category: "soup",
+    role: "soup",
+    description: {
+      zh: "牛骨湯加入八角、肉桂和薑，配牛肉片及河粉，香氣層次豐富。",
+      en: "Beef broth infused with star anise, cinnamon and ginger, served with sliced beef and rice noodles.",
+    },
+    cost: 240,
+    time: 90,
+    difficulty: 2,
+    ingredients: [
+      ["牛腱片", "Sliced beef shank", 220, "g"],
+      ["牛骨湯", "Beef stock", 1000, "ml"],
+      ["河粉", "Rice noodles", 180, "g"],
+      ["洋蔥", "Onion", 0.5, "pc"],
+      ["薑", "Fresh ginger", 30, "g"],
+      ["青檸", "Lime", 1, "pc"],
+      ["九層塔", "Thai basil", 10, "g"],
+    ],
+    seasonings: [
+      ["八角", "Star anise", 2, "pc"],
+      ["肉桂枝", "Cinnamon stick", 1, "pc"],
+      ["魚露", "Fish sauce", 1, "tbsp"],
+      ["冰糖", "Rock sugar", 1, "tsp"],
+      ["豆芽", "Bean sprouts", 80, "g"],
+    ],
+    steps: [
+      ["薑及洋蔥切半，放乾鑊煎至表面微焦；八角和肉桂稍稍烘香。", "Halve the ginger and onion and char them in a dry pan. Briefly toast the star anise and cinnamon until fragrant."],
+      ["牛骨湯加入薑、洋蔥、八角及肉桂，小火煮45分鐘；以魚露和冰糖調味。", "Simmer the stock with ginger, onion, star anise and cinnamon for 45 minutes. Season with fish sauce and rock sugar."],
+      ["河粉依包裝指示煮熟，瀝乾分入碗中；生牛肉片鋪在河粉上。", "Cook the rice noodles according to the package, drain into bowls and arrange the raw beef slices on top."],
+      ["湯煮至大滾，直接沖入碗中燙熟牛肉；配豆芽、九層塔及青檸享用。", "Bring the broth to a rolling boil and pour over the bowls to cook the beef. Serve with sprouts, basil and lime."],
+    ],
+    tip: {
+      zh: "湯必須滾燙才可沖熟薄牛肉片；香料浸得愈久，湯底愈醇厚。",
+      en: "Pour the broth over the beef while it is at a rolling boil; a longer spice infusion deepens the broth.",
+    },
+  }),
+  internationalRecipe({
+    id: "portuguese-custard-tarts",
+    name: { zh: "葡式焦糖蛋撻", en: "Portuguese Pastéis de Nata" },
+    country: "portugal",
+    category: "dessert",
+    role: "dessert",
+    description: {
+      zh: "千層酥皮包著香草蛋奶餡，表面焗出焦糖色斑點。",
+      en: "Flaky pastry filled with vanilla custard and baked until the tops are beautifully blistered.",
+    },
+    cost: 185,
+    time: 50,
+    difficulty: 3,
+    ingredients: [
+      ["冷凍千層酥皮", "Frozen puff pastry", 250, "g"],
+      ["蛋黃", "Egg yolks", 4, "pc"],
+      ["淡忌廉", "Heavy cream", 200, "ml"],
+      ["全脂牛奶", "Whole milk", 120, "ml"],
+      ["砂糖", "Granulated sugar", 100, "g"],
+    ],
+    seasonings: [
+      ["雲呢拿香油", "Vanilla extract", 1, "tsp"],
+      ["檸檬皮", "Lemon zest", 1, "tsp"],
+      ["肉桂粉", "Ground cinnamon", 0.25, "tsp"],
+    ],
+    steps: [
+      ["焗爐預熱至230°C。酥皮捲成長卷，切成6段，切面向上放入撻模並壓出薄底及高邊。", "Preheat the oven to 230°C. Roll the pastry into a log, cut into 6 pieces and press each cut-side up into a tart mould."],
+      ["牛奶、忌廉、砂糖及檸檬皮加熱至糖溶化，稍放涼後拌入蛋黃及雲呢拿。", "Warm the milk, cream, sugar and lemon zest until the sugar dissolves. Cool slightly, then whisk in the yolks and vanilla."],
+      ["蛋奶餡過篩後倒入酥皮約八成滿，放入焗爐焗約15至18分鐘。", "Strain the custard into the pastry shells, filling each about four-fifths full, and bake for 15–18 minutes."],
+      ["表面出現深色焦斑、酥皮金黃即可取出；放涼後撒上肉桂粉。", "Remove when the tops are deeply blistered and the pastry is golden. Cool slightly and dust with cinnamon."],
+    ],
+    tip: {
+      zh: "焗爐要預熱足夠熱，蛋撻表面才會出現葡式焦糖斑點。",
+      en: "A thoroughly preheated hot oven is essential for the signature blistered tops.",
+    },
+  }),
 ];
 
 // Recipes predating the style tags are home-style Chinese dishes. Infer a
 // useful main-protein filter from their bilingual names and ingredients.
 for (const recipe of RECIPES) {
   recipe.cuisine ??= "chinese";
-  if (recipe.role !== "main") continue;
+  if (recipe.role !== "main" || recipe.protein) continue;
   const text = [recipe.name.zh, recipe.name.en, ...recipe.ingredients.map((i) => `${i.name.zh} ${i.name.en}`)]
     .join(" ")
     .toLowerCase();

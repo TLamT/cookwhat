@@ -1,6 +1,6 @@
 import { useAppState } from "@/contexts/AppState";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CATEGORY_MAP, type Recipe } from "@/data/recipes";
+import { CATEGORY_MAP, COUNTRY_MAP, type Recipe } from "@/data/recipes";
 import { fill } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Clock, Heart } from "lucide-react";
@@ -46,6 +46,21 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
           {recipe.cuisine === "western" && (
             <span className="inline-flex items-center rounded-full bg-forest/8 px-2.5 py-1 text-[10px] font-semibold tracking-[0.08em] text-forest">
               {t.database.western}
+            </span>
+          )}
+          {recipe.cuisine === "international" && (
+            <span className="inline-flex items-center rounded-full bg-terracotta/10 px-2.5 py-1 text-[10px] font-semibold text-terracotta">
+              {t.database.international}
+            </span>
+          )}
+          {recipe.country && (
+            <span className="inline-flex items-center rounded-full bg-oat px-2.5 py-1 text-[10px] font-medium text-ink/70">
+              {COUNTRY_MAP[recipe.country].label[lang]}
+            </span>
+          )}
+          {recipe.premium && (
+            <span className="inline-flex items-center rounded-full bg-[#F4EAD3] px-2.5 py-1 text-[10px] font-semibold text-[#8A6418]">
+              {t.database.premiumBadge}
             </span>
           )}
         </div>

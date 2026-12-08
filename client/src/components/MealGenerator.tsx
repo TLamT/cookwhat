@@ -195,6 +195,7 @@ export default function MealGenerator({
                 ["all", t.generator.cuisineOptions.all],
                 ["chinese", t.generator.cuisineOptions.chinese],
                 ["western", t.generator.cuisineOptions.western],
+                ["international", t.generator.cuisineOptions.international],
               ].map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               ))}
@@ -218,6 +219,7 @@ export default function MealGenerator({
                 ["beef", t.generator.proteinOptions.beef],
                 ["chicken", t.generator.proteinOptions.chicken],
                 ["seafood", t.generator.proteinOptions.seafood],
+                ["lamb", t.generator.proteinOptions.lamb],
               ].map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               ))}
