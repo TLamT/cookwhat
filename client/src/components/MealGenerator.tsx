@@ -1,10 +1,14 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fill } from "@/lib/format";
 import {
-  availableSideDishCount,
+  availableDessertDishCount,
+  availableMainDishCount,
+  availableProteinPreferences,
   availableSpicePreferences,
+  availableSoupDishCount,
   formatCost,
-  maxSideDishesForServings,
+  maxDishesForMeal,
+  minDishesForMeal,
   type CuisinePreference,
   type MealPreferences,
   type ProteinPreference,
@@ -23,13 +27,13 @@ interface MealGeneratorProps {
   includeSoup: boolean;
   includeDessert: boolean;
   preferences: MealPreferences;
-  preferredSideCount: number | null;
+  preferredDishCount: number | null;
   onServingsChange: (servings: number) => void;
   onBudgetChange: (budget: number) => void;
   onIncludeSoupChange: (included: boolean) => void;
   onIncludeDessertChange: (included: boolean) => void;
   onPreferencesChange: (preferences: MealPreferences) => void;
-  onPreferredSideCountChange: (count: number | null) => void;
+  onPreferredDishCountChange: (count: number | null) => void;
   onGenerate: () => void;
 }
 
@@ -40,13 +44,13 @@ export default function MealGenerator({
   includeSoup,
   includeDessert,
   preferences,
-  preferredSideCount,
+  preferredDishCount,
   onServingsChange,
   onBudgetChange,
   onIncludeSoupChange,
   onIncludeDessertChange,
   onPreferencesChange,
-  onPreferredSideCountChange,
+  onPreferredDishCountChange,
   onGenerate,
 }: MealGeneratorProps) {
   const { lang, t } = useLanguage();
@@ -73,18 +77,51 @@ export default function MealGenerator({
   ];
   const availableSpices = availableSpicePreferences(preferences);
   const selectedSpice = preferences.spice ?? "all";
-  const sideCountLimit = availableSideDishCount(preferences);
+  const hasMainOptions = availableMainDishCount(preferences) > 0;
+  const hasSoupOptions = availableSoupDishCount(preferences) > 0;
+  const hasDessertOptions = availableDessertDishCount(preferences) > 0;
+  const soupIncluded = includeSoup && hasSoupOptions;
+  const dessertIncluded = includeDessert && hasDessertOptions;
+  const dishCountLimit = maxDishesForMeal(
+    preferences,
+    soupIncluded,
+    dessertIncluded
+  );
+  const minDishCount = minDishesForMeal(
+    preferences,
+    soupIncluded,
+    dessertIncluded
+  );
+  const availableProteins = availableProteinPreferences(preferences);
 
   useEffect(() => {
     setBudgetText(String(budget));
   }, [budget]);
 
   useEffect(() => {
-    if (preferredSideCount === null) return;
-    if (preferredSideCount > sideCountLimit) {
-      onPreferredSideCountChange(sideCountLimit);
+    if (preferredDishCount !== null) {
+      const normalized = Math.min(
+        dishCountLimit,
+        Math.max(minDishCount, preferredDishCount)
+      );
+      if (normalized !== preferredDishCount) {
+        onPreferredDishCountChange(normalized);
+      }
     }
-  }, [sideCountLimit, preferredSideCount, onPreferredSideCountChange]);
+    if (includeSoup && !hasSoupOptions) onIncludeSoupChange(false);
+    if (includeDessert && !hasDessertOptions) onIncludeDessertChange(false);
+  }, [
+    dishCountLimit,
+    minDishCount,
+    preferredDishCount,
+    onPreferredDishCountChange,
+    includeSoup,
+    hasSoupOptions,
+    onIncludeSoupChange,
+    includeDessert,
+    hasDessertOptions,
+    onIncludeDessertChange,
+  ]);
 
   const commitBudget = (next: string) => {
     const parsed = Number(next);
@@ -185,30 +222,31 @@ export default function MealGenerator({
         </div>
 
         <div>
-          <label htmlFor="meal-side-count" className="field-label">
-            {t.generator.sideCountLabel}
+          <label htmlFor="meal-dish-count" className="field-label">
+            {t.generator.dishCountLabel}
           </label>
           <div className="mt-2 flex h-12 items-center rounded-xl border border-border bg-paper px-3 transition-colors focus-within:border-forest/50">
             <input
-              id="meal-side-count"
+              id="meal-dish-count"
               type="number"
               inputMode="numeric"
-              min={1}
-              max={sideCountLimit}
+              min={minDishCount}
+              max={dishCountLimit}
               step={1}
-              value={preferredSideCount ?? ""}
-              placeholder={t.generator.sideCountPlaceholder}
-              aria-describedby="meal-side-count-hint"
+              value={preferredDishCount ?? ""}
+              placeholder={t.generator.dishCountPlaceholder}
+              aria-describedby="meal-dish-count-hint"
+              disabled={!hasMainOptions}
               onChange={(event) => {
                 const value = event.currentTarget.value;
                 if (value === "") {
-                  onPreferredSideCountChange(null);
+                  onPreferredDishCountChange(null);
                   return;
                 }
                 const parsed = Number(value);
                 if (Number.isInteger(parsed)) {
-                  onPreferredSideCountChange(
-                    Math.min(sideCountLimit, Math.max(1, parsed))
+                  onPreferredDishCountChange(
+                    Math.min(dishCountLimit, Math.max(minDishCount, parsed))
                   );
                 }
               }}
@@ -216,8 +254,8 @@ export default function MealGenerator({
             />
           </div>
           <p className="mt-1.5 text-[10px] text-muted-foreground/70">
-            <span id="meal-side-count-hint">
-              {t.generator.sideCountHint}
+            <span id="meal-dish-count-hint">
+              {t.generator.dishCountHint}
             </span>
           </p>
         </div>
@@ -230,23 +268,31 @@ export default function MealGenerator({
             label: t.generator.soupLabel,
             checked: includeSoup,
             onChange: onIncludeSoupChange,
+            disabled: !hasSoupOptions,
           },
           {
             id: "include-dessert",
             label: t.generator.dessertLabel,
             checked: includeDessert,
             onChange: onIncludeDessertChange,
+            disabled: !hasDessertOptions,
           },
         ].map((option) => (
           <label
             key={option.id}
             htmlFor={option.id}
-            className="flex min-h-12 cursor-pointer items-center justify-between rounded-xl border border-border bg-paper px-3.5 text-xs font-medium text-ink/80 transition-colors hover:border-forest/30"
+            className={cn(
+              "flex min-h-12 items-center justify-between rounded-xl border border-border bg-paper px-3.5 text-xs font-medium text-ink/80 transition-colors",
+              option.disabled
+                ? "cursor-not-allowed opacity-45"
+                : "cursor-pointer hover:border-forest/30"
+            )}
           >
             {option.label}
             <Switch
               id={option.id}
               checked={option.checked}
+              disabled={option.disabled}
               onCheckedChange={option.onChange}
               aria-label={option.label}
             />
@@ -301,14 +347,17 @@ export default function MealGenerator({
               </button>
               {proteinOptions.map((option) => {
                 const selected = preferences.proteins.includes(option.value);
+                const disabled =
+                  !availableProteins.includes(option.value) && !selected;
                 return (
                   <button
                     key={option.value}
                     type="button"
                     aria-pressed={selected}
+                    disabled={disabled}
                     onClick={() => toggleProtein(option.value)}
                     className={cn(
-                      "rounded-full border px-3 py-2 text-[11px] font-medium transition-colors",
+                      "rounded-full border px-3 py-2 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
                       selected
                         ? "border-forest bg-forest text-paper"
                         : "border-border bg-paper text-muted-foreground hover:border-forest/30 hover:text-ink"

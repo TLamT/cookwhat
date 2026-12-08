@@ -59,6 +59,18 @@ describe("expanded bilingual recipe library", () => {
     expect(added.filter((recipe) => recipe.role === "dessert")).toHaveLength(12);
   });
 
+  it("classifies the primary ingredient for every course in the library", () => {
+    expect(RECIPES.every((recipe) => recipe.protein !== undefined)).toBe(true);
+    for (const role of ["main", "side", "soup", "dessert"] as const) {
+      expect(RECIPES.some((recipe) => recipe.role === role)).toBe(true);
+      expect(
+        RECIPES.filter((recipe) => recipe.role === role).every(
+          (recipe) => recipe.protein !== undefined
+        )
+      ).toBe(true);
+    }
+  });
+
   it("provides complete Chinese and English recipe content", () => {
     for (const recipe of added) {
       for (const field of [recipe.name, recipe.description, recipe.tip]) {

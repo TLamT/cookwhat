@@ -5291,15 +5291,10 @@ export const RECIPES: Recipe[] = [
 RECIPES.push(...ADDITIONAL_RECIPES);
 
 // Recipes predating the style tags are home-style Chinese dishes. Infer a
-// useful main-protein filter from their bilingual names and ingredients.
+// consistent primary ingredient category for every course from its ingredients.
 for (const recipe of RECIPES) {
   recipe.cuisine ??= "chinese";
-  if (recipe.role !== "main") continue;
-  if (recipe.category === "vegetable") {
-    recipe.protein = "vegetable";
-    continue;
-  }
-  if (recipe.protein) continue;
+  if (recipe.protein && recipe.protein !== "other") continue;
   const text = [recipe.name.zh, recipe.name.en, ...recipe.ingredients.map((i) => `${i.name.zh} ${i.name.en}`)]
     .join(" ")
     .toLowerCase();
@@ -5307,9 +5302,14 @@ for (const recipe of RECIPES) {
     recipe.category === "seafood" ||
     /(seafood|shrimp|prawn|fish|salmon|cod|scallop|squid|clam|oyster|蝦|魚|蜆|貝|魷|蠔)/i.test(text)
   ) recipe.protein = "seafood";
-  else if (/(pork|豬|排骨|叉燒|肋骨|ribs)/i.test(text)) recipe.protein = "pork";
+  else if (/(lamb|羊)/i.test(text)) recipe.protein = "lamb";
   else if (/(beef|牛肉|牛腩|牛扒|牛筋|牛丸|steak)/i.test(text)) recipe.protein = "beef";
+  else if (/(pork|豬|排骨|叉燒|肋骨|ribs)/i.test(text)) recipe.protein = "pork";
   else if (/(chicken|雞|雞翼|雞腿|雞扒)/i.test(text)) recipe.protein = "chicken";
+  else if (
+    recipe.category === "vegetable" ||
+    (recipe.role !== "dessert" && /(vegetable|tofu|mushroom|potato|eggplant|cabbage|broccoli|bean|lettuce|spinach|carrot|onion|tomato|茄|豆腐|菇|薯|菜|瓜|蘿蔔|菠菜|椰菜|青瓜)/i.test(text))
+  ) recipe.protein = "vegetable";
   else recipe.protein = "other";
 }
 

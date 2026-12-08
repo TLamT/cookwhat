@@ -6,7 +6,7 @@ import type {
 
 interface ShoppingMeal {
   main: Recipe;
-  side: Recipe;
+  side?: Recipe;
   extraSides?: Recipe[];
   soup?: Recipe;
   dessert?: Recipe;

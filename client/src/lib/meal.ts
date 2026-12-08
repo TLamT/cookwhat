@@ -17,7 +17,7 @@ export interface LockedMap extends Record<CourseKey, boolean> {
 
 export interface Meal {
   main: Recipe;
-  side: Recipe;
+  side?: Recipe;
   extraSides?: Recipe[];
   soup?: Recipe;
   dessert?: Recipe;
@@ -25,7 +25,8 @@ export interface Meal {
 
 export function mealSides(meal: Meal): Recipe[] {
   const seen = new Set<string>();
-  return [meal.side, ...(meal.extraSides ?? [])].filter((recipe) => {
+  return [meal.side, ...(meal.extraSides ?? [])].filter((recipe): recipe is Recipe => {
+    if (!recipe) return false;
     if (seen.has(recipe.id)) return false;
     seen.add(recipe.id);
     return true;
@@ -84,17 +85,27 @@ export const DEFAULT_MEAL_PREFERENCES: MealPreferences = {
   spice: "all",
 };
 
-function eligibleMains(preferences: MealPreferences): Recipe[] {
-  return MAIN_RECIPES.filter((recipe) => {
-    const matchesCuisine =
-      preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine;
-    const matchesProtein =
-      preferences.proteins.length === 0 ||
-      (recipe.protein !== undefined &&
-        recipe.protein !== "other" &&
-        preferences.proteins.includes(recipe.protein));
-    return matchesCuisine && matchesProtein;
-  });
+const PROTEIN_PREFERENCES: ProteinPreference[] = [
+  "pork",
+  "beef",
+  "chicken",
+  "seafood",
+  "lamb",
+  "vegetable",
+];
+
+function recipeMatchesPreferences(
+  recipe: Recipe,
+  preferences: MealPreferences
+): boolean {
+  const matchesCuisine =
+    preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine;
+  const matchesProtein =
+    preferences.proteins.length === 0 ||
+    (recipe.protein !== undefined &&
+      recipe.protein !== "other" &&
+      preferences.proteins.includes(recipe.protein as ProteinPreference));
+  return matchesCuisine && matchesProtein;
 }
 
 function recipeMatchesSpice(recipe: Recipe, spice: SpicePreference): boolean {
@@ -104,7 +115,9 @@ function recipeMatchesSpice(recipe: Recipe, spice: SpicePreference): boolean {
 export function availableSpicePreferences(
   preferences: MealPreferences
 ): SpicePreference[] {
-  const mains = eligibleMains(preferences);
+  const mains = MAIN_RECIPES.filter((recipe) =>
+    recipeMatchesPreferences(recipe, preferences)
+  );
   const options: SpicePreference[] = ["all", "spicy", "mild"];
   return options.filter(
     (spice) =>
@@ -130,42 +143,87 @@ export function mealMatchesPreferences(
   );
   return (
     mainMatchesSpice &&
-    activeRecipes.every((recipe) => {
-      const matchesCuisine =
-        preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine;
-      const matchesProtein =
-        recipe.role !== "main" ||
-        preferences.proteins.length === 0 ||
-        (recipe.protein !== undefined &&
-          recipe.protein !== "other" &&
-          preferences.proteins.includes(recipe.protein));
-      return matchesCuisine && matchesProtein;
-    })
+    activeRecipes.every((recipe) => recipeMatchesPreferences(recipe, preferences))
   );
 }
 
 function coursePools(preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES) {
-  const byCuisine = (pool: Recipe[]) =>
-    preferences.cuisine === "all"
-      ? pool
-      : pool.filter((recipe) => recipe.cuisine === preferences.cuisine);
+  const byPreference = (pool: Recipe[]) =>
+    pool.filter((recipe) => recipeMatchesPreferences(recipe, preferences));
   const spice = preferences.spice ?? "all";
-  const mains = eligibleMains(preferences).filter((recipe) =>
+  const mains = byPreference(MAIN_RECIPES).filter((recipe) =>
     recipeMatchesSpice(recipe, spice)
   );
-  const sides = byCuisine(SIDE_RECIPES);
+  const sides = byPreference(SIDE_RECIPES);
   return {
     mains,
     sides,
-    soups: byCuisine(SOUP_RECIPES),
-    desserts: byCuisine(DESSERT_RECIPES),
+    soups: byPreference(SOUP_RECIPES),
+    desserts: byPreference(DESSERT_RECIPES),
   };
+}
+
+export function availableMainDishCount(
+  preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES
+): number {
+  return coursePools(preferences).mains.length;
+}
+
+export function availableProteinPreferences(
+  preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES
+): ProteinPreference[] {
+  return PROTEIN_PREFERENCES.filter((protein) =>
+    MAIN_RECIPES.some(
+      (recipe) =>
+        (preferences.cuisine === "all" || recipe.cuisine === preferences.cuisine) &&
+        recipe.protein === protein
+    )
+  );
 }
 
 export function availableSideDishCount(
   preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES
 ): number {
   return coursePools(preferences).sides.length;
+}
+
+export function availableSoupDishCount(
+  preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES
+): number {
+  return coursePools(preferences).soups.length;
+}
+
+export function availableDessertDishCount(
+  preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES
+): number {
+  return coursePools(preferences).desserts.length;
+}
+
+export function maxDishesForMeal(
+  preferences: MealPreferences,
+  includeSoup: boolean,
+  includeDessert: boolean
+): number {
+  const pools = coursePools(preferences);
+  return (
+    (pools.mains.length > 0 ? 1 : 0) +
+    pools.sides.length +
+    (includeSoup && pools.soups.length > 0 ? 1 : 0) +
+    (includeDessert && pools.desserts.length > 0 ? 1 : 0)
+  );
+}
+
+export function minDishesForMeal(
+  preferences: MealPreferences,
+  includeSoup: boolean,
+  includeDessert: boolean
+): number {
+  const pools = coursePools(preferences);
+  return (
+    (pools.mains.length > 0 ? 1 : 0) +
+    (includeSoup && pools.soups.length > 0 ? 1 : 0) +
+    (includeDessert && pools.desserts.length > 0 ? 1 : 0)
+  );
 }
 
 function lockedSideRecipes(
@@ -206,7 +264,7 @@ export function cheapestMealCost(
   includeSoup = true,
   includeDessert = false,
   preferences: MealPreferences = DEFAULT_MEAL_PREFERENCES,
-  preferredSideCount: number | null = null
+  preferredDishCount: number | null = null
 ): number {
   const pools = coursePools(preferences);
   const cheapest = (list: Recipe[], key: Exclude<CourseKey, "side">) => {
@@ -219,11 +277,16 @@ export function cheapestMealCost(
   };
   const fixedSides = lockedSideRecipes(current, locked, pools.sides);
   const sideCountLimit = pools.sides.length;
-  const selectedSideCount =
-    preferredSideCount === null
+  const fixedDishCount =
+    1 +
+    (includeSoup && pools.soups.length > 0 ? 1 : 0) +
+    (includeDessert && pools.desserts.length > 0 ? 1 : 0);
+  const requestedSides =
+    preferredDishCount === null
       ? 1
-      : Math.min(sideCountLimit, Math.max(1, Math.floor(preferredSideCount)));
-  const requiredSideCount = Math.max(1, fixedSides.length, selectedSideCount);
+      : Math.max(0, Math.floor(preferredDishCount) - fixedDishCount);
+  const selectedSideCount = Math.min(sideCountLimit, requestedSides);
+  const requiredSideCount = Math.max(fixedSides.length, selectedSideCount);
   const minimumSides = cheapestSides(
     pools.sides,
     servings,
@@ -246,7 +309,7 @@ interface GenerateOptions {
   includeSoup?: boolean;
   includeDessert?: boolean;
   preferences?: MealPreferences;
-  preferredSideCount?: number | null;
+  preferredDishCount?: number | null;
 }
 
 export interface GeneratedMeal {
@@ -324,10 +387,6 @@ function buildSideChoiceTables(
       choices.set(fixedCost + cost, [...fixedSides, ...state.recipes]);
     }
     const costs = Array.from(choices.keys()).sort((a, b) => a - b);
-    if (additionalCount === 0 && fixedSides.length === 0) {
-      choices.clear();
-      costs.length = 0;
-    }
     return { costs, choices };
   });
 }
@@ -368,7 +427,7 @@ function createMeal(
 ): Meal {
   return {
     main,
-    side: sides[0],
+    ...(sides[0] ? { side: sides[0] } : {}),
     ...(sides.length > 1 ? { extraSides: sides.slice(1) } : {}),
     ...(soup ? { soup } : {}),
     ...(dessert ? { dessert } : {}),
@@ -384,34 +443,38 @@ export function generateMeal(options: GenerateOptions): GeneratedMeal {
   const mainOptions = options.locked.main && pools.mains.includes(options.current.main)
     ? [options.current.main]
     : pools.mains;
-  const soupOptions = includeSoup
+  const soupOptions = includeSoup && pools.soups.length > 0
     ? options.locked.soup && options.current.soup && pools.soups.includes(options.current.soup)
       ? [options.current.soup]
       : pools.soups
     : [undefined];
-  const dessertOptions = includeDessert
+  const dessertOptions = includeDessert && pools.desserts.length > 0
     ? options.locked.dessert && options.current.dessert && pools.desserts.includes(options.current.dessert)
       ? [options.current.dessert]
       : pools.desserts
-    : [undefined];
+      : [undefined];
 
-  if (pools.mains.length === 0 || pools.sides.length === 0) {
+  if (pools.mains.length === 0) {
     throw new Error("No meal combinations available for the selected preferences.");
   }
 
   const fixedSides = lockedSideRecipes(options.current, options.locked, pools.sides);
   const servingLimit = maxSideDishesForServings(servings, pools.sides.length);
+  const fixedDishCount =
+    1 +
+    (includeSoup && pools.soups.length > 0 ? 1 : 0) +
+    (includeDessert && pools.desserts.length > 0 ? 1 : 0);
   const selectedSideCount =
-    options.preferredSideCount == null
+    options.preferredDishCount == null
       ? servingLimit
       : Math.min(
           pools.sides.length,
-          Math.max(1, Math.floor(options.preferredSideCount))
+          Math.max(0, Math.floor(options.preferredDishCount) - fixedDishCount)
         );
   const maxSideCount = options.locked.side && fixedSides.length > 0
     ? fixedSides.length
     : Math.max(selectedSideCount, fixedSides.length);
-  const minSideCount = Math.max(1, fixedSides.length);
+  const minSideCount = fixedSides.length;
   const sideTables = buildSideChoiceTables(
     pools.sides,
     servings,
@@ -489,7 +552,7 @@ export function generateMeal(options: GenerateOptions): GeneratedMeal {
     if (bestWithin) return bestWithin;
   }
 
-  const fallbackSideCount = Math.max(1, fixedSides.length);
+  const fallbackSideCount = Math.max(pools.sides.length > 0 ? 1 : 0, fixedSides.length);
   const fallbackSides = cheapestSides(
     pools.sides,
     servings,

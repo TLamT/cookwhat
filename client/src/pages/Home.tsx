@@ -11,6 +11,7 @@ import {
 } from "@/data/recipes";
 import {
   availableSpicePreferences,
+  availableProteinPreferences,
   cheapestMealCost,
   DEFAULT_MEAL_PREFERENCES,
   generateMeal,
@@ -57,10 +58,10 @@ export default function Home() {
   const { lang, t } = useLanguage();
   const [servings, setServings] = useState(2);
   const [budget, setBudget] = useState(120);
-  const [preferredSideCount, setPreferredSideCount] = useState<number | null>(null);
+  const [preferredDishCount, setPreferredDishCount] = useState<number | null>(null);
   const previousBudget = useRef(budget);
   const previousServings = useRef(servings);
-  const previousSideCount = useRef(preferredSideCount);
+  const previousDishCount = useRef(preferredDishCount);
   const [includeSoup, setIncludeSoup] = useState(true);
   const [includeDessert, setIncludeDessert] = useState(false);
   const [preferences, setPreferences] = useState<MealPreferences>(
@@ -87,7 +88,7 @@ export default function Home() {
     includeSoup,
     includeDessert,
     preferences,
-    preferredSideCount
+    preferredDishCount
   );
 
   // Recompose unlocked dishes when the budget changes, even when the old meal
@@ -98,8 +99,8 @@ export default function Home() {
     previousBudget.current = budget;
     const servingsChanged = previousServings.current !== servings;
     previousServings.current = servings;
-    const sideCountChanged = previousSideCount.current !== preferredSideCount;
-    previousSideCount.current = preferredSideCount;
+    const dishCountChanged = previousDishCount.current !== preferredDishCount;
+    previousDishCount.current = preferredDishCount;
     setMeal((currentMeal) => {
       const courseSelectionMatches =
         Boolean(currentMeal.soup) === includeSoup &&
@@ -113,7 +114,7 @@ export default function Home() {
       if (
         !budgetChanged &&
         !servingsChanged &&
-        !sideCountChanged &&
+        !dishCountChanged &&
         courseSelectionMatches &&
         preferencesMatch &&
         mealCost(currentMeal, servings) <= budget
@@ -133,10 +134,10 @@ export default function Home() {
         includeSoup,
         includeDessert,
         preferences,
-        preferredSideCount,
+        preferredDishCount,
       }).meal;
     });
-  }, [servings, budget, includeSoup, includeDessert, locked, preferences, preferredSideCount]);
+  }, [servings, budget, includeSoup, includeDessert, locked, preferences, preferredDishCount]);
 
   const handleGenerate = () => {
     const everyDishLocked =
@@ -156,7 +157,7 @@ export default function Home() {
       includeSoup,
       includeDessert,
       preferences,
-      preferredSideCount,
+      preferredDishCount,
     });
     setMeal(result.meal);
     toast.success(t.meal.rerolled);
@@ -198,13 +199,18 @@ export default function Home() {
   };
 
   const handlePreferencesChange = (next: MealPreferences) => {
+    const availableProteins = availableProteinPreferences(next);
+    const proteins = next.proteins.filter((protein) =>
+      availableProteins.includes(protein)
+    );
     const selectedSpice = next.spice ?? "all";
-    const normalized =
+    const normalizedSpice =
       selectedSpice !== "all" &&
       !availableSpicePreferences(next).includes(selectedSpice)
-        ? { ...next, spice: "all" as const }
-        : next;
-    if (normalized !== next) toast.info(t.generator.spiceUnavailable);
+        ? "all"
+        : selectedSpice;
+    const normalized = { ...next, proteins, spice: normalizedSpice };
+    if (normalizedSpice !== selectedSpice) toast.info(t.generator.spiceUnavailable);
     setPreferences(normalized);
     setLocked(NO_LOCKS);
   };
@@ -244,13 +250,13 @@ export default function Home() {
                 includeSoup={includeSoup}
                 includeDessert={includeDessert}
                 preferences={preferences}
-                preferredSideCount={preferredSideCount}
+                preferredDishCount={preferredDishCount}
                 onServingsChange={setServings}
                 onBudgetChange={setBudget}
                 onIncludeSoupChange={handleSoupChange}
                 onIncludeDessertChange={handleDessertChange}
                 onPreferencesChange={handlePreferencesChange}
-                onPreferredSideCountChange={setPreferredSideCount}
+                onPreferredDishCountChange={setPreferredDishCount}
                 onGenerate={handleGenerate}
               />
             </div>

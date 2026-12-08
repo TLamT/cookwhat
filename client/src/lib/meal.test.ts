@@ -12,6 +12,7 @@ import {
 import {
   availableSpicePreferences,
   cheapestMealCost,
+  maxDishesForMeal,
   generateMeal,
   mealCost,
   mealMatchesPreferences,
@@ -46,6 +47,10 @@ function combinations<T>(
   return items.slice(start).flatMap((item, index) =>
     combinations(items, count - 1, start + index + 1, [...prefix, item])
   );
+}
+
+function totalDishCount(meal: Meal): number {
+  return 1 + mealSides(meal).length + Number(Boolean(meal.soup)) + Number(Boolean(meal.dessert));
 }
 
 const preferences: MealPreferences[] = [
@@ -144,7 +149,7 @@ describe("meal options", () => {
     expect(new Set(mealSides(result.meal).map((recipe) => recipe.id)).size).toBe(5);
   });
 
-  it("uses the automatic count by default and lets users exceed its cap", () => {
+  it("uses the automatic total dish count by default and lets users exceed its cap", () => {
     const common = {
       servings: 4,
       budget: 5000,
@@ -154,16 +159,19 @@ describe("meal options", () => {
       includeDessert: false,
     };
     const automatic = generateMeal(common);
-    const selected = generateMeal({ ...common, preferredSideCount: 1 });
+    const selected = generateMeal({ ...common, preferredDishCount: 1 });
     const aboveAutomaticCap = generateMeal({
       ...common,
       servings: 2,
-      preferredSideCount: 4,
+      preferredDishCount: 5,
     });
     expect(mealSides(automatic.meal)).toHaveLength(3);
-    expect(mealSides(selected.meal)).toHaveLength(1);
+    expect(totalDishCount(automatic.meal)).toBe(4);
+    expect(mealSides(selected.meal)).toHaveLength(0);
+    expect(totalDishCount(selected.meal)).toBe(1);
     expect(maxSideDishesForServings(2)).toBe(2);
     expect(mealSides(aboveAutomaticCap.meal)).toHaveLength(4);
+    expect(totalDishCount(aboveAutomaticCap.meal)).toBe(5);
   });
 
   it("reduces a selected side count when the budget cannot cover it", () => {
@@ -175,7 +183,7 @@ describe("meal options", () => {
       false,
       false,
       undefined,
-      1
+      2
     );
     const result = generateMeal({
       servings,
@@ -184,7 +192,7 @@ describe("meal options", () => {
       current: startingMeal,
       includeSoup: false,
       includeDessert: false,
-      preferredSideCount: 3,
+      preferredDishCount: 3,
     });
     expect(result.withinBudget).toBe(true);
     expect(result.total).toBe(oneSideMinimum);
@@ -200,7 +208,7 @@ describe("meal options", () => {
       false,
       false,
       undefined,
-      3
+      4
     );
     const result = generateMeal({
       servings,
@@ -209,7 +217,7 @@ describe("meal options", () => {
       current: startingMeal,
       includeSoup: false,
       includeDessert: false,
-      preferredSideCount: SIDE_RECIPES.length,
+      preferredDishCount: SIDE_RECIPES.length + 1,
     });
     expect(result.withinBudget).toBe(true);
     expect(result.total).toBe(threeSideBudget);
@@ -241,7 +249,7 @@ describe("meal options", () => {
 
   it("keeps individually locked side dishes when generating the rest", () => {
     const lockedSide = SIDE_RECIPES.find(
-      (recipe) => recipe.id !== startingMeal.side.id
+      (recipe) => recipe.id !== startingMeal.side!.id
     )!;
     const current = { ...startingMeal, extraSides: [lockedSide] };
     const result = generateMeal({
@@ -391,6 +399,22 @@ describe("meal options", () => {
     expect(DESSERT_RECIPES).toContain(fullMeal.dessert);
   });
 
+  it("counts the main, sides, selected soup and dessert in the manual total", () => {
+    const result = generateMeal({
+      servings: 2,
+      budget: 5000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: true,
+      includeDessert: true,
+      preferredDishCount: 4,
+    });
+    expect(totalDishCount(result.meal)).toBe(4);
+    expect(result.meal.soup).toBeDefined();
+    expect(result.meal.dessert).toBeDefined();
+    expect(mealSides(result.meal)).toHaveLength(1);
+  });
+
   it("keeps dessert selection and minimum cost within the chosen cuisine", () => {
     const western = { cuisine: "western", proteins: [] } as const;
     const minimum = cheapestMealCost(
@@ -426,7 +450,7 @@ describe("meal options", () => {
       preferences: { cuisine: "international", proteins: [] },
     });
     expect(result.meal.main.cuisine).toBe("international");
-    expect(result.meal.side.cuisine).toBe("international");
+    expect(result.meal.side?.cuisine).toBe("international");
     expect(result.meal.soup?.cuisine).toBe("international");
     expect(result.meal.dessert?.cuisine).toBe("international");
   });
@@ -471,6 +495,33 @@ describe("meal options", () => {
     });
     expect(result.meal.main.protein).toBe("vegetable");
     expect(result.meal.main.cuisine).toBe("chinese");
+    expect(
+      [result.meal.main, ...mealSides(result.meal)].every(
+        (recipe) => recipe.protein === "vegetable"
+      )
+    ).toBe(true);
+  });
+
+  it("requires every selected course to match the chosen ingredient category", () => {
+    const beef = { cuisine: "all", proteins: ["beef"] } as const;
+    const result = generateMeal({
+      servings: 2,
+      budget: 5000,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: true,
+      includeDessert: false,
+      preferences: beef,
+      preferredDishCount: 2,
+    });
+    const active = [result.meal.main, ...mealSides(result.meal), result.meal.soup].filter(
+      (recipe): recipe is Recipe => recipe !== undefined
+    );
+    expect(maxDishesForMeal(beef, true, false)).toBe(2);
+    expect(totalDishCount(result.meal)).toBe(2);
+    expect(active).toHaveLength(2);
+    expect(active.every((recipe) => recipe.protein === "beef")).toBe(true);
+    expect(result.meal.dessert).toBeUndefined();
   });
 
   it.each(preferences)("keeps generated dishes within $cuisine/$proteins preference", (choice) => {
@@ -492,13 +543,26 @@ describe("meal options", () => {
     }
     if (choice.proteins.length > 0) {
       expect(choice.proteins).toContain(result.meal.main.protein);
+      const active = [
+        result.meal.main,
+        ...mealSides(result.meal),
+        result.meal.soup,
+        result.meal.dessert,
+      ].filter((recipe): recipe is Recipe => recipe !== undefined);
+      expect(
+        active.every(
+          (recipe) =>
+            recipe.protein !== undefined &&
+            choice.proteins.includes(recipe.protein as (typeof choice.proteins)[number])
+        )
+      ).toBe(true);
     }
     if (choice.cuisine !== "all") {
-      expect(result.meal.side.cuisine).toBe(choice.cuisine);
+      if (result.meal.side) expect(result.meal.side.cuisine).toBe(choice.cuisine);
       expect(
         mealSides(result.meal).every((recipe) => recipe.cuisine === choice.cuisine)
       ).toBe(true);
-      expect(result.meal.soup?.cuisine).toBe(choice.cuisine);
+      if (result.meal.soup) expect(result.meal.soup.cuisine).toBe(choice.cuisine);
     }
   });
 
@@ -534,7 +598,7 @@ describe("meal options", () => {
       dessert: DESSERT_RECIPES[0],
     };
     const extraSide = SIDE_RECIPES.find(
-      (recipe) => recipe.id !== startingMeal.side.id
+      (recipe) => recipe.id !== startingMeal.side!.id
     )!;
     const mealWithExtraSide: Meal = {
       ...mealWithoutOptionalCourses,
