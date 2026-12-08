@@ -1,5 +1,5 @@
 import type { Category } from "@/data/recipes";
-import { Beef, Egg, Fish, Leaf, Soup } from "lucide-react";
+import { Beef, CakeSlice, Egg, Fish, Leaf, Soup } from "lucide-react";
 
 const ICONS = {
   meat: Beef,
@@ -7,6 +7,7 @@ const ICONS = {
   vegetable: Leaf,
   egg: Egg,
   soup: Soup,
+  dessert: CakeSlice,
 } as const;
 
 export default function CategoryIcon({

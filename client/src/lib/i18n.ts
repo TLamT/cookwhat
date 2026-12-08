@@ -89,7 +89,7 @@ const zh = {
   database: {
     eyebrow: "家常菜資料庫 · THE PANTRY",
     title: "想食乜，自己揀。",
-    subtitle: "三十道家常菜，按肉類、海鮮、蔬菜、蛋類與湯品分類。點開任何一道，就有齊材料與步驟。",
+    subtitle: "多款家常食譜，按肉類、海鮮、蔬菜、蛋類、湯品與甜品分類。點開任何一道，就有齊材料與步驟。",
     viewAll: "睇全部食譜",
     searchPlaceholder: "搜尋菜名或食材，例如「番茄」",
     all: "全部",
@@ -280,7 +280,7 @@ const en: DeepString<typeof zh> = {
   database: {
     eyebrow: "THE PANTRY · 家常菜資料庫",
     title: "Pick your own.",
-    subtitle: "Thirty home-cooked dishes, sorted into meat, seafood, vegetables, eggs and soup. Open any one for the full ingredient list and method.",
+    subtitle: "Browse home-cooked recipes across meat, seafood, vegetables, eggs, soups and desserts. Open any dish for the full ingredient list and method.",
     viewAll: "Browse all recipes",
     searchPlaceholder: "Search dishes or ingredients, e.g. tomato",
     all: "All",

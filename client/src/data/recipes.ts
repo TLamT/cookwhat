@@ -1,5 +1,11 @@
-export type Category = "meat" | "seafood" | "vegetable" | "egg" | "soup";
-export type Role = "main" | "side" | "soup";
+export type Category =
+  | "meat"
+  | "seafood"
+  | "vegetable"
+  | "egg"
+  | "soup"
+  | "dessert";
+export type Role = "main" | "side" | "soup" | "dessert";
 export type CourseKey = "main" | "side" | "soup";
 export type Difficulty = 1 | 2 | 3;
 
@@ -55,20 +61,61 @@ const u = {
   pinch: { zh: "少許", en: "a pinch" },
 } as const;
 
-function ing(nameZh: string, nameEn: string, qty: number, unit: LocalizedText): Ingredient {
+function ing(
+  nameZh: string,
+  nameEn: string,
+  qty: number,
+  unit: LocalizedText
+): Ingredient {
   return { name: { zh: nameZh, en: nameEn }, qty, unit };
 }
 
-function season(nameZh: string, nameEn: string, qty: number, unit: LocalizedText): Ingredient {
+function season(
+  nameZh: string,
+  nameEn: string,
+  qty: number,
+  unit: LocalizedText
+): Ingredient {
   return { name: { zh: nameZh, en: nameEn }, qty, unit };
 }
 
 export const CATEGORIES: CategoryMeta[] = [
-  { key: "meat", label: { zh: "肉類", en: "Meat" }, color: "#B85C45", soft: "#F3E1D9" },
-  { key: "seafood", label: { zh: "海鮮", en: "Seafood" }, color: "#4E7C86", soft: "#DFEBED" },
-  { key: "vegetable", label: { zh: "蔬菜", en: "Vegetables" }, color: "#5C7A4E", soft: "#E5ECDD" },
-  { key: "egg", label: { zh: "蛋類", en: "Eggs" }, color: "#B8892E", soft: "#F4EAD3" },
-  { key: "soup", label: { zh: "湯品", en: "Soup" }, color: "#8A6A4F", soft: "#EEE3D8" },
+  {
+    key: "meat",
+    label: { zh: "肉類", en: "Meat" },
+    color: "#B85C45",
+    soft: "#F3E1D9",
+  },
+  {
+    key: "seafood",
+    label: { zh: "海鮮", en: "Seafood" },
+    color: "#4E7C86",
+    soft: "#DFEBED",
+  },
+  {
+    key: "vegetable",
+    label: { zh: "蔬菜", en: "Vegetables" },
+    color: "#5C7A4E",
+    soft: "#E5ECDD",
+  },
+  {
+    key: "egg",
+    label: { zh: "蛋類", en: "Eggs" },
+    color: "#B8892E",
+    soft: "#F4EAD3",
+  },
+  {
+    key: "soup",
+    label: { zh: "湯品", en: "Soup" },
+    color: "#8A6A4F",
+    soft: "#EEE3D8",
+  },
+  {
+    key: "dessert",
+    label: { zh: "甜品", en: "Desserts" },
+    color: "#A45D78",
+    soft: "#F2E2E9",
+  },
 ];
 
 export const CATEGORY_MAP: Record<Category, CategoryMeta> = CATEGORIES.reduce(
@@ -558,7 +605,10 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "garlic-scallops",
-    name: { zh: "蒜蓉粉絲蒸扇貝", en: "Steamed Scallops with Garlic and Vermicelli" },
+    name: {
+      zh: "蒜蓉粉絲蒸扇貝",
+      en: "Steamed Scallops with Garlic and Vermicelli",
+    },
     category: "seafood",
     role: "main",
     description: {
@@ -701,7 +751,10 @@ export const RECIPES: Recipe[] = [
       ing("菜心", "Choy sum", 400, u.g),
       ing("蒜頭", "Garlic", 3, u.clove),
     ],
-    seasonings: [season("鹽", "Salt", 0.25, u.tsp), season("油", "Oil", 1, u.tbsp)],
+    seasonings: [
+      season("鹽", "Salt", 0.25, u.tsp),
+      season("油", "Oil", 1, u.tbsp),
+    ],
     steps: {
       zh: [
         "菜心洗淨，較粗的莖部略切開，蒜頭切蓉。",
@@ -734,7 +787,10 @@ export const RECIPES: Recipe[] = [
     cost: 16,
     time: 8,
     difficulty: 1,
-    ingredients: [ing("生菜", "Lettuce", 1, u.pc), ing("蒜頭", "Garlic", 2, u.clove)],
+    ingredients: [
+      ing("生菜", "Lettuce", 1, u.pc),
+      ing("蒜頭", "Garlic", 2, u.clove),
+    ],
     seasonings: [
       season("蠔油", "Oyster sauce", 1, u.tbsp),
       season("糖", "Sugar", 0.25, u.tsp),
@@ -857,7 +913,10 @@ export const RECIPES: Recipe[] = [
     cost: 18,
     time: 10,
     difficulty: 1,
-    ingredients: [ing("青瓜", "Cucumber", 2, u.pc), ing("蒜頭", "Garlic", 2, u.clove)],
+    ingredients: [
+      ing("青瓜", "Cucumber", 2, u.pc),
+      ing("蒜頭", "Garlic", 2, u.clove),
+    ],
     seasonings: [
       season("生抽", "Light soy sauce", 1, u.tbsp),
       season("醋", "Vinegar", 1, u.tbsp),
@@ -945,7 +1004,10 @@ export const RECIPES: Recipe[] = [
       ing("雞蛋", "Eggs", 3, u.piece),
       ing("蔥", "Spring onion", 1, u.stalk),
     ],
-    seasonings: [season("鹽", "Salt", 0.25, u.tsp), season("糖", "Sugar", 0.5, u.tsp)],
+    seasonings: [
+      season("鹽", "Salt", 0.25, u.tsp),
+      season("糖", "Sugar", 0.5, u.tsp),
+    ],
     steps: {
       zh: [
         "番茄切塊，雞蛋加少許鹽打散，蔥切花。",
@@ -1060,8 +1122,14 @@ export const RECIPES: Recipe[] = [
     cost: 24,
     time: 10,
     difficulty: 1,
-    ingredients: [ing("韭菜", "Chinese chives", 200, u.g), ing("雞蛋", "Eggs", 3, u.piece)],
-    seasonings: [season("鹽", "Salt", 0.25, u.tsp), season("油", "Oil", 1, u.tbsp)],
+    ingredients: [
+      ing("韭菜", "Chinese chives", 200, u.g),
+      ing("雞蛋", "Eggs", 3, u.piece),
+    ],
+    seasonings: [
+      season("鹽", "Salt", 0.25, u.tsp),
+      season("油", "Oil", 1, u.tbsp),
+    ],
     steps: {
       zh: [
         "韭菜洗淨切段，雞蛋加少許鹽打散。",
@@ -1102,7 +1170,10 @@ export const RECIPES: Recipe[] = [
       ing("紅蘿蔔", "Carrot", 1, u.stalk),
       ing("洋蔥", "Onion", 0.5, u.pc),
     ],
-    seasonings: [season("鹽", "Salt", 0.5, u.tsp), season("白胡椒粉", "White pepper", 0.25, u.tsp)],
+    seasonings: [
+      season("鹽", "Salt", 0.5, u.tsp),
+      season("白胡椒粉", "White pepper", 0.25, u.tsp),
+    ],
     steps: {
       zh: [
         "番茄、薯仔、紅蘿蔔及洋蔥切塊。",
@@ -1260,7 +1331,10 @@ export const RECIPES: Recipe[] = [
       ing("薑", "Ginger", 3, u.slice),
       ing("蔥", "Spring onion", 1, u.stalk),
     ],
-    seasonings: [season("鹽", "Salt", 0.5, u.tsp), season("白胡椒粉", "White pepper", 0.25, u.tsp)],
+    seasonings: [
+      season("鹽", "Salt", 0.5, u.tsp),
+      season("白胡椒粉", "White pepper", 0.25, u.tsp),
+    ],
     steps: {
       zh: [
         "魚洗淨抹乾，豆腐切塊，薑切片。",
@@ -1319,6 +1393,2894 @@ export const RECIPES: Recipe[] = [
       en: "Add the watercress near the end—too long in the pot turns it yellow.",
     },
   },
+
+  // New home-style recipes and desserts
+  {
+    baseServings: 2,
+    category: "meat",
+    cost: 58,
+    description: {
+      en: "Beef brisket is gently braised with tomatoes until tender in a rich, tangy-sweet sauce that goes especially well with rice.",
+      zh: "牛腩以番茄慢炆至軟腍入味，酸甜濃郁，配飯尤其合適。",
+    },
+    difficulty: 2,
+    id: "tomato-beef-brisket",
+    ingredients: [
+      {
+        name: {
+          en: "beef brisket",
+          zh: "牛腩",
+        },
+        qty: 500,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "tomatoes",
+          zh: "番茄",
+        },
+        qty: 3,
+        unit: {
+          en: "pcs",
+          zh: "個",
+        },
+      },
+      {
+        name: {
+          en: "onion",
+          zh: "洋蔥",
+        },
+        qty: 1,
+        unit: {
+          en: "pcs",
+          zh: "個",
+        },
+      },
+      {
+        name: {
+          en: "carrot",
+          zh: "紅蘿蔔",
+        },
+        qty: 1,
+        unit: {
+          en: "pcs",
+          zh: "條",
+        },
+      },
+      {
+        name: {
+          en: "ginger",
+          zh: "薑",
+        },
+        qty: 3,
+        unit: {
+          en: "slices",
+          zh: "片",
+        },
+      },
+      {
+        name: {
+          en: "water",
+          zh: "清水",
+        },
+        qty: 600,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Tomato-Braised Beef Brisket",
+      zh: "番茄炆牛腩",
+    },
+    role: "main",
+    seasonings: [
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1.5,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "oyster sauce",
+          zh: "蠔油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "rock sugar",
+          zh: "冰糖",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "cooking oil",
+          zh: "食油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "salt",
+          zh: "鹽",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Cut the brisket into roughly 3 cm cubes. Cut the tomatoes into wedges, the onion into thick strips, and the carrot into chunks.",
+        "Put the brisket in a pot of cold water and bring to a boil. Simmer for about 3 minutes, skim off the foam, then drain; discard the blanching water and clean the pot.",
+        "Heat the oil over medium heat and fry the ginger and onion until fragrant. Add the brisket and stir-fry briefly, then add the tomatoes and carrot and cook until the tomatoes begin to soften.",
+        "Add the light soy sauce, oyster sauce, rock sugar, and water. Bring to a boil, then cover and simmer over low heat for about 60 minutes; check occasionally and add a little hot water if needed.",
+        "Check that the brisket is thoroughly cooked and tender, then season with salt. If the sauce is thin, simmer uncovered for a few minutes to reduce it.",
+      ],
+      zh: [
+        "牛腩切成約 3 厘米方塊；番茄切件，洋蔥切粗條，紅蘿蔔切滾刀塊。",
+        "牛腩放入冷水鍋中煮滾，續煮約 3 分鐘，撇走浮沫後瀝乾；倒掉汆水並清潔鍋具。",
+        "鍋中下油，以中火爆香薑片和洋蔥，加入牛腩略炒，再加入番茄和紅蘿蔔炒至番茄稍軟。",
+        "加入生抽、蠔油、冰糖和清水，煮滾後轉小火，蓋上鍋蓋炆約 60 分鐘；期間偶爾查看水量，必要時加少量熱水。",
+        "確認牛腩已完全煮熟並軟腍，加入鹽調味；如醬汁偏稀，可開蓋煮數分鐘收濃。",
+      ],
+    },
+    time: 80,
+    tip: {
+      en: "For a thicker sauce, simmer uncovered at the end to reduce it. Serve with rice or noodles.",
+      zh: "想要醬汁更濃，可在最後開蓋收汁；配白飯或麵都適合。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "meat",
+    cost: 46,
+    description: {
+      en: "Pork ribs simmered until tender in a savoury-sweet soy, oyster sauce and honey glaze. Approximate ingredient cost for two servings: HK$46.",
+      zh: "以豉油、蠔油和蜂蜜煮成香甜鹹香的醬汁，慢煮至豬肋骨熟透，再收汁掛上亮澤蜜汁；兩人份材料估算約港幣$46。",
+    },
+    difficulty: 2,
+    id: "honey-soy-pork-ribs",
+    ingredients: [
+      {
+        name: {
+          en: "Pork ribs, chopped into pieces",
+          zh: "豬肋骨（斬件）",
+        },
+        qty: 450,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "Garlic",
+          zh: "蒜頭",
+        },
+        qty: 3,
+        unit: {
+          en: "cloves",
+          zh: "瓣",
+        },
+      },
+      {
+        name: {
+          en: "Ginger",
+          zh: "薑",
+        },
+        qty: 3,
+        unit: {
+          en: "slices",
+          zh: "片",
+        },
+      },
+      {
+        name: {
+          en: "Spring onion",
+          zh: "青蔥",
+        },
+        qty: 1,
+        unit: {
+          en: "stalks",
+          zh: "條",
+        },
+      },
+      {
+        name: {
+          en: "Water",
+          zh: "清水",
+        },
+        qty: 180,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Honey Soy Pork Ribs",
+      zh: "蜜汁豬肋骨",
+    },
+    role: "main",
+    seasonings: [
+      {
+        name: {
+          en: "Light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1.5,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "Oyster sauce",
+          zh: "蠔油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "Honey",
+          zh: "蜂蜜",
+        },
+        qty: 1.5,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "Ground white pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Pat the pork ribs dry with kitchen paper. Lightly crush the garlic, slice the ginger and cut the spring onion into short lengths.",
+        "Heat a little oil in a pan. Brown the ribs lightly over medium heat, then add the garlic and ginger and stir briefly.",
+        "Add the light soy sauce, oyster sauce, white pepper and water. Stir, cover and simmer over low heat for about 25 minutes, turning the ribs once.",
+        "Uncover, add the honey and spring onion, then simmer over medium heat, turning the ribs until the sauce thickens and coats them. Cook the thickest pieces through to at least 71°C (160°F) at the centre.",
+        "Taste and adjust if needed. Serve with the honey-soy sauce spooned over the ribs.",
+      ],
+      zh: [
+        "豬肋骨用廚房紙抹乾；蒜頭拍扁，薑切片，青蔥切段。",
+        "燒熱少許油，中火將豬肋骨煎至表面微金黃，加入蒜頭和薑略炒。",
+        "加入生抽、蠔油、白胡椒粉和清水，拌勻後加蓋，以小火燜煮約25分鐘，中途翻動一次。",
+        "揭蓋加入蜂蜜和青蔥，轉中火收汁並翻勻；確保最厚的肉位熟透，中心溫度達至少71°C。",
+        "試味後上碟，淋上鍋中蜜汁即成。",
+      ],
+    },
+    time: 45,
+    tip: {
+      en: "For a glossy, thicker glaze, turn the ribs frequently as the sauce reduces. Serve with steamed rice and blanched vegetables.",
+      zh: "想要醬汁更濃亮，可在收汁時不停翻動；配白飯和灼菜更均衡。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "meat",
+    cost: 42,
+    description: {
+      en: "Chicken pieces are seared, then gently braised with ginger and scallions until flavourful—a comforting, savoury dish that goes perfectly with rice.",
+      zh: "雞件先煎香，再與薑片、蔥段同炆至入味，家常惹味，配白飯一流。",
+    },
+    difficulty: 1,
+    id: "ginger-scallion-chicken",
+    ingredients: [
+      {
+        name: {
+          en: "Boneless chicken thigh (cut into pieces)",
+          zh: "去骨雞髀肉（切件）",
+        },
+        qty: 450,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "Ginger",
+          zh: "薑",
+        },
+        qty: 30,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "Scallions",
+          zh: "蔥",
+        },
+        qty: 4,
+        unit: {
+          en: "stalks",
+          zh: "條",
+        },
+      },
+    ],
+    name: {
+      en: "Ginger Scallion Chicken",
+      zh: "薑蔥雞件",
+    },
+    role: "main",
+    seasonings: [
+      {
+        name: {
+          en: "Light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "Shaoxing wine",
+          zh: "紹興酒",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "Sugar",
+          zh: "砂糖",
+        },
+        qty: 0.5,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "White pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.125,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "Cooking oil",
+          zh: "食油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Peel and slice the ginger. Wash the scallions, cut into lengths, and separate the white and green parts. Pat the chicken dry with paper towels; mix with the soy sauce, Shaoxing wine, sugar, and white pepper, then marinate for 10 minutes.",
+        "Heat the oil in a wok over medium heat. Sear the chicken pieces until golden on both sides.",
+        "Add the ginger and scallion whites and stir-fry until fragrant. Pour in about 3 tbsp water, cover, and cook for 8–10 minutes, turning once midway.",
+        "Check that the thickest chicken piece is fully cooked through (reaches 75°C/165°F at the centre). Stir in the scallion greens and cook until the sauce is lightly reduced, then serve.",
+      ],
+      zh: [
+        "薑去皮切片；蔥洗淨後切段，分開蔥白和蔥綠。雞肉用廚房紙抹乾，與生抽、紹興酒、砂糖及白胡椒拌勻，醃10分鐘。",
+        "燒熱鑊下食油，中火將雞件煎至兩面金黃。",
+        "加入薑片和蔥白炒香，倒入約3湯匙水，蓋上鑊蓋煮約8至10分鐘，中途翻動一次。",
+        "確認最厚的雞件中心完全熟透（中心溫度達75°C）；加入蔥綠炒勻，汁液略收即可上碟。",
+      ],
+    },
+    time: 35,
+    tip: {
+      en: "Cut the chicken into evenly sized pieces so they cook evenly; serve with hot rice.",
+      zh: "雞件大小盡量切得一致，較容易均勻煮熟；配熱飯享用。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "meat",
+    cost: 44,
+    description: {
+      en: "A rich, savoury satay hot pot with tender beef, vermicelli and crisp vegetables, sized for two.",
+      zh: "以香濃沙嗲醬煮牛肉、粉絲和爽甜蔬菜，適合兩人分享的港式家常煲仔菜。",
+    },
+    difficulty: 2,
+    id: "satay-beef-vermicelli",
+    ingredients: [
+      {
+        name: {
+          en: "sliced beef",
+          zh: "牛肉片",
+        },
+        qty: 180,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "dried mung bean vermicelli",
+          zh: "乾粉絲",
+        },
+        qty: 100,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "onion",
+          zh: "洋蔥",
+        },
+        qty: 0.5,
+        unit: {
+          en: "pcs",
+          zh: "個",
+        },
+      },
+      {
+        name: {
+          en: "napa cabbage",
+          zh: "紹菜",
+        },
+        qty: 120,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "garlic",
+          zh: "蒜頭",
+        },
+        qty: 2,
+        unit: {
+          en: "cloves",
+          zh: "瓣",
+        },
+      },
+    ],
+    name: {
+      en: "Satay Beef Vermicelli Hot Pot",
+      zh: "沙嗲牛肉粉絲煲",
+    },
+    role: "main",
+    seasonings: [
+      {
+        name: {
+          en: "satay sauce",
+          zh: "沙嗲醬",
+        },
+        qty: 2,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "oyster sauce",
+          zh: "蠔油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "sugar",
+          zh: "砂糖",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "cornstarch",
+          zh: "生粉",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "water",
+          zh: "清水",
+        },
+        qty: 300,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Soak the vermicelli in water for about 10 minutes until pliable, then drain. Slice the onion, wash and cut the napa cabbage, and mince the garlic.",
+        "Toss the beef with ½ tablespoon of the light soy sauce and the cornstarch; leave to marinate for about 10 minutes.",
+        "Heat a little cooking oil (use any cooking oil you have) in a pot. Fry the garlic and onion until fragrant, then stir in the satay sauce.",
+        "Add the water, remaining soy sauce, oyster sauce and sugar and bring to a boil. Add the cabbage and vermicelli; simmer for about 3 minutes.",
+        "Add the beef and separate the slices as they cook. Simmer over medium heat until the beef is thoroughly cooked and the sauce is bubbling, then serve hot.",
+      ],
+      zh: [
+        "粉絲用清水浸約10分鐘至軟身，瀝乾；洋蔥切絲，紹菜洗淨切段，蒜頭切碎。",
+        "牛肉片加入半湯匙生抽及生粉拌勻，醃約10分鐘。",
+        "燒熱少許油（可用家中食油），爆香蒜蓉和洋蔥，加入沙嗲醬炒香。",
+        "加入清水、餘下生抽、蠔油和糖，煮滾後放入紹菜及粉絲，煮約3分鐘。",
+        "加入牛肉片拌散，以中火煮至牛肉完全熟透、醬汁滾熱，即可趁熱上桌。",
+      ],
+    },
+    time: 30,
+    tip: {
+      en: "Drain the soaked vermicelli well so it can take up the satay broth; add a little chilli if you like more heat.",
+      zh: "粉絲浸軟後瀝乾，煮時較易吸收沙嗲汁；想辣一點可按口味加少許辣椒。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "seafood",
+    cost: 48,
+    description: {
+      en: "Crisp, lightly coated squid tossed with garlic, chilli, salt and pepper—great with rice or as a shared dish.",
+      zh: "鮮魷裹上薄脆粉漿，配蒜蓉、辣椒和椒鹽快炒，適合配飯或作小菜。",
+    },
+    difficulty: 2,
+    id: "salt-pepper-squid",
+    ingredients: [
+      {
+        name: {
+          en: "fresh squid",
+          zh: "鮮魷",
+        },
+        qty: 350,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "cornstarch",
+          zh: "粟粉",
+        },
+        qty: 3,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "garlic cloves",
+          zh: "蒜頭",
+        },
+        qty: 3,
+        unit: {
+          en: "cloves",
+          zh: "瓣",
+        },
+      },
+      {
+        name: {
+          en: "green chilli",
+          zh: "青辣椒",
+        },
+        qty: 1,
+        unit: {
+          en: "whole",
+          zh: "隻",
+        },
+      },
+      {
+        name: {
+          en: "spring onion",
+          zh: "蔥",
+        },
+        qty: 2,
+        unit: {
+          en: "stalks",
+          zh: "條",
+        },
+      },
+    ],
+    name: {
+      en: "Salt and Pepper Squid",
+      zh: "椒鹽鮮魷",
+    },
+    role: "main",
+    seasonings: [
+      {
+        name: {
+          en: "salt",
+          zh: "鹽",
+        },
+        qty: 0.5,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "ground white pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "five-spice powder",
+          zh: "五香粉",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "neutral cooking oil",
+          zh: "中性食油",
+        },
+        qty: 100,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Clean the squid, remove the innards and quill, and rinse the inside and outside briefly. Pat completely dry, cut into rings or pieces, and lightly score any thick sections.",
+        "Mince the garlic, deseed and chop the chilli, and cut the spring onion into short lengths. Mix the salt, white pepper and five-spice powder.",
+        "Coat the squid evenly with cornstarch and shake off the excess. Wipe the board and utensils that touched raw seafood to prevent cross-contamination.",
+        "Heat the oil in a frying pan over medium-high heat. Pan-fry the squid in batches for about 1–2 minutes per side, until fully cooked and opaque; lift out and drain.",
+        "Pour off the excess oil, leaving about 1 tsp. Fry the garlic and chilli until fragrant, return the squid with the spring onion, toss with the seasoning for about 30 seconds, and serve hot.",
+      ],
+      zh: [
+        "鮮魷清洗乾淨，去除內臟及軟骨；在魷魚筒內外輕輕沖洗後抹乾，切圈或切件，並在較厚位置輕劃幾刀。",
+        "蒜頭切蓉，青辣椒去籽切粒，蔥切段；鹽、白胡椒粉和五香粉拌勻備用。",
+        "鮮魷均勻沾上粟粉，抖走多餘粉；另用廚房紙抹乾砧板和器具，避免生海鮮汁液沾到熟食。",
+        "平底鑊加入食油，以中大火燒熱；分批放入鮮魷，每面煎約1至2分鐘至完全熟透、肉質不透明，取出瀝油。",
+        "倒去多餘油，留約1茶匙；爆香蒜蓉和辣椒，放回鮮魷及蔥段，加入椒鹽快炒約30秒，趁熱上碟。",
+      ],
+    },
+    time: 25,
+    tip: {
+      en: "Dry the squid thoroughly and cook in batches so it browns rather than releasing excess liquid.",
+      zh: "魷魚下鑊前要抹得夠乾，並分批煎，較容易煎香而不出水。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "seafood",
+    cost: 56,
+    description: {
+      en: "Tender fish fillet is steamed through over soft tofu with ginger and spring onion for a light, savoury meal that goes well with rice.",
+      zh: "魚柳鋪在嫩豆腐上蒸至熟透，配薑絲和蔥花，清淡鮮味，適合配飯。",
+    },
+    difficulty: 1,
+    id: "steamed-fish-tofu",
+    ingredients: [
+      {
+        name: {
+          en: "white fish fillet",
+          zh: "白肉魚柳",
+        },
+        qty: 250,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "soft tofu",
+          zh: "嫩豆腐",
+        },
+        qty: 300,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "ginger",
+          zh: "薑",
+        },
+        qty: 15,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "spring onion",
+          zh: "蔥",
+        },
+        qty: 2,
+        unit: {
+          en: "stalks",
+          zh: "條",
+        },
+      },
+    ],
+    name: {
+      en: "Steamed Fish Fillet with Tofu",
+      zh: "豆腐蒸魚柳",
+    },
+    role: "main",
+    seasonings: [
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "豉油",
+        },
+        qty: 1.5,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "Shaoxing wine",
+          zh: "紹興酒",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "vegetable oil",
+          zh: "植物油",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Drain the soft tofu, cut it into thick slices, and arrange them on a heatproof plate.",
+        "Pat the fish dry with kitchen paper and cut it into serving pieces; finely slice the ginger and chop the spring onion.",
+        "Place the fish over the tofu, drizzle with soy sauce and Shaoxing wine, and top with the ginger.",
+        "Bring the steamer water to a boil, add the plate, cover, and steam for about 8–10 minutes. Adjust for the thickness of the fish and cook it through to 63°C (145°F) at the centre, or until opaque and easily flaked.",
+        "Carefully remove the plate, scatter over the spring onion, drizzle with hot vegetable oil, and serve.",
+      ],
+      zh: [
+        "嫩豆腐瀝乾，切成厚片，整齊排在耐熱碟上。",
+        "魚柳用廚房紙印乾，切成適合入口的件；薑切絲，蔥切粒。",
+        "將魚柳放在豆腐上，淋上豉油和紹興酒，鋪上薑絲。",
+        "蒸鍋水滾後放入魚碟，蓋好蒸約8–10分鐘；視乎魚柳厚度調整，確保魚肉全熟、中心達63°C或肉質不透明並容易剝開。",
+        "小心取出，灑上蔥粒，淋上燒熱的植物油，即可上桌。",
+      ],
+    },
+    time: 25,
+    tip: {
+      en: "Fillets vary in thickness, so steam until the centre is cooked through; if using chilled fish, let it lose its refrigerator chill before cooking.",
+      zh: "魚柳厚薄不一，蒸至中心熟透即可；如用冷藏魚，先放至不再冰凍再烹調。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "seafood",
+    cost: 38,
+    description: {
+      en: "Sweet, tender clams tossed in a savoury black bean and chilli sauce, best served with steamed rice.",
+      zh: "蜆肉鮮甜，配上惹味豉椒醬汁，適合配白飯享用。",
+    },
+    difficulty: 1,
+    id: "black-bean-clams",
+    ingredients: [
+      {
+        name: {
+          en: "clams",
+          zh: "蜆",
+        },
+        qty: 600,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "green pepper",
+          zh: "青椒",
+        },
+        qty: 1,
+        unit: {
+          en: "pcs",
+          zh: "個",
+        },
+      },
+      {
+        name: {
+          en: "red chilli",
+          zh: "紅辣椒",
+        },
+        qty: 1,
+        unit: {
+          en: "pcs",
+          zh: "條",
+        },
+      },
+      {
+        name: {
+          en: "garlic",
+          zh: "蒜頭",
+        },
+        qty: 3,
+        unit: {
+          en: "cloves",
+          zh: "瓣",
+        },
+      },
+      {
+        name: {
+          en: "ginger",
+          zh: "薑",
+        },
+        qty: 10,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "spring onion",
+          zh: "蔥",
+        },
+        qty: 2,
+        unit: {
+          en: "stalks",
+          zh: "條",
+        },
+      },
+    ],
+    name: {
+      en: "Clams with Black Bean and Chilli",
+      zh: "豉椒炒蜆",
+    },
+    role: "main",
+    seasonings: [
+      {
+        name: {
+          en: "fermented black beans",
+          zh: "豆豉",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "Shaoxing wine",
+          zh: "紹興酒",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "sugar",
+          zh: "糖",
+        },
+        qty: 0.5,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "cooking oil",
+          zh: "油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse the clams and soak in clean water for about 10 minutes, then rinse again. Discard any cracked clams or ones that stay open when tapped.",
+        "Cut the green pepper into pieces and the chilli into slices; lightly crush the garlic, slice the ginger and cut the spring onion into lengths. Rinse and drain the black beans.",
+        "Heat the oil in a wok. Stir-fry the garlic, ginger, black beans and chilli for about 30 seconds until fragrant.",
+        "Add the green pepper and stir-fry for about 1 minute. Add the clams, soy sauce, Shaoxing wine and sugar; toss well, cover and cook for 4–6 minutes, until the shells open and the clams are cooked through.",
+        "Stir in the spring onion. Discard any clams that remain unopened after cooking, and serve hot.",
+      ],
+      zh: [
+        "蜆用清水沖洗，浸泡約10分鐘後再沖淨；丟掉已裂開或敲擊後仍不合上的蜆。",
+        "青椒切塊，紅辣椒切段；蒜頭拍碎，薑切片，蔥切段。豆豉略沖後瀝乾。",
+        "燒熱鑊下油，爆香蒜、薑、豆豉和辣椒約30秒。",
+        "加入青椒炒約1分鐘，倒入蜆、生抽、紹興酒和糖，兜勻後加蓋煮約4至6分鐘，至蜆殼打開、蜆肉熟透。",
+        "加入蔥段炒勻；丟掉煮後仍未打開的蜆，趁熱上碟。",
+      ],
+    },
+    time: 20,
+    tip: {
+      en: "Black beans are already salty, so taste before adding any extra soy sauce.",
+      zh: "豆豉本身帶鹹味，可先試味再按需要加少許生抽。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "seafood",
+    cost: 50,
+    description: {
+      en: "A light, comforting hot pot of fish slices simmered with ginger and scallions, made for sharing between two.",
+      zh: "魚片配薑絲、蔥段，以清爽湯汁煲煮的家常熱鍋，適合兩人分享。",
+    },
+    difficulty: 2,
+    id: "ginger-fish-hotpot",
+    ingredients: [
+      {
+        name: {
+          en: "white fish fillet",
+          zh: "白肉魚柳",
+        },
+        qty: 300,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "fresh ginger",
+          zh: "薑",
+        },
+        qty: 25,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "scallions",
+          zh: "蔥",
+        },
+        qty: 3,
+        unit: {
+          en: "stalks",
+          zh: "條",
+        },
+      },
+      {
+        name: {
+          en: "garlic",
+          zh: "蒜頭",
+        },
+        qty: 2,
+        unit: {
+          en: "cloves",
+          zh: "瓣",
+        },
+      },
+      {
+        name: {
+          en: "water",
+          zh: "清水",
+        },
+        qty: 400,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Ginger Scallion Fish Hot Pot",
+      zh: "薑蔥魚片煲",
+    },
+    role: "main",
+    seasonings: [
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "Shaoxing wine",
+          zh: "紹興酒",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "ground white pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "cornstarch",
+          zh: "粟粉",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse the fish fillet under clean water and pat dry; cut into slices about 1 cm thick. Slice the ginger, separate the scallion whites and greens into lengths, and slice the garlic.",
+        "Mix the soy sauce, Shaoxing wine, white pepper and cornstarch, then coat the fish and leave to marinate for about five minutes.",
+        "Heat a pot and, if available, add a little oil. Stir-fry the ginger, garlic and scallion whites for about one minute, then pour in the water and bring to a boil.",
+        "Add the fish slices, gently separate them and simmer over medium heat for about 3–5 minutes, until completely cooked through, opaque and easy to flake.",
+        "Add the scallion greens and stir gently. Serve hot.",
+      ],
+      zh: [
+        "魚柳用清水沖洗後抹乾，切成約一厘米厚片；薑切絲，蔥白切段、蔥綠切段，蒜頭切片。",
+        "用生抽、紹興酒、白胡椒和粟粉拌勻魚片，醃約五分鐘。",
+        "燒熱煲，加少許油（如有）爆香薑絲、蒜片和蔥白約一分鐘，倒入清水煮滾。",
+        "放入魚片，轉中火輕輕分開，煮約三至五分鐘至魚肉完全熟透、不透明且容易剝開。",
+        "加入蔥綠，輕拌後即上桌；趁熱享用。",
+      ],
+    },
+    time: 25,
+    tip: {
+      en: "Cooking time depends on the thickness of the fish; cook until the centre is fully done. For a slightly thicker broth, stir in a little cornstarch slurry.",
+      zh: "魚片厚薄不同，煮至中心完全熟透即可；想湯汁更濃，可用少量粟粉水調稠。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "vegetable",
+    cost: 18,
+    description: {
+      en: "A quick home-style spinach side with fragrant garlic and tender, fresh leaves, sized for two.",
+      zh: "蒜香清爽、爽嫩不油膩的家常炒菠菜，適合作兩人份配菜。",
+    },
+    difficulty: 1,
+    id: "garlic-spinach",
+    ingredients: [
+      {
+        name: {
+          en: "spinach",
+          zh: "菠菜",
+        },
+        qty: 300,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "garlic",
+          zh: "蒜頭",
+        },
+        qty: 4,
+        unit: {
+          en: "cloves",
+          zh: "瓣",
+        },
+      },
+      {
+        name: {
+          en: "cooking oil",
+          zh: "食油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+    ],
+    name: {
+      en: "Garlic Stir-fried Spinach",
+      zh: "蒜蓉炒菠菜",
+    },
+    role: "side",
+    seasonings: [
+      {
+        name: {
+          en: "salt",
+          zh: "鹽",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "sugar",
+          zh: "砂糖",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "ground white pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.125,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Trim off tough roots and any yellow leaves. Rinse the spinach leaves thoroughly under running water, drain, then cut into roughly two sections.",
+        "Peel and finely chop the garlic. Mix the salt, sugar and ground white pepper together.",
+        "Heat a wok over medium-high heat, add the cooking oil, then stir-fry the garlic for about 10 seconds until fragrant, taking care not to brown it.",
+        "Add the spinach and toss quickly until the leaves wilt and the stems are tender, about 2–3 minutes. Add 1 tablespoon of water if the wok becomes too dry.",
+        "Stir in the seasonings until evenly distributed, taste and adjust if needed, then serve.",
+      ],
+      zh: [
+        "菠菜摘去老根和黃葉，用流動清水逐葉洗淨，瀝乾後切成約兩段。",
+        "蒜頭去皮剁蓉；將鹽、砂糖和白胡椒粉拌勻備用。",
+        "鑊以中大火燒熱，下食油，放入蒜蓉炒約十秒至香，避免炒焦。",
+        "加入菠菜快速翻炒至葉片軟身、梗熟透，約二至三分鐘；若鑊太乾可加一湯匙水。",
+        "加入調味料炒勻，試味後即可上碟。",
+      ],
+    },
+    time: 10,
+    tip: {
+      en: "Drain the spinach well after washing to keep it from watering down in the wok. Hong Kong home-grocery prices vary by season and shop; this two-serving portion is estimated at about HK$18.",
+      zh: "菠菜洗後要瀝乾，炒時較不會出水；香港家常買菜價格會因季節和店舖而異，兩人份約港幣18元。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "vegetable",
+    cost: 24,
+    description: {
+      en: "Tender baby bok choy is served with shiitake mushrooms simmered until soft in a savoury oyster-sauce gravy—a simple home-style side.",
+      zh: "白菜仔清甜爽嫩，配上煮至軟腍入味的冬菇和蠔油芡汁，是簡單家常配菜。",
+    },
+    difficulty: 1,
+    id: "mushroom-baby-bok-choy",
+    ingredients: [
+      {
+        name: {
+          en: "baby bok choy",
+          zh: "白菜仔",
+        },
+        qty: 300,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "dried shiitake mushrooms",
+          zh: "乾冬菇",
+        },
+        qty: 4,
+        unit: {
+          en: "pcs",
+          zh: "隻",
+        },
+      },
+      {
+        name: {
+          en: "garlic",
+          zh: "蒜頭",
+        },
+        qty: 2,
+        unit: {
+          en: "cloves",
+          zh: "瓣",
+        },
+      },
+      {
+        name: {
+          en: "cooking oil",
+          zh: "食油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+    ],
+    name: {
+      en: "Baby Bok Choy with Shiitake",
+      zh: "冬菇扒白菜仔",
+    },
+    role: "side",
+    seasonings: [
+      {
+        name: {
+          en: "oyster sauce",
+          zh: "蠔油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "sugar",
+          zh: "砂糖",
+        },
+        qty: 0.5,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "water",
+          zh: "清水",
+        },
+        qty: 120,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse the dried shiitake, then soak in warm water for about 10 minutes until softened. Drain, trim off the tough stems and reserve the soaking liquid.",
+        "Wash the baby bok choy individually, rinsing away any grit around the stem and inner leaves. Slice the garlic.",
+        "Bring a pot of water to a boil and blanch the bok choy for about 1 minute, just until tender. Drain and arrange on a plate.",
+        "Heat the oil over medium heat and briefly fry the garlic until fragrant. Add the mushrooms and stir-fry briefly, then add the oyster sauce, soy sauce, sugar and water (or reserved soaking liquid). Bring to a boil, then simmer for about 5 minutes until the mushrooms are tender and flavourful.",
+        "Spoon the mushrooms and sauce over the bok choy and serve.",
+      ],
+      zh: [
+        "乾冬菇沖洗後用暖水浸約10分鐘至軟身，瀝乾並剪去硬蒂；浸菇水留起備用。",
+        "白菜仔逐棵洗淨，尤其洗走菜心位置的泥沙；蒜頭切片。",
+        "燒一鍋水，將白菜仔灼約1分鐘至剛熟，瀝乾後排上碟。",
+        "中火燒熱油，爆香蒜片，加入冬菇略炒；加入蠔油、生抽、砂糖和清水（或浸菇水），煮滾後轉小火煮約5分鐘至冬菇軟腍入味。",
+        "將冬菇和芡汁淋在白菜仔上即可。",
+      ],
+    },
+    time: 18,
+    tip: {
+      en: "For a thicker gravy, mix 1 tsp cornstarch with 1 tbsp water and stir it in gradually while simmering the mushrooms.",
+      zh: "想芡汁更濃，可用1茶匙粟粉加1湯匙清水拌勻，煮冬菇時逐少加入。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "vegetable",
+    cost: 16,
+    description: {
+      en: "Hand-torn cabbage is quickly stir-fried with garlic, dried chilli and a touch of vinegar for a crisp, gently spicy home-style side.",
+      zh: "手撕包菜用蒜香、乾辣椒和少許醋快炒，爽脆微辣，適合作家常配菜。",
+    },
+    difficulty: 1,
+    id: "stir-fried-cabbage",
+    ingredients: [
+      {
+        name: {
+          en: "cabbage",
+          zh: "椰菜",
+        },
+        qty: 400,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "garlic",
+          zh: "蒜頭",
+        },
+        qty: 3,
+        unit: {
+          en: "cloves",
+          zh: "瓣",
+        },
+      },
+      {
+        name: {
+          en: "dried chillies",
+          zh: "乾辣椒",
+        },
+        qty: 2,
+        unit: {
+          en: "pcs",
+          zh: "隻",
+        },
+      },
+      {
+        name: {
+          en: "spring onion",
+          zh: "蔥",
+        },
+        qty: 1,
+        unit: {
+          en: "stalks",
+          zh: "條",
+        },
+      },
+    ],
+    name: {
+      en: "Hand-torn Cabbage Stir-fry",
+      zh: "手撕包菜",
+    },
+    role: "side",
+    seasonings: [
+      {
+        name: {
+          en: "cooking oil",
+          zh: "食油",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "Chinese black vinegar",
+          zh: "鎮江香醋",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "sugar",
+          zh: "砂糖",
+        },
+        qty: 0.5,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "salt",
+          zh: "鹽",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Remove any tough outer cabbage leaves, wash and drain well; tear the cabbage into bite-size pieces and lightly crush any thick ribs.",
+        "Slice the garlic, snip the dried chillies into pieces and remove their seeds; cut the spring onion into lengths.",
+        "Heat a wok, add the oil, then fry the garlic and dried chilli over medium heat until fragrant, taking care not to burn them.",
+        "Turn the heat to high, add the cabbage and stir-fry for about 3–4 minutes until the leaves soften but the ribs remain crisp; stir in the soy sauce, vinegar, sugar and salt.",
+        "Toss in the spring onion for a few seconds. Make sure the cabbage is piping hot throughout, then serve.",
+      ],
+      zh: [
+        "椰菜剝去外層，洗淨並瀝乾；用手撕成適口大小，粗梗可略拍鬆。",
+        "蒜頭切片，乾辣椒剪段並去籽；蔥切段。",
+        "炒鑊燒熱，下食油，放蒜片和乾辣椒以中火炒香，避免炒焦。",
+        "轉大火，加入椰菜快炒約3至4分鐘至菜葉軟身、菜梗仍爽脆；加入生抽、醋、砂糖和鹽炒勻。",
+        "加入蔥段兜炒幾下，確認椰菜已熱透後即上碟。",
+      ],
+    },
+    time: 12,
+    tip: {
+      en: "Drain the cabbage well after washing and use a hot wok for a quick, crisp stir-fry; use fewer dried chillies for a milder dish.",
+      zh: "椰菜洗後要瀝乾，鑊夠熱便可快炒，較容易保持爽脆；怕辣可先減少乾辣椒。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "vegetable",
+    cost: 22,
+    description: {
+      en: "Thinly sliced lotus root is briefly boiled and chilled, then tossed in a tangy, gently spicy dressing for a crisp home-style side.",
+      zh: "蓮藕薄片汆熟後冰鎮，拌入酸香微辣的醬汁，口感爽脆，適合作家常小菜。",
+    },
+    difficulty: 1,
+    id: "lotus-root-salad",
+    ingredients: [
+      {
+        name: {
+          en: "lotus root",
+          zh: "蓮藕",
+        },
+        qty: 300,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "cucumber",
+          zh: "青瓜",
+        },
+        qty: 100,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "coriander",
+          zh: "芫荽",
+        },
+        qty: 10,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "red chilli",
+          zh: "紅辣椒",
+        },
+        qty: 1,
+        unit: {
+          en: "pcs",
+          zh: "隻",
+        },
+      },
+    ],
+    name: {
+      en: "Chilled Lotus Root Salad",
+      zh: "涼拌蓮藕",
+    },
+    role: "side",
+    seasonings: [
+      {
+        name: {
+          en: "white vinegar",
+          zh: "白醋",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "sesame oil",
+          zh: "麻油",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "sugar",
+          zh: "砂糖",
+        },
+        qty: 0.5,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse and peel the lotus root, then slice it thinly, about 2 mm. Rinse and thinly slice the cucumber; rinse and cut the coriander into short lengths, and slice the chilli into rings.",
+        "Bring a pot of water to a boil. Add the lotus root and boil for about 3 minutes, until cooked through but still crisp; drain well.",
+        "Place the lotus root in iced water for about 2 minutes, then drain. Pat the cucumber slices dry as well.",
+        "Stir together the vinegar, light soy sauce, sesame oil and sugar until the sugar dissolves. Toss with the lotus root, cucumber, coriander and chilli.",
+        "Chill for about 5 minutes to let the flavours mingle, then serve.",
+      ],
+      zh: [
+        "蓮藕洗淨、去皮，切成約 2 毫米薄片；青瓜洗淨切薄片，芫荽洗淨切段，紅辣椒切圈。",
+        "煲滾一鍋水，加入蓮藕片汆煮約 3 分鐘至熟透但仍爽脆，撈起瀝乾。",
+        "把蓮藕片放入冰水浸約 2 分鐘，瀝乾；青瓜片亦抹乾水分。",
+        "將白醋、生抽、麻油和砂糖拌勻至糖溶化，加入蓮藕、青瓜、芫荽及辣椒拌勻。",
+        "冷藏約 5 分鐘讓味道融合，即可上碟。",
+      ],
+    },
+    time: 20,
+    tip: {
+      en: "For extra crispness, soak the sliced lotus root in water and drain it just before boiling. Adjust the chilli to taste.",
+      zh: "想更爽脆，可將蓮藕切片後先浸在清水中，煮前瀝乾；辣椒份量可按口味調整。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "egg",
+    cost: 34,
+    description: {
+      en: "Soft, silky eggs and tender shrimp make a quick, comforting home-style side dish.",
+      zh: "嫩滑蛋液配上爽口蝦仁，簡單快手，適合作家常配菜。",
+    },
+    difficulty: 1,
+    id: "shrimp-scrambled-eggs",
+    ingredients: [
+      {
+        name: {
+          en: "medium shrimp, peeled and deveined",
+          zh: "中型蝦仁",
+        },
+        qty: 120,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "eggs",
+          zh: "雞蛋",
+        },
+        qty: 3,
+        unit: {
+          en: "pcs",
+          zh: "個",
+        },
+      },
+      {
+        name: {
+          en: "spring onion",
+          zh: "蔥",
+        },
+        qty: 1,
+        unit: {
+          en: "stalks",
+          zh: "條",
+        },
+      },
+    ],
+    name: {
+      en: "Silky Scrambled Eggs with Shrimp",
+      zh: "蝦仁滑蛋",
+    },
+    role: "side",
+    seasonings: [
+      {
+        name: {
+          en: "salt",
+          zh: "鹽",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "ground white pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.125,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "sesame oil",
+          zh: "麻油",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "If using frozen shrimp, thaw them in the refrigerator first, then pat dry with kitchen paper. Finely slice the spring onion.",
+        "Beat the eggs with the salt, white pepper and sesame oil.",
+        "Heat a little oil in a non-stick pan over medium heat. Stir-fry the shrimp until fully cooked and opaque; transfer to a plate.",
+        "Lower the heat to medium-low and pour in the eggs. When the edges begin to set, gently push them from the outside toward the centre with a spatula.",
+        "When the eggs are nearly set, add the shrimp and spring onion. Fold gently until the eggs are fully cooked but still tender, then serve.",
+      ],
+      zh: [
+        "蝦仁如用急凍，先放雪櫃解凍；用廚房紙印乾。蔥切粒。",
+        "雞蛋打勻，加入鹽、白胡椒粉及麻油拌勻。",
+        "燒熱易潔鑊，加入少許油，以中火將蝦仁煎炒至全熟、不透明，盛起備用。",
+        "轉中細火，倒入蛋液；待邊緣開始凝固時，用鑊鏟輕輕由外向內推。",
+        "蛋液約八九成熟時加入蝦仁和蔥，輕輕拌至蛋完全凝固、仍然嫩滑，即可上碟。",
+      ],
+    },
+    time: 15,
+    tip: {
+      en: "For softer eggs, add 1 tablespoon of water to the beaten eggs. Keep the heat gentle and serve as soon as they are just set.",
+      zh: "想蛋更滑，可在蛋液中加入一湯匙清水；火不要太大，蛋剛凝固便可上碟。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "egg",
+    cost: 26,
+    description: {
+      en: "Silky steamed eggs topped with tender, fully cooked dried scallop threads; a delicate home-style side dish.",
+      zh: "蛋羹滑嫩，配上浸軟後蒸熟的瑤柱絲，鮮香清淡，適合作家常小菜。",
+    },
+    difficulty: 1,
+    id: "steamed-egg-custard",
+    ingredients: [
+      {
+        name: {
+          en: "eggs",
+          zh: "雞蛋",
+        },
+        qty: 2,
+        unit: {
+          en: "pcs",
+          zh: "隻",
+        },
+      },
+      {
+        name: {
+          en: "dried scallops",
+          zh: "乾瑤柱",
+        },
+        qty: 12,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "warm water",
+          zh: "暖水",
+        },
+        qty: 200,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+      {
+        name: {
+          en: "spring onion",
+          zh: "葱",
+        },
+        qty: 1,
+        unit: {
+          en: "stalks",
+          zh: "條",
+        },
+      },
+    ],
+    name: {
+      en: "Steamed Egg Custard with Dried Scallop",
+      zh: "瑤柱蒸水蛋",
+    },
+    role: "side",
+    seasonings: [
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "salt",
+          zh: "鹽",
+        },
+        qty: 1,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "ground white pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.3,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "sesame oil",
+          zh: "麻油",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse the dried scallops and soak them in warm water for about 10 minutes until softened. Drain, shred finely, and reserve the soaking liquid.",
+        "Beat the eggs, then mix in the reserved scallop liquid and warm water with the salt and white pepper. Strain into a shallow dish and skim off any surface bubbles.",
+        "Stir half of the scallop threads into the egg mixture and cover the dish with a heatproof plate or foil.",
+        "Bring the water to a boil, reduce to medium-low, and steam for about 8–10 minutes, until the centre is set and the custard is fully cooked. Adjust for the depth of the dish.",
+        "Turn off the heat and let stand for 1 minute. Top with the remaining scallop threads and spring onion, then drizzle with soy sauce and sesame oil.",
+      ],
+      zh: [
+        "乾瑤柱沖洗後用暖水浸約10分鐘至軟，瀝乾並撕成幼絲；浸瑤柱的水留起備用。",
+        "雞蛋打勻，加入瑤柱水及暖水，拌入鹽和白胡椒粉；用細篩過濾至淺碟，撇走表面氣泡。",
+        "把一半瑤柱絲拌入蛋液，碟面蓋上耐熱碟或錫紙。",
+        "水滾後轉中小火，隔水蒸約8–10分鐘，直至蛋羹中心凝固、全熟；蒸的時間按碟深調整。",
+        "關火焗1分鐘，放上餘下瑤柱絲和葱花，淋生抽及麻油即可。",
+      ],
+    },
+    time: 20,
+    tip: {
+      en: "For a smoother custard, keep the heat gentle and start steaming only after the water boils; high heat can make the surface bubbly.",
+      zh: "想要蛋羹更滑，蒸時保持細火；水滾後才放入蒸，避免大火令表面起孔。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "soup",
+    cost: 38,
+    description: {
+      en: "A comforting home-style soup of sweet lotus root and peanuts simmered with pork bones.",
+      zh: "蓮藕清甜、花生香濃，配豬骨慢煲成家常暖胃湯。",
+    },
+    difficulty: 1,
+    id: "lotus-root-peanut-soup",
+    ingredients: [
+      {
+        name: {
+          en: "Lotus root",
+          zh: "蓮藕",
+        },
+        qty: 300,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "Pork bones",
+          zh: "豬骨",
+        },
+        qty: 300,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "Peanuts",
+          zh: "花生",
+        },
+        qty: 50,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "Dried red dates",
+          zh: "紅棗",
+        },
+        qty: 2,
+        unit: {
+          en: "pcs",
+          zh: "粒",
+        },
+      },
+      {
+        name: {
+          en: "Ginger",
+          zh: "薑",
+        },
+        qty: 3,
+        unit: {
+          en: "slices",
+          zh: "片",
+        },
+      },
+      {
+        name: {
+          en: "Water",
+          zh: "水",
+        },
+        qty: 1200,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Lotus Root and Peanut Pork Soup",
+      zh: "蓮藕花生豬骨湯",
+    },
+    role: "soup",
+    seasonings: [
+      {
+        name: {
+          en: "Salt",
+          zh: "鹽",
+        },
+        qty: 0.5,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "Ground white pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse the peanuts, soak them for about 30 minutes, then drain. Rinse and pit the dates. Wash, peel and thickly slice the lotus root.",
+        "Rinse the pork bones, blanch them in boiling water for about 5 minutes, then lift them out and rinse away any scum.",
+        "Add the pork bones, lotus root, peanuts, dates, ginger and water to a soup pot. Bring to a boil, then cover and simmer gently for about 80 minutes, until the pork bones are thoroughly cooked and the lotus root is tender.",
+        "Season with the salt and white pepper and simmer for 2 more minutes. Make sure the soup is piping hot before serving.",
+      ],
+      zh: [
+        "花生洗淨，浸水約30分鐘後瀝乾；紅棗洗淨去核。蓮藕洗淨、去皮，切厚片。",
+        "豬骨沖洗乾淨，放入滾水汆燙約5分鐘，撈起再沖淨浮沫。",
+        "將豬骨、蓮藕、花生、紅棗、薑片和水放入湯煲，煮至滾起後轉小火，蓋上煲約80分鐘，直至豬骨完全煮熟、蓮藕軟腍。",
+        "加入鹽和白胡椒粉調味，再煮約2分鐘；確認湯熱透後即可享用。",
+      ],
+    },
+    time: 100,
+    tip: {
+      en: "For a naturally sweeter broth, choose firm, fresh lotus root and keep the soup at a gentle simmer.",
+      zh: "想湯味更清甜，可選用新鮮、結實的蓮藕；煲湯期間保持微滾即可。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "soup",
+    cost: 34,
+    description: {
+      en: "A gently sweet, comforting home-style soup of corn, carrot and pork bones, simmered slowly for about two servings.",
+      zh: "粟米清甜，配上紅蘿蔔和豬骨慢火煲成家常清潤湯水，約供兩人享用。",
+    },
+    difficulty: 1,
+    id: "corn-carrot-pork-soup",
+    ingredients: [
+      {
+        name: {
+          en: "pork bones",
+          zh: "豬骨",
+        },
+        qty: 450,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "sweet corn",
+          zh: "粟米",
+        },
+        qty: 1,
+        unit: {
+          en: "cob",
+          zh: "條",
+        },
+      },
+      {
+        name: {
+          en: "carrot",
+          zh: "紅蘿蔔",
+        },
+        qty: 1,
+        unit: {
+          en: "whole",
+          zh: "個",
+        },
+      },
+      {
+        name: {
+          en: "water",
+          zh: "清水",
+        },
+        qty: 1200,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Sweet Corn and Carrot Pork Soup",
+      zh: "粟米紅蘿蔔豬骨湯",
+    },
+    role: "soup",
+    seasonings: [
+      {
+        name: {
+          en: "ginger",
+          zh: "薑",
+        },
+        qty: 2,
+        unit: {
+          en: "slices",
+          zh: "片",
+        },
+      },
+      {
+        name: {
+          en: "salt",
+          zh: "鹽",
+        },
+        qty: 0.5,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "white pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.125,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse the pork bones. Put them in a pot of cold water, bring to a boil and blanch for 3 minutes; discard the water, rinse the bones, and wash the pot.",
+        "Rinse the corn and cut it into chunks. Peel and rinse the carrot, then cut it into large pieces.",
+        "Place the pork bones, corn, carrot, ginger and water in the pot. Bring to a boil over high heat and skim off any foam.",
+        "Cover and simmer gently for about 75 minutes, keeping the soup at a gentle simmer until the meat on the bones is fully cooked. Check the liquid level and add hot water if needed.",
+        "Season with salt and white pepper, then simmer for 2 more minutes. Make sure the soup is piping hot before serving.",
+      ],
+      zh: [
+        "豬骨用清水沖洗；放入冷水鍋中煮滾 3 分鐘，倒掉水，再沖淨豬骨並洗淨鍋。",
+        "粟米洗淨後切段；紅蘿蔔去皮洗淨，切滾刀塊。",
+        "將豬骨、粟米、紅蘿蔔、薑片和清水放入鍋中，大火煮滾後撇走浮沫。",
+        "加蓋轉小火煲約 75 分鐘，確保豬骨上的肉完全煮熟、湯持續微滾；期間留意水量，必要時加熱水。",
+        "加入鹽和白胡椒粉調味，再煮 2 分鐘；確認湯熱透後即可享用。",
+      ],
+    },
+    time: 90,
+    tip: {
+      en: "Hong Kong home-cooking ingredient prices vary by shop and season; taste the soup before adding a little more salt if desired.",
+      zh: "香港家常食材價格會因店舖和季節而異；可先試味，再按喜好加少許鹽。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "soup",
+    cost: 20,
+    description: {
+      en: "A light, savoury soup of seaweed, soft tofu and enoki mushrooms, finished with egg ribbons and ginger for a little extra depth.",
+      zh: "以紫菜、嫩豆腐和金菇煮成清鮮湯底，加入蛋花與薑絲提味，簡單家常又有層次。",
+    },
+    difficulty: 1,
+    id: "seaweed-tofu-soup",
+    ingredients: [
+      {
+        name: {
+          en: "dried seaweed",
+          zh: "乾紫菜",
+        },
+        qty: 5,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "soft tofu",
+          zh: "嫩豆腐",
+        },
+        qty: 150,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "enoki mushrooms",
+          zh: "金菇",
+        },
+        qty: 80,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "egg",
+          zh: "雞蛋",
+        },
+        qty: 1,
+        unit: {
+          en: "pcs",
+          zh: "隻",
+        },
+      },
+      {
+        name: {
+          en: "ginger",
+          zh: "薑",
+        },
+        qty: 10,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+    ],
+    name: {
+      en: "Seaweed and Tofu Soup",
+      zh: "紫菜豆腐湯",
+    },
+    role: "soup",
+    seasonings: [
+      {
+        name: {
+          en: "water",
+          zh: "清水",
+        },
+        qty: 600,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+      {
+        name: {
+          en: "light soy sauce",
+          zh: "生抽",
+        },
+        qty: 1,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "ground white pepper",
+          zh: "白胡椒粉",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+      {
+        name: {
+          en: "sesame oil",
+          zh: "麻油",
+        },
+        qty: 0.5,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse the dried seaweed briefly, soak it for about 2 minutes and drain. Trim the enoki roots, separate and rinse the mushrooms; dice the tofu and finely slice the ginger.",
+        "Beat the egg in a small bowl and set aside.",
+        "Bring the water and ginger to a boil in a small pot. Add the enoki and cook for about 2 minutes, until tender and cooked through.",
+        "Add the tofu and seaweed and stir gently. Simmer for 2 minutes, until the soup is bubbling and the tofu is heated through.",
+        "Stir the soup gently while pouring in the egg in a thin stream. Cook until the egg is fully set, then season with soy sauce, white pepper and sesame oil.",
+      ],
+      zh: [
+        "乾紫菜用清水快速沖洗，浸泡約2分鐘後瀝乾；金菇切去根部、拆散並沖洗，豆腐切粒，薑切絲。",
+        "雞蛋打勻備用。",
+        "小鍋加入清水和薑絲煮滾，放入金菇煮約2分鐘至熟透。",
+        "加入豆腐和紫菜，輕輕攪動，再煮2分鐘至湯滾、豆腐熱透。",
+        "一邊輕攪湯，一邊慢慢倒入蛋液；煮至蛋完全凝固熟透，以生抽、白胡椒粉和麻油調味即成。",
+      ],
+    },
+    time: 15,
+    tip: {
+      en: "Drain the soaked seaweed well so it does not make the broth too salty. Add a little extra white pepper if you like a livelier finish.",
+      zh: "紫菜浸泡後要瀝乾，煮湯時才不會令湯底過鹹；喜歡濃一點可加少許白胡椒粉。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "dessert",
+    cost: 32,
+    description: {
+      en: "A chilled, creamy Hong Kong dessert of mango, sago, pomelo and coconut milk.",
+      zh: "芒果蓉配西米、柚子肉和椰奶，冰凍後清甜滑順。",
+    },
+    difficulty: 2,
+    id: "mango-pomelo-sago",
+    ingredients: [
+      {
+        name: {
+          en: "ripe mangoes",
+          zh: "熟芒果",
+        },
+        qty: 2,
+        unit: {
+          en: "pcs",
+          zh: "個",
+        },
+      },
+      {
+        name: {
+          en: "sago pearls",
+          zh: "西米",
+        },
+        qty: 50,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "pomelo flesh",
+          zh: "柚子肉",
+        },
+        qty: 80,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "evaporated milk",
+          zh: "淡奶",
+        },
+        qty: 100,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+      {
+        name: {
+          en: "water",
+          zh: "水",
+        },
+        qty: 700,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Mango Pomelo Sago",
+      zh: "楊枝甘露",
+    },
+    role: "dessert",
+    seasonings: [
+      {
+        name: {
+          en: "coconut milk",
+          zh: "椰奶",
+        },
+        qty: 80,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+      {
+        name: {
+          en: "sugar",
+          zh: "砂糖",
+        },
+        qty: 1,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Wash the mangoes, peel and remove the stones, then dice. Separate the pomelo into small segments and refrigerate.",
+        "Bring the water to a boil, add the sago and simmer for about 8 minutes, stirring occasionally. Turn off the heat, cover and stand for about 10 minutes, until the pearls are transparent in the centre.",
+        "Drain the sago and rinse with cold boiled water until cool; drain well. Keep an eye on the pot while cooking to prevent it boiling over.",
+        "Set aside about one-third of the mango for garnish. Blend the remaining mango with the evaporated milk, coconut milk and sugar until smooth. Stir in the sago and chill for at least 15 minutes.",
+        "Fold in the pomelo just before serving and top with the reserved mango. Keep chilled; promptly refrigerate leftovers and eat within 1 day.",
+      ],
+      zh: [
+        "芒果洗淨、去皮去核，切粒；柚子肉拆成小瓣，放入雪櫃冷藏。",
+        "煲滾水，加入西米，轉中細火煮約8分鐘，間中攪拌；熄火加蓋焗約10分鐘至西米中心透明。",
+        "將西米隔水，以凍開水沖洗至降溫，瀝乾；煮西米時勿離開爐火，避免溢瀉。",
+        "留約三分之一芒果粒作配料；其餘芒果與淡奶、椰奶及砂糖攪打至滑。拌入西米，放入雪櫃冷藏至少15分鐘。",
+        "食用前拌入柚子肉，分碗後放上芒果粒；全程冷藏，剩餘甜品盡快放回雪櫃並於1日內食用。",
+      ],
+    },
+    time: 35,
+    tip: {
+      en: "Fold in the pomelo at the end to keep its texture fresh and distinct.",
+      zh: "柚子肉宜最後才拌入，口感會更清爽。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "dessert",
+    cost: 22,
+    description: {
+      en: "Red beans simmer until creamy, with fragrant tangerine peel; comforting warm or refreshing when chilled.",
+      zh: "紅豆煮至起沙，配上陳皮清香，熱食暖胃，凍食亦清甜。",
+    },
+    difficulty: 1,
+    id: "red-bean-soup-dessert",
+    ingredients: [
+      {
+        name: {
+          en: "aduki beans",
+          zh: "紅豆",
+        },
+        qty: 150,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "water",
+          zh: "水",
+        },
+        qty: 1200,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+      {
+        name: {
+          en: "dried tangerine peel",
+          zh: "陳皮",
+        },
+        qty: 1,
+        unit: {
+          en: "slices",
+          zh: "片",
+        },
+      },
+    ],
+    name: {
+      en: "Red Bean Soup with Tangerine Peel",
+      zh: "陳皮紅豆沙",
+    },
+    role: "dessert",
+    seasonings: [
+      {
+        name: {
+          en: "rock sugar",
+          zh: "冰糖",
+        },
+        qty: 35,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse the beans and soak in hot water for about 30 minutes. Soften the tangerine peel, then scrape away the bitter white pith.",
+        "Drain the beans and put them in a pot with the peel and fresh water. Bring to a boil over high heat.",
+        "Cover and simmer gently for 50–60 minutes, stirring occasionally, until the beans are soft and breaking down. Add a little hot water if needed.",
+        "Stir in the rock sugar until dissolved. Taste, turn off the heat, and remove the peel.",
+        "Serve warm. To serve chilled, cool promptly and refrigerate within 2 hours of cooking; keep leftovers refrigerated for no more than 3 days.",
+      ],
+      zh: [
+        "紅豆洗淨，浸熱水約30分鐘；陳皮浸軟後刮走內囊。",
+        "紅豆瀝乾，連同陳皮及清水放入鍋中，大火煮滾。",
+        "轉細火加蓋煮約50至60分鐘，間中攪拌，至紅豆軟腍起沙；水太少可加少量熱水。",
+        "加入冰糖攪至溶化，試味後熄火，取出陳皮。",
+        "趁暖享用；如要凍食，先放涼並在煮好後兩小時內放入雪櫃冷藏，剩餘紅豆沙冷藏不超過3日。",
+      ],
+    },
+    time: 90,
+    tip: {
+      en: "For a creamier texture, gently mash some of the beans against the side of the pot.",
+      zh: "想更綿滑，可用湯勺輕輕壓散部分紅豆。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "dessert",
+    cost: 24,
+    description: {
+      en: "Toasted black sesame and rice are blended and simmered into a rich, silky dessert, delicious warm or chilled.",
+      zh: "以炒香黑芝麻和米粒打磨煮成，口感細滑濃郁，可趁暖享用或冷藏後凍食。",
+    },
+    difficulty: 2,
+    id: "black-sesame-soup-dessert",
+    ingredients: [
+      {
+        name: {
+          en: "black sesame seeds",
+          zh: "黑芝麻",
+        },
+        qty: 90,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "white rice",
+          zh: "白米",
+        },
+        qty: 20,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "water",
+          zh: "清水",
+        },
+        qty: 600,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Black Sesame Dessert Soup",
+      zh: "香滑芝麻糊",
+    },
+    role: "dessert",
+    seasonings: [
+      {
+        name: {
+          en: "rock sugar",
+          zh: "冰糖",
+        },
+        qty: 30,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "fine salt",
+          zh: "幼鹽",
+        },
+        qty: 0.5,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse the rice and soak it in water for about 15 minutes, then drain.",
+        "Toast the sesame seeds in a dry pan over medium-low heat for 4–5 minutes, stirring constantly, until fragrant; take care not to burn them.",
+        "Let the sesame cool slightly. Blend it with the drained rice and about half the water until smooth. Do not add hot water if your blender is not designed for hot ingredients.",
+        "Pour the sesame-rice mixture into a saucepan with the remaining water, rock sugar and salt. Cook over medium-low heat for 10–12 minutes, stirring constantly, until thick and piping hot; do not let it catch on the pan.",
+        "Serve warm, or cool and refrigerate in a covered container within 2 hours if serving chilled; eat promptly after chilling.",
+      ],
+      zh: [
+        "白米洗淨，用清水浸約15分鐘；瀝乾備用。",
+        "黑芝麻放入乾鑊，以中細火炒約4至5分鐘，期間不斷翻炒，聞到芝麻香便熄火，避免炒燶。",
+        "芝麻稍為放涼後，連同瀝乾的白米及約一半清水放入攪拌機，打至幼滑；如攪拌機不適合處理熱食材，切勿加入熱水。",
+        "將芝麻米漿、餘下清水、冰糖和幼鹽倒入鍋中，以中細火煮約10至12分鐘，持續攪拌至濃稠並完全熱透，避免黐底。",
+        "趁暖享用；如要凍食，先放涼並在2小時內放入有蓋容器冷藏，冷藏後盡快食用。",
+      ],
+    },
+    time: 35,
+    tip: {
+      en: "For an extra-silky texture, strain the blended sesame-rice mixture before cooking.",
+      zh: "想要更幼滑，可先將芝麻米漿過篩，再倒入鍋中煮。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "dessert",
+    cost: 20,
+    description: {
+      en: "Silky tofu pudding set with unsweetened soy milk and food-grade gypsum, served with homemade brown sugar ginger syrup. An easy dessert for two.",
+      zh: "用無糖豆漿及食用級石膏粉凝成滑嫩豆腐花，配自煮黃糖薑水，做法簡單，適合兩人分享。",
+    },
+    difficulty: 2,
+    id: "tofu-pudding-dessert",
+    ingredients: [
+      {
+        name: {
+          en: "Unsweetened soy milk",
+          zh: "無糖豆漿",
+        },
+        qty: 500,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+      {
+        name: {
+          en: "Food-grade gypsum powder (calcium sulfate)",
+          zh: "食用級石膏粉（硫酸鈣）",
+        },
+        qty: 2,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "Cornstarch",
+          zh: "粟粉",
+        },
+        qty: 8,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "Water",
+          zh: "清水",
+        },
+        qty: 30,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Homemade Silky Tofu Pudding",
+      zh: "自家製豆腐花",
+    },
+    role: "dessert",
+    seasonings: [
+      {
+        name: {
+          en: "Chinese brown sugar",
+          zh: "片糖或黃糖",
+        },
+        qty: 35,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "Water",
+          zh: "清水",
+        },
+        qty: 80,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+      {
+        name: {
+          en: "Ginger slices",
+          zh: "薑片",
+        },
+        qty: 2,
+        unit: {
+          en: "slices",
+          zh: "片",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Rinse a heatproof bowl with clean water. Mix the gypsum powder, cornstarch and 30 ml water until smooth, then pour into a separate large bowl.",
+        "Heat the soy milk to about 90°C, stirring as it warms until steaming; do not let it boil.",
+        "Pour the hot soy milk quickly into the starch mixture from a slight height. Do not stir; cover immediately and leave undisturbed for about 15 minutes to set.",
+        "Meanwhile, bring the brown sugar, 80 ml water and ginger to a boil. Simmer for about 3 minutes, then cool and remove the ginger.",
+        "Once set, let the pudding cool, cover and refrigerate until chilled. Serve with syrup; refrigerate leftovers promptly and eat within 2 days.",
+      ],
+      zh: [
+        "先用少量清水洗淨耐熱容器；將石膏粉、粟粉和30毫升清水拌勻，倒入另一個大碗。",
+        "豆漿加熱至約90°C，邊攪拌邊加熱至冒熱氣，勿煮沸。",
+        "將熱豆漿從稍高處一次過快速倒入粉漿；不要攪拌，立即蓋好，靜置約15分鐘凝固。",
+        "另將黃糖、80毫升清水及薑片煮滾，轉小火煮約3分鐘，放涼後取出薑片。",
+        "豆腐花凝固後放涼，蓋好放入雪櫃冷藏至冰涼；淋上糖水享用，剩餘部分盡快冷藏並於2日內食用。",
+      ],
+    },
+    time: 35,
+    tip: {
+      en: "Use only gypsum clearly labelled food-grade. Avoid stirring after pouring in the hot soy milk for a silkier set.",
+      zh: "只用標示為食用級的石膏粉；倒入熱豆漿後切勿攪動，豆腐花會更滑嫩。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "dessert",
+    cost: 18,
+    description: {
+      en: "A Hong Kong dessert in which hot milk sets with fresh ginger juice, creating a silky curd with a gentle ginger warmth.",
+      zh: "以鮮薑汁與熱牛奶相撞凝結，口感嫩滑，帶暖香薑味的港式甜品。",
+    },
+    difficulty: 2,
+    id: "ginger-milk-curd",
+    ingredients: [
+      {
+        name: {
+          en: "whole milk",
+          zh: "全脂牛奶",
+        },
+        qty: 400,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+      {
+        name: {
+          en: "fresh mature ginger",
+          zh: "新鮮老薑",
+        },
+        qty: 50,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "evaporated milk",
+          zh: "淡奶",
+        },
+        qty: 30,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Ginger Milk Curd",
+      zh: "薑汁撞奶",
+    },
+    role: "dessert",
+    seasonings: [
+      {
+        name: {
+          en: "sugar",
+          zh: "砂糖",
+        },
+        qty: 18,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Wash and peel the ginger, grate it, then squeeze the pulp through clean muslin or a fine sieve. Divide the juice between two small bowls, about 1 tablespoon each.",
+        "Put the whole milk, evaporated milk and sugar in a small pan. Warm over medium-low heat, stirring gently until the sugar dissolves; bring to about 75–80°C (167–176°F) without boiling.",
+        "Take the pan off the heat and wait briefly. Pour the hot milk from a little height, dividing it evenly between the bowls of ginger juice. Do not stir once poured.",
+        "Leave undisturbed for 8–10 minutes to set. Cool briefly, then cover and refrigerate until serving. Use pasteurized milk and do not leave the dessert at room temperature for more than two hours.",
+        "Serve chilled. Refrigerate any leftovers and eat by the next day.",
+      ],
+      zh: [
+        "老薑洗淨、刮皮並磨蓉，用乾淨紗布或細篩榨出薑汁，分入兩個小碗，每碗約一湯匙。",
+        "將牛奶、淡奶和砂糖放入小鍋，以中細火加熱並輕輕攪拌至糖溶；加熱至約攝氏75–80度，勿煮沸。",
+        "離火後稍等片刻，將熱奶從較高位置平均撞入兩碗薑汁；每碗約倒入一半，倒完不要攪拌。",
+        "靜置約8–10分鐘至凝結，先稍為放涼，再蓋好放入雪櫃冷藏至享用；使用巴士德消毒奶，室溫放置勿超過兩小時。",
+        "冷藏後即享用；未吃完的甜品須冷藏，並於翌日內食用。",
+      ],
+    },
+    time: 20,
+    tip: {
+      en: "Squeeze the ginger juice fresh, and avoid stirring after pouring the milk to help the curd set.",
+      zh: "薑汁要新鮮現榨；倒奶後切勿攪拌，較易凝結。",
+    },
+  },
+  {
+    baseServings: 2,
+    category: "dessert",
+    cost: 26,
+    description: {
+      en: "Soft taro and chewy sago in fragrant coconut milk, served chilled.",
+      zh: "芋頭粉糯，配上椰香奶汁和煙韌西米，冰涼享用最適合。",
+    },
+    difficulty: 1,
+    id: "coconut-taro-sago",
+    ingredients: [
+      {
+        name: {
+          en: "taro",
+          zh: "芋頭",
+        },
+        qty: 250,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "sago pearls",
+          zh: "西米",
+        },
+        qty: 50,
+        unit: {
+          en: "g",
+          zh: "克",
+        },
+      },
+      {
+        name: {
+          en: "coconut milk",
+          zh: "椰奶",
+        },
+        qty: 200,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+      {
+        name: {
+          en: "water",
+          zh: "清水",
+        },
+        qty: 500,
+        unit: {
+          en: "ml",
+          zh: "毫升",
+        },
+      },
+    ],
+    name: {
+      en: "Coconut Taro Sago",
+      zh: "椰汁芋頭西米露",
+    },
+    role: "dessert",
+    seasonings: [
+      {
+        name: {
+          en: "sugar",
+          zh: "砂糖",
+        },
+        qty: 2,
+        unit: {
+          en: "tbsp",
+          zh: "湯匙",
+        },
+      },
+      {
+        name: {
+          en: "salt",
+          zh: "鹽",
+        },
+        qty: 0.25,
+        unit: {
+          en: "tsp",
+          zh: "茶匙",
+        },
+      },
+    ],
+    steps: {
+      en: [
+        "Peel the taro and cut it into roughly 2 cm cubes. Wear gloves when handling raw taro to help avoid skin irritation.",
+        "Bring a pot of water to a boil. Add the sago and simmer for about 10 minutes, stirring occasionally. Turn off the heat, cover until most pearls are translucent, then rinse under water until no longer sticky and drain.",
+        "In a separate pot, boil the taro in the measured water for 12–15 minutes, until easily pierced with a chopstick. Drain carefully.",
+        "Add the coconut milk, sugar and salt to a pot and warm over low heat until the sugar dissolves; do not let it boil vigorously. Stir in the taro and sago, then turn off the heat.",
+        "Divide into shallow containers. Let the dessert cool briefly, then refrigerate promptly; serve chilled. Keep leftovers refrigerated and eat within a day.",
+      ],
+      zh: [
+        "芋頭去皮切約2厘米粒；處理生芋頭時可戴手套，避免皮膚痕癢。",
+        "煲滾一鍋水，加入西米，以中火煮約10分鐘並不時攪拌；熄火加蓋焗至大部分西米轉透明，再隔水沖洗至不黏，瀝乾。",
+        "另將芋頭放入清水中煮約12至15分鐘，至筷子可輕易插入；小心瀝起。",
+        "將椰奶、砂糖和鹽加入鍋中，以小火加熱至糖溶，勿大滾；拌入芋頭及西米後熄火。",
+        "把甜品分裝入淺身容器，稍放涼後盡快放入雪櫃冷藏；冷藏至冰涼後享用，剩餘部分須冷藏並於翌日內吃完。",
+      ],
+    },
+    time: 45,
+    tip: {
+      en: "For a richer coconut flavour, replace a little of the water with coconut milk. Sago absorbs liquid as it chills, so stir in a splash of water before serving if needed.",
+      zh: "想要椰香更濃，可用少量椰奶代替部分清水；冷藏後西米會吸汁，享用前可拌入少許水調整濃度。",
+    },
+  },
 ];
 
 export const RECIPE_MAP: Record<string, Recipe> = RECIPES.reduce(
@@ -1329,6 +4291,6 @@ export const RECIPE_MAP: Record<string, Recipe> = RECIPES.reduce(
   {} as Record<string, Recipe>
 );
 
-export const MAIN_RECIPES = RECIPES.filter((r) => r.role === "main");
-export const SIDE_RECIPES = RECIPES.filter((r) => r.role === "side");
-export const SOUP_RECIPES = RECIPES.filter((r) => r.role === "soup");
+export const MAIN_RECIPES = RECIPES.filter(r => r.role === "main");
+export const SIDE_RECIPES = RECIPES.filter(r => r.role === "side");
+export const SOUP_RECIPES = RECIPES.filter(r => r.role === "soup");
