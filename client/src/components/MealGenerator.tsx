@@ -71,6 +71,7 @@ export default function MealGenerator({
   ];
   const availableSpices = availableSpicePreferences(preferences);
   const selectedSpice = preferences.spice ?? "all";
+  const sideCountLimit = maxSideDishesForServings(servings);
 
   useEffect(() => {
     setBudgetText(String(budget));
@@ -78,9 +79,8 @@ export default function MealGenerator({
 
   useEffect(() => {
     if (preferredSideCount === null) return;
-    const sideCountLimit = maxSideDishesForServings(servings);
-    if (preferredSideCount > sideCountLimit) {
-      onPreferredSideCountChange(sideCountLimit);
+    if (preferredSideCount > maxSideDishesForServings(servings)) {
+      onPreferredSideCountChange(maxSideDishesForServings(servings));
     }
   }, [servings, preferredSideCount, onPreferredSideCountChange]);
 
@@ -186,30 +186,37 @@ export default function MealGenerator({
           <label htmlFor="meal-side-count" className="field-label">
             {t.generator.sideCountLabel}
           </label>
-          <select
-            id="meal-side-count"
-            value={preferredSideCount ?? "auto"}
-            onChange={(event) =>
-              onPreferredSideCountChange(
-                event.target.value === "auto" ? null : Number(event.target.value)
-              )
-            }
-            className="mt-2 h-12 w-full rounded-xl border border-border bg-paper px-3 text-xs text-ink outline-none focus:border-forest/50 focus:ring-2 focus:ring-forest/10"
-          >
-            <option value="auto">{t.generator.sideCountAuto}</option>
-            {Array.from(
-              { length: maxSideDishesForServings(servings) },
-              (_, index) => index + 1
-            ).map((count) => (
-              <option key={count} value={count}>
-                {count === 1
-                  ? t.generator.sideCountOneOption
-                  : fill(t.generator.sideCountOption, { n: count })}
-              </option>
-            ))}
-          </select>
+          <div className="mt-2 flex h-12 items-center rounded-xl border border-border bg-paper px-3 transition-colors focus-within:border-forest/50">
+            <input
+              id="meal-side-count"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={sideCountLimit}
+              step={1}
+              value={preferredSideCount ?? ""}
+              placeholder={t.generator.sideCountPlaceholder}
+              aria-describedby="meal-side-count-hint"
+              onChange={(event) => {
+                const value = event.currentTarget.value;
+                if (value === "") {
+                  onPreferredSideCountChange(null);
+                  return;
+                }
+                const parsed = Number(value);
+                if (Number.isInteger(parsed)) {
+                  onPreferredSideCountChange(
+                    Math.min(sideCountLimit, Math.max(1, parsed))
+                  );
+                }
+              }}
+              className="h-full w-full bg-transparent text-xl font-semibold tabular-nums text-ink outline-none placeholder:text-xs placeholder:font-normal placeholder:text-muted-foreground/60 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            />
+          </div>
           <p className="mt-1.5 text-[10px] text-muted-foreground/70">
-            {t.generator.sideCountHint}
+            <span id="meal-side-count-hint">
+              {t.generator.sideCountHint}
+            </span>
           </p>
         </div>
       </div>
