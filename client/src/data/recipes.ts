@@ -2,6 +2,7 @@ export type Category =
   | "meat"
   | "seafood"
   | "vegetable"
+  | "pasta"
   | "egg"
   | "soup"
   | "dessert";
@@ -207,6 +208,12 @@ export const CATEGORIES: CategoryMeta[] = [
     label: { zh: "蔬菜", en: "Vegetables" },
     color: "#5C7A4E",
     soft: "#E5ECDD",
+  },
+  {
+    key: "pasta",
+    label: { zh: "意粉", en: "Pasta" },
+    color: "#A97943",
+    soft: "#F1E7D8",
   },
   {
     key: "egg",
@@ -5164,6 +5171,118 @@ export const RECIPES: Recipe[] = [
     tip: {
       zh: "焗爐要預熱足夠熱，蛋撻表面才會出現葡式焦糖斑點。",
       en: "A thoroughly preheated hot oven is essential for the signature blistered tops.",
+    },
+  }),
+  internationalRecipe({
+    id: "french-black-truffle-beef",
+    name: { zh: "法式黑松露忌廉牛柳", en: "French Beef Tenderloin with Black Truffle" },
+    country: "france",
+    category: "meat",
+    role: "main",
+    protein: "beef",
+    description: {
+      zh: "香煎牛柳配新鮮黑松露忌廉汁，帶出法式餐廳級的濃郁香氣。",
+      en: "Pan-seared tenderloin finished with a luxurious cream sauce scented with fresh black truffle.",
+    },
+    cost: 880,
+    time: 40,
+    difficulty: 3,
+    ingredients: [
+      ["牛柳", "Beef tenderloin steaks", 400, "g"],
+      ["新鮮黑松露", "Fresh black truffle", 18, "g"],
+      ["紅蔥頭", "Shallot", 2, "pc"],
+      ["淡忌廉", "Heavy cream", 180, "ml"],
+      ["牛肉湯", "Beef stock", 100, "ml"],
+    ],
+    seasonings: [
+      ["牛油", "Butter", 30, "g"],
+      ["干邑", "Cognac", 30, "ml"],
+      ["橄欖油", "Olive oil", 1, "tbsp"],
+      ["海鹽及黑胡椒", "Sea salt and black pepper", 1, "pinch"],
+    ],
+    steps: [
+      ["牛柳放室溫約20分鐘並印乾，兩面撒上海鹽及黑胡椒。黑松露刨薄片，留少量作最後裝飾。", "Bring the tenderloin to room temperature for about 20 minutes and pat dry. Season well; shave the truffle and reserve a little for garnish."],
+      ["厚底鑊燒熱橄欖油，牛柳每面煎2至3分鐘至所需熟度，移至暖碟靜置。", "Heat olive oil in a heavy pan and sear the steaks for 2–3 minutes per side, to your preferred doneness. Rest on a warm plate."],
+      ["原鑊放牛油及切碎紅蔥頭炒香，加入干邑煮至酒氣散去，再倒入牛肉湯及忌廉煮至略濃。", "Add butter and finely chopped shallot to the pan. Cook until fragrant, add cognac and reduce, then pour in the stock and cream and simmer until slightly thickened."],
+      ["熄火拌入大部分黑松露片，試味後淋在牛柳上，放上餘下松露即成。", "Off the heat, stir in most of the truffle. Adjust the seasoning, spoon the sauce over the steaks and finish with the remaining truffle."],
+    ],
+    tip: {
+      zh: "黑松露不宜大火久煮，熄火後才加入可保留其細緻香氣。",
+      en: "Avoid boiling the truffle; stirring it in off the heat preserves its delicate aroma.",
+    },
+  }),
+  internationalRecipe({
+    id: "french-lobster-thermidor",
+    name: { zh: "法式芝士焗龍蝦 Thermidor", en: "French Lobster Thermidor" },
+    country: "france",
+    category: "seafood",
+    role: "main",
+    protein: "seafood",
+    description: {
+      zh: "龍蝦肉拌白酒忌廉芥末醬，放回蝦殼鋪芝士焗至金黃。",
+      en: "Lobster folded through a white-wine mustard cream, returned to its shell and gratinéed until golden.",
+    },
+    cost: 720,
+    time: 55,
+    difficulty: 3,
+    ingredients: [
+      ["龍蝦", "Whole lobster", 1, "fish"],
+      ["蘑菇", "Mushrooms", 100, "g"],
+      ["格呂耶爾芝士", "Gruyère cheese", 70, "g"],
+      ["淡忌廉", "Heavy cream", 120, "ml"],
+    ],
+    seasonings: [
+      ["白酒", "White wine", 80, "ml"],
+      ["第戎芥末", "Dijon mustard", 1, "tsp"],
+      ["牛油", "Butter", 25, "g"],
+      ["麵粉", "Plain flour", 1, "tsp"],
+      ["海鹽及白胡椒", "Sea salt and white pepper", 1, "pinch"],
+    ],
+    steps: [
+      ["龍蝦放入沸水煮約8分鐘至半熟，取出放涼，縱向切半並小心取出蝦肉，保留蝦殼。", "Boil the lobster for about 8 minutes until partly cooked. Cool, halve lengthways, remove the meat carefully and reserve the shells."],
+      ["蝦肉切塊；鑊中融化牛油，蘑菇炒軟，加入麵粉拌勻，再倒入白酒煮至略收。", "Cut the lobster meat into chunks. Melt the butter, soften the mushrooms, stir in the flour and add the wine; reduce slightly."],
+      ["加入忌廉及第戎芥末煮至醬汁濃稠，放回蝦肉拌勻，以鹽和白胡椒調味。", "Add cream and Dijon mustard and simmer until thick. Fold in the lobster and season with salt and white pepper."],
+      ["將餡料放回蝦殼，撒上芝士，以220°C焗約8分鐘至芝士金黃冒泡。", "Spoon the filling into the shells, top with cheese and bake at 220°C for about 8 minutes until bubbling and golden."],
+    ],
+    tip: {
+      zh: "蝦肉只先煮至半熟，焗完仍然彈牙；切蝦殼時小心使用廚房剪。",
+      en: "Part-cook the lobster so it stays tender after baking, and use kitchen shears carefully to split the shell.",
+    },
+  }),
+  internationalRecipe({
+    id: "italian-black-truffle-tagliolini",
+    name: { zh: "意式黑松露牛油手工麵", en: "Italian Tagliolini with Black Truffle" },
+    country: "italy",
+    category: "pasta",
+    role: "main",
+    protein: "other",
+    description: {
+      zh: "新鮮手工細蛋麵裹上帕馬森牛油汁，再刨上黑松露薄片。",
+      en: "Fresh egg tagliolini coated in Parmesan butter and finished with delicate shavings of black truffle.",
+    },
+    cost: 620,
+    time: 25,
+    difficulty: 2,
+    ingredients: [
+      ["新鮮手工 Tagliolini", "Fresh tagliolini pasta", 250, "g"],
+      ["新鮮黑松露", "Fresh black truffle", 20, "g"],
+      ["帕馬森芝士", "Parmesan cheese", 60, "g"],
+      ["無鹽牛油", "Unsalted butter", 60, "g"],
+    ],
+    seasonings: [
+      ["特級初榨橄欖油", "Extra-virgin olive oil", 1, "tbsp"],
+      ["海鹽", "Sea salt", 0.5, "tsp"],
+      ["黑胡椒", "Black pepper", 0.25, "tsp"],
+    ],
+    steps: [
+      ["黑松露用軟刷清潔，刨出薄片；帕馬森芝士磨碎備用。", "Clean the truffle gently with a soft brush and shave it thinly. Finely grate the Parmesan."],
+      ["大鍋鹽水煮滾，按包裝時間煮 Tagliolini 至彈牙，保留一杯意粉水。", "Bring a large pot of salted water to a boil. Cook the tagliolini until al dente and reserve a cup of pasta water."],
+      ["平底鑊以小火融化牛油，加入橄欖油及約半杯意粉水，拌至乳化。", "Melt the butter gently in a skillet. Add the olive oil and about half a cup of pasta water, stirring to emulsify."],
+      ["加入瀝乾意粉及帕馬森芝士快速拌勻，以黑胡椒調味，盛碟後刨上黑松露即成。", "Add the drained pasta and Parmesan and toss quickly. Season with black pepper, plate and shave the truffle over the top."],
+    ],
+    tip: {
+      zh: "黑松露在上桌前才刨，香氣最突出；意粉水要分次加入，令牛油汁滑身不油膩。",
+      en: "Shave the truffle just before serving for the fullest aroma, and add pasta water gradually for a silky sauce.",
     },
   }),
 ];

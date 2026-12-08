@@ -253,10 +253,11 @@ export function generateMeal(options: GenerateOptions): GeneratedMeal {
 
   const within = combos.filter((combo) => combo.withinBudget);
   if (within.length > 0) {
-    // Prefer changing as many unlocked dishes as possible, but keep the
-    // current dish when that is the only way to stay within budget.
-    const mostChanged = Math.max(...within.map((combo) => combo.changed));
-    const candidates = within.filter((combo) => combo.changed === mostChanged);
+    // Spend as much of the available budget as possible without exceeding it.
+    const closestTotal = Math.max(...within.map((combo) => combo.total));
+    const closest = within.filter((combo) => combo.total === closestTotal);
+    const mostChanged = Math.max(...closest.map((combo) => combo.changed));
+    const candidates = closest.filter((combo) => combo.changed === mostChanged);
     return candidates[Math.floor(Math.random() * candidates.length)];
   }
 

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  CATEGORIES,
   DESSERT_RECIPES,
   MAIN_RECIPES,
+  RECIPES,
   SIDE_RECIPES,
   SOUP_RECIPES,
 } from "@/data/recipes";
@@ -11,6 +13,7 @@ import {
   mealCost,
   mealMatchesPreferences,
   mealToShoppingItems,
+  scaledCost,
   type LockedMap,
   type Meal,
   type MealPreferences,
@@ -49,6 +52,43 @@ const preferences: MealPreferences[] = [
 ];
 
 describe("meal options", () => {
+  it("classifies truffle pasta separately and excludes pasta water from shopping", () => {
+    const pasta = RECIPES.find(
+      (recipe) => recipe.id === "italian-black-truffle-tagliolini"
+    )!;
+    const category = CATEGORIES.find((item) => item.key === "pasta");
+    expect(pasta.category).toBe("pasta");
+    expect(category?.label).toEqual({ zh: "意粉", en: "Pasta" });
+    expect(
+      mealToShoppingItems({ main: pasta, side: startingMeal.side }, 2).some(
+        (item) => item.name.zh.includes("意粉水") || item.name.en.includes("pasta water")
+      )
+    ).toBe(false);
+  });
+
+  it("chooses the highest-cost combination that stays within the budget", () => {
+    const servings = 2;
+    const budget = 500;
+    const sides = SIDE_RECIPES.filter(
+      (recipe) => recipe.category === "vegetable" || recipe.category === "egg"
+    );
+    const highestAffordable = Math.max(
+      ...MAIN_RECIPES.flatMap((main) =>
+        sides.map((side) => scaledCost(main, servings) + scaledCost(side, servings))
+      ).filter((total) => total <= budget)
+    );
+    const result = generateMeal({
+      servings,
+      budget,
+      locked: noLocks,
+      current: startingMeal,
+      includeSoup: false,
+      includeDessert: false,
+    });
+    expect(result.withinBudget).toBe(true);
+    expect(result.total).toBe(highestAffordable);
+  });
+
   it("detects when the current meal no longer matches updated preferences", () => {
     expect(
       mealMatchesPreferences(

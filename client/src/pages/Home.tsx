@@ -20,7 +20,7 @@ import {
 } from "@/lib/meal";
 import { cn } from "@/lib/utils";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Link } from "wouter";
 
@@ -52,6 +52,7 @@ export default function Home() {
   const { lang, t } = useLanguage();
   const [servings, setServings] = useState(2);
   const [budget, setBudget] = useState(120);
+  const previousBudget = useRef(budget);
   const [includeSoup, setIncludeSoup] = useState(true);
   const [includeDessert, setIncludeDessert] = useState(false);
   const [preferences, setPreferences] = useState<MealPreferences>(
@@ -80,9 +81,12 @@ export default function Home() {
     preferences
   );
 
-  // If a change to servings or budget leaves the current meal over budget,
-  // quietly recompose the unlocked dishes so the result stays honest.
+  // Recompose unlocked dishes when the budget changes, even when the old meal
+  // still fits, so the new amount can be used. Other changes only recompose
+  // when the current meal no longer satisfies the selections.
   useEffect(() => {
+    const budgetChanged = previousBudget.current !== budget;
+    previousBudget.current = budget;
     setMeal((currentMeal) => {
       const courseSelectionMatches =
         Boolean(currentMeal.soup) === includeSoup &&
@@ -94,6 +98,7 @@ export default function Home() {
         includeDessert
       );
       if (
+        !budgetChanged &&
         courseSelectionMatches &&
         preferencesMatch &&
         mealCost(currentMeal, servings) <= budget

@@ -56,11 +56,14 @@ export default function MealGenerator({
   }, [budget]);
 
   const commitBudget = (next: string) => {
-    setBudgetText(next);
     const parsed = Number(next);
-    if (Number.isFinite(parsed) && parsed >= 10) {
-      onBudgetChange(Math.min(5000, Math.round(parsed)));
+    if (!Number.isFinite(parsed) || parsed < 10) {
+      setBudgetText(String(budget));
+      return;
     }
+    const normalized = Math.min(5000, Math.round(parsed));
+    setBudgetText(String(normalized));
+    onBudgetChange(normalized);
   };
 
   const handleGenerate = () => {
@@ -130,11 +133,10 @@ export default function MealGenerator({
               max={5000}
               step={10}
               value={budgetText}
-              onChange={(event) => commitBudget(event.target.value)}
-              onBlur={() => {
-                if (!budgetText || Number(budgetText) < 10) {
-                  setBudgetText(String(budget));
-                }
+              onChange={(event) => setBudgetText(event.target.value)}
+              onBlur={(event) => commitBudget(event.currentTarget.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") event.currentTarget.blur();
               }}
               className="h-full w-full bg-transparent text-xl font-semibold tabular-nums text-ink outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
